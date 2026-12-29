@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { type Day, howLongAgo } from "../data/days.ts";
 import { safeUrl } from "../data/load.ts";
-import type { FactName, Profile, YearMonth } from "../data/types.ts";
+import type { FactName, Profile } from "../data/types.ts";
 import type { JudgedJob } from "../feed/filter.ts";
 import { placeLabel } from "../feed/places.ts";
+import { monthOf } from "../profile/describe.ts";
 import type { Verdict } from "../profile/flags.ts";
 import { Star } from "../ui/icons.tsx";
 import { prefersLessMotion } from "../ui/motion.ts";
@@ -13,7 +15,7 @@ import { Timeline } from "./Timeline.tsx";
 interface Props {
   judged: JudgedJob;
   profile: Profile;
-  today: YearMonth;
+  today: Day;
   isSaved: boolean;
   onSave: () => void;
   /** Only on a phone, where the posting takes the whole screen. */
@@ -39,7 +41,7 @@ export function Reader({ judged, profile, today, isSaved, onSave, onBack }: Prop
   const sheet = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const lines = useMemo(() => highlight(job.text, job.facts), [job]);
-  const { rows, missing } = readRows(job.facts, flags, profile);
+  const { rows, missing } = readRows(job.facts, flags, profile, today);
   const levels = new Map(rows.map((row) => [row.fact, row.state]));
   const url = safeUrl(job.url);
   // Alone on a phone, the job title is the title of the page.
@@ -77,7 +79,11 @@ export function Reader({ judged, profile, today, isSaved, onSave, onBack }: Prop
         </Title>
         <p className="label reader-meta">
           <span>{placeLabel(job)}</span>
-          {job.published && <span>Posted {readableDate(job.published)}</span>}
+          {job.published && (
+            <span>
+              Posted {readableDate(job.published)}, {howLongAgo(job.published.slice(0, 10), today)}
+            </span>
+          )}
         </p>
         <p className={`stamp poster ${verdict}`} key={verdict}>
           {STAMPS[verdict]}
@@ -115,7 +121,7 @@ export function Reader({ judged, profile, today, isSaved, onSave, onBack }: Prop
             <b>It doesn’t say:</b> {missing.map((fact) => LABELS[fact].toLowerCase()).join(", ")}.
           </p>
         )}
-        <Timeline facts={job.facts} graduation={profile.graduation} today={today} />
+        <Timeline facts={job.facts} graduation={profile.graduation} today={monthOf(today)} />
       </section>
 
       <section className="posting" aria-labelledby="posting-title">

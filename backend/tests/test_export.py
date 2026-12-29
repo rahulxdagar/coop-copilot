@@ -55,7 +55,7 @@ def test_the_cases_cover_every_kind_of_flag() -> None:
     messages = [flag["message"] for case in cases for flags in case["flags"] for flag in flags]
     starts = (
         "Only for students of", "Asks for PhD students", "Asks for a PhD degree", "Asks for at most",
-        "Asks for at least", "Wants graduation", "Lasts", "Started already", "You must return to school",
+        "Asks for at least", "The deadline was", "Wants graduation", "Lasts", "Started already", "You must return to school",
         "Only for citizens", "Export rules", "No sponsorship",
     )  # fmt: skip
     assert [start for start in starts if not any(message.startswith(start) for message in messages)] == []

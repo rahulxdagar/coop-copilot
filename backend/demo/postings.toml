@@ -1,4 +1,5 @@
 # Made-up companies and jobs for the demo. The wording is typical for real postings, so the same rules read it.
+# "deadline" is for boards that have a field for it. Others only write it in the text.
 # After a change, run: uv run python scripts/make_samples.py
 
 [[posting]]
@@ -43,7 +44,8 @@ Two or more years of experience with health data.
 French.
 Length
 8 months, May 2027 to December 2027
-We are unable to provide visa sponsorship for this position."""
+We are unable to provide visa sponsorship for this position.
+Application deadline: January 31, 2027"""
 
 [[posting]]
 id = "embedded"
@@ -69,6 +71,7 @@ company = "Portage Maps"
 title = "Full Stack Developer, Co-op"
 locations = ["Ottawa, ON"]
 published = "2026-12-20"
+deadline = 2027-01-12
 text = """
 Portage draws maps for people who walk, paddle and ski. Our maps work without a signal.
 In this role you will
@@ -185,7 +188,8 @@ Solid HTML, CSS and TypeScript. React helps.
 Currently enrolled in a university or college program.
 An eye for the detail that is one pixel off.
 The internship lasts 4 to 8 months and can start in May 2027.
-Applicants must have a valid work permit for the full length of the internship."""
+Applicants must have a valid work permit for the full length of the internship.
+Applications close on January 5, 2027."""
 
 [[posting]]
 id = "research"
@@ -220,7 +224,8 @@ You have
 A place in a co-op program at a Canadian university or college.
 Something you made that runs on a phone.
 Dates
-January 2027 to April 2027"""
+January 2027 to April 2027
+Please apply by December 20."""
 
 [[posting]]
 id = "qa"
@@ -306,7 +311,8 @@ Who can apply
 This position is only open to students of Lakeshore University who are in the co-op program.
 You are pursuing a degree in Engineering or Computer Science.
 Length: 4 months
-Start date: May 2027"""
+Start date: May 2027
+Application deadline: January 15, 2026"""
 
 [[posting]]
 id = "cloud"

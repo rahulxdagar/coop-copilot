@@ -1,6 +1,6 @@
 """Unless a comment says "made up", every sentence here is from a real posting seen on 2026-12-29."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
@@ -12,6 +12,7 @@ from coop.facts import (
     Experience,
     Facts,
     Graduation,
+    Method,
     Months,
     Season,
     Start,
@@ -286,3 +287,52 @@ def test_every_quote_is_word_for_word_in_the_posting() -> None:
                     quotes += 1
                     assert quote in posting.title or quote in posting.text
     assert quotes >= 5
+
+
+# The postings here are from 2026-12-01, see read().
+@pytest.mark.parametrize(
+    ("text", "day"),
+    [
+        ("Application Deadline: January 31st, 2027", date(2027, 1, 31)),
+        ("Application Deadline: 22nd January 2027", date(2027, 1, 22)),
+        ("Application closes: Sunday, February 14th, 2027", date(2027, 2, 14)),
+        ("Applications close: 16 Dec 2026", date(2026, 12, 16)),
+        ("Please note that applications close on January 4th at midnight.", date(2027, 1, 4)),
+        ("Please note: application window closes on January 29, 2027.", date(2027, 1, 29)),
+        ("Please apply to the role no later than Dec 21st", date(2026, 12, 21)),
+        ("Close Date 3rd of January 2027", date(2027, 1, 3)),
+        ("Deadline to apply\nJanuary 3rd, 2027", date(2027, 1, 3)),  # made up
+        ("Please apply by December 1.", date(2026, 12, 1)),  # made up
+    ],
+)
+def test_deadline(text: str, day: date) -> None:
+    fact = read(text).deadline
+    assert (fact.value, fact.quotes, fact.method) == (day, (text,), Method.RULE)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "All applications are being reviewed on a rolling basis.",
+        "Deadline to apply: None.",
+        "Clear writing and calm coordination under deadline pressure.",
+        "The role closes the gap between research and product. You start in May 2027.",  # made up
+    ],
+)
+def test_no_deadline(text: str) -> None:
+    assert read(text).deadline.status is Status.UNKNOWN
+
+
+def test_a_deadline_that_cannot_be_right_is_unclear() -> None:
+    # The job was posted in November 2026, so the company means 2027, or the job is old.
+    fact = read("Application Deadline: January 3rd, 2026").deadline
+    assert (fact.status, fact.quotes) == (Status.UNCLEAR, ("Application Deadline: January 3rd, 2026",))
+    assert read("Apply by February 30, 2027").deadline.status is Status.UNCLEAR  # made up
+
+
+def test_the_field_of_the_board_wins_and_has_no_quote() -> None:
+    posting = Posting(
+        Source.GREENHOUSE, "b", "1", "C", "Intern", (), "", "Apply by May 3, 2027", deadline=date(2027, 1, 5)
+    )
+    fact = extract(posting).deadline
+    assert (fact.value, fact.quotes, fact.method) == (date(2027, 1, 5), (), Method.FIELD)

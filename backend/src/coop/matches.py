@@ -7,7 +7,7 @@ from textwrap import shorten
 
 from coop.facts import Facts, Status
 from coop.models import Posting
-from coop.profile import Flag, Level, Profile, describe_months, describe_start, flags
+from coop.profile import Flag, Level, Profile, describe_day, describe_months, describe_start, flags
 from coop.rules import extract
 from coop.topics import Topic, topic
 
@@ -28,17 +28,23 @@ class Match:
     def summary(self) -> str:
         """Such as "Toronto, ON | starts May 2027 | 8 months"."""
         start, length = self.facts.start.value, self.facts.term_length.value
+        deadline = self.facts.deadline.value
         return " | ".join(
             [
                 "; ".join(self.posting.locations),
                 f"starts {describe_start(start)}" if start else "start unknown",
                 describe_months(length) if length else "length unknown",
+                *([f"apply by {describe_day(deadline)}"] if deadline else []),
             ]
         )
 
     @property
     def unclear(self) -> tuple[tuple[str, tuple[str, ...]], ...]:
-        facts = (("start", self.facts.start), ("length", self.facts.term_length))
+        facts = (
+            ("start", self.facts.start),
+            ("length", self.facts.term_length),
+            ("deadline", self.facts.deadline),
+        )
         return tuple((name, fact.quotes) for name, fact in facts if fact.status is Status.UNCLEAR)
 
 

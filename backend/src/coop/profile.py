@@ -70,6 +70,9 @@ def _flags(facts: Facts, me: Profile, today: date) -> Iterator[Flag]:
     def conflict(message: str, quotes: tuple[str, ...]) -> Flag:
         return Flag(Level.CONFLICT, message, quotes)
 
+    if (deadline := facts.deadline).value and deadline.value < today:
+        yield conflict(f"The deadline was {describe_day(deadline.value)}", deadline.quotes)
+
     if (school := facts.school).value and _school_words(school.value) != _school_words(me.school):
         yield conflict(f"Only for students of {school.value}", school.quotes)
 
@@ -166,6 +169,10 @@ def _month(value: YearMonth) -> str:
 
 def _years(count: int) -> str:
     return f"{count} year" if count == 1 else f"{count} years"
+
+
+def describe_day(value: date) -> str:
+    return f"{value:%B} {value.day}, {value.year}"
 
 
 def describe_months(value: Months) -> str:

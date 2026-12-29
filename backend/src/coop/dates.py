@@ -1,6 +1,7 @@
 """Finds months, seasons and years in a sentence (with plain punctuation, see Sentence)."""
 
 import re
+from datetime import date
 from typing import NamedTuple
 
 from coop.facts import Season, YearMonth
@@ -77,11 +78,34 @@ MONTH_RANGE = re.compile(
     rf"(?P<end_month>{MONTH})\s*(?P<end_day>{_DAY})?,?\s*(?P<end_year>{FULL_YEAR})",
     re.IGNORECASE,
 )
+# "January 31st, 2027", "31 January 2027", "January 4th"
+_DAY_NUMBER = r"(?P<{}>[0-3]?\d)(?:st|nd|rd|th|er)?\b"
+DAY = re.compile(
+    rf"\b(?:(?P<month>{MONTH})\s*{_DAY_NUMBER.format('day')}"
+    rf"|{_DAY_NUMBER.format('day_first')}\s*(?:of\s+)?(?P<month_after>{MONTH}))"
+    rf"(?:,?\s*(?P<year>{FULL_YEAR}))?",
+    re.IGNORECASE,
+)
 YEAR_ALONE = re.compile(rf"\b(?P<year>{FULL_YEAR})")
 
 
 def month_number(name: str) -> int:
     return _MONTHS[name.rstrip(".").casefold()]
+
+
+def day_after(match: re.Match[str], earliest: date | None) -> date | None:
+    """The day in a DAY match. Without a year, it is the first such day that is not before `earliest`."""
+    month = month_number(match["month"] or match["month_after"])
+    day = int(match["day"] or match["day_first"])
+    try:
+        if match["year"]:
+            return date(int(match["year"]), month, day)
+        if earliest is None:
+            return None
+        this_year = date(earliest.year, month, day)
+        return this_year if this_year >= earliest else date(earliest.year + 1, month, day)
+    except ValueError:
+        return None  # Such as February 30.
 
 
 def season_named(name: str) -> Season:

@@ -1,3 +1,4 @@
+import { type Day, describeDay } from "../data/days.ts";
 import type {
   Degree,
   Education,
@@ -17,6 +18,7 @@ import {
   describeStart,
   describeYears,
   monthCount,
+  monthOf,
   startRange,
 } from "./describe.ts";
 
@@ -39,10 +41,13 @@ export function verdict(flags: Flag[]): Verdict {
   return flags.length ? "check" : "clear";
 }
 
-export function findFlags(facts: Facts, me: Profile, today: YearMonth): Flag[] {
+export function findFlags(facts: Facts, me: Profile, today: Day): Flag[] {
   const flags: Flag[] = [];
   const add = (fact: FactName, message: string, level: Flag["level"] = "conflict") =>
     flags.push({ level, fact, message, quotes: facts[fact].quotes });
+
+  const deadline = facts.deadline.value;
+  if (deadline && deadline < today) add("deadline", `The deadline was ${describeDay(deadline)}`);
 
   const school = facts.school.value;
   if (school && !sameSchool(school, me.school)) add("school", `Only for students of ${school}`);
@@ -68,7 +73,7 @@ export function findFlags(facts: Facts, me: Profile, today: YearMonth): Flag[] {
   const start = facts.start.value;
   if (start) {
     const [first, last] = startRange(start);
-    if (monthCount(last) < monthCount(today)) {
+    if (monthCount(last) < monthCount(monthOf(today))) {
       add("start", `Started already (${describeStart(start)})`);
     } else if (facts.returns_to_school.value && length) {
       const end = addMonths(first, length.minimum);

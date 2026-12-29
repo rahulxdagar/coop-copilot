@@ -123,6 +123,11 @@
      "quotes": [
       "You must be legally authorized to work in Canada."
      ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -238,6 +243,13 @@
      "value": "no sponsorship",
      "quotes": [
       "We are unable to provide visa sponsorship for this position."
+     ]
+    },
+    "deadline": {
+     "status": "found",
+     "value": "2027-01-31",
+     "quotes": [
+      "Application deadline: January 31, 2027"
      ]
     }
    },
@@ -360,6 +372,11 @@
      "quotes": [
       "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
      ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -474,6 +491,11 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "found",
+     "value": "2027-01-12",
+     "quotes": []
     }
    },
    "flags": [
@@ -579,6 +601,11 @@
      "quotes": []
     },
     "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -698,6 +725,11 @@
      "quotes": [
       "Candidates must be Canadian citizens or permanent residents."
      ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -844,6 +876,11 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -938,6 +975,11 @@
      "quotes": [
       "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
      ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -1036,6 +1078,11 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -1105,6 +1152,13 @@
      "value": "must be allowed to work in the country",
      "quotes": [
       "Applicants must have a valid work permit for the full length of the internship."
+     ]
+    },
+    "deadline": {
+     "status": "found",
+     "value": "2027-01-05",
+     "quotes": [
+      "Applications close on January 5, 2027."
      ]
     }
    },
@@ -1184,6 +1238,11 @@
      "quotes": [
       "Visa sponsorship is available for this position."
      ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -1283,12 +1342,42 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "found",
+     "value": "2026-12-20",
+     "quotes": [
+      "Please apply by December 20."
+     ]
     }
    },
    "flags": [
-    [],
-    [],
     [
+     {
+      "level": "conflict",
+      "message": "The deadline was December 20, 2026",
+      "quotes": [
+       "Please apply by December 20."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "The deadline was December 20, 2026",
+      "quotes": [
+       "Please apply by December 20."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "The deadline was December 20, 2026",
+      "quotes": [
+       "Please apply by December 20."
+      ]
+     },
      {
       "level": "conflict",
       "message": "Lasts 4 months, you want 6 to 16 months",
@@ -1298,6 +1387,13 @@
      }
     ],
     [
+     {
+      "level": "conflict",
+      "message": "The deadline was December 20, 2026",
+      "quotes": [
+       "Please apply by December 20."
+      ]
+     },
      {
       "level": "conflict",
       "message": "Lasts 4 months, you want 1 to 3 months",
@@ -1369,6 +1465,11 @@
      "quotes": []
     },
     "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -1483,6 +1584,11 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -1585,6 +1691,11 @@
      "quotes": [
       "We do not offer immigration sponsorship."
      ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -1683,6 +1794,11 @@
      "quotes": []
     },
     "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -1788,6 +1904,13 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
+      "Application deadline: January 15, 2026"
+     ]
     }
    },
    "flags": [
@@ -1887,6 +2010,11 @@
      "quotes": [
       "You must be authorized to work in Canada."
      ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -1941,6 +2069,11 @@
      "quotes": []
     },
     "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -2025,6 +2158,11 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -2083,6 +2221,11 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -2113,6 +2256,152 @@
       ]
      }
     ],
+    []
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "found",
+     "value": "2026-12-28",
+     "quotes": [
+      "Apply by December 28, 2026"
+     ]
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "The deadline was December 28, 2026",
+      "quotes": [
+       "Apply by December 28, 2026"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "The deadline was December 28, 2026",
+      "quotes": [
+       "Apply by December 28, 2026"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "The deadline was December 28, 2026",
+      "quotes": [
+       "Apply by December 28, 2026"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "The deadline was December 28, 2026",
+      "quotes": [
+       "Apply by December 28, 2026"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "found",
+     "value": "2026-12-29",
+     "quotes": [
+      "Apply by December 29, 2026"
+     ]
+    }
+   },
+   "flags": [
+    [],
+    [],
+    [],
     []
    ]
   },
@@ -2159,6 +2448,11 @@
      "quotes": []
     },
     "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -2241,6 +2535,11 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -2320,6 +2619,11 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -2380,6 +2684,11 @@
      "quotes": []
     },
     "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -2460,6 +2769,11 @@
      "quotes": []
     },
     "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -2551,6 +2865,11 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -2607,6 +2926,11 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -2660,6 +2984,11 @@
      "quotes": []
     },
     "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -2755,6 +3084,11 @@
      "quotes": []
     },
     "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -2858,6 +3192,11 @@
      "quotes": []
     },
     "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
      "status": "unknown",
      "value": null,
      "quotes": []

@@ -1,3 +1,4 @@
+import { type Day, describeDue } from "../data/days.ts";
 import type { Education, Experience, FactName, Facts, Profile } from "../data/types.ts";
 import {
   capital,
@@ -19,6 +20,7 @@ export interface Row {
 }
 
 export const LABELS: Record<FactName, string> = {
+  deadline: "Deadline",
   start: "Start",
   term_length: "Length",
   education: "Degree",
@@ -39,7 +41,7 @@ const WEIGHT: Record<Row["state"], number> = {
 };
 
 /** What the posting asks, with the problems first, and what it does not mention. */
-export function readRows(facts: Facts, flags: Flag[], me: Profile) {
+export function readRows(facts: Facts, flags: Flag[], me: Profile, today: Day) {
   const rows: Row[] = [];
   const missing: FactName[] = [];
   for (const fact of ORDER) {
@@ -56,9 +58,15 @@ export function readRows(facts: Facts, flags: Flag[], me: Profile) {
         quotes,
       });
     } else {
-      const row = { fact, label: LABELS[fact], asks: asks(facts, fact), quotes };
+      const row = { fact, label: LABELS[fact], asks: asks(facts, fact, today), quotes };
       if (flag) rows.push({ ...row, state: flag.level, message: flag.message });
-      else rows.push({ ...row, state: isCompared(fact, facts, me) ? "fits" : "info" });
+      else if (!quotes.length) {
+        rows.push({
+          ...row,
+          state: "fits",
+          message: "From the job board. The text doesn’t say it.",
+        });
+      } else rows.push({ ...row, state: isCompared(fact, facts, me) ? "fits" : "info" });
     }
   }
   return { rows: rows.toSorted((a, b) => WEIGHT[a.state] - WEIGHT[b.state]), missing };
@@ -77,10 +85,13 @@ function isCompared(fact: FactName, facts: Facts, me: Profile): boolean {
   return true;
 }
 
-function asks(facts: Facts, fact: FactName): string {
+function asks(facts: Facts, fact: FactName, today: Day): string {
   const { start, term_length, education, graduation, experience, school, work_authorization } =
     facts;
+  const deadline = facts.deadline.value;
   switch (fact) {
+    case "deadline":
+      return deadline ? describeDue(deadline, today) : "";
     case "start":
       return start.value ? capital(describeStart(start.value)) : "";
     case "term_length":

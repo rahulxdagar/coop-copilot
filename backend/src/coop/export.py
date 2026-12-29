@@ -6,7 +6,7 @@ The web app reads this file. It holds everything needed to keep using the app wi
 import json
 from collections.abc import Iterable
 from dataclasses import fields
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
 from coop.facts import Fact, Facts
@@ -58,4 +58,6 @@ def _plain(value: Any) -> Any:
     """Named tuples such as Months become objects with names, not lists."""
     if hasattr(value, "_asdict"):
         return {name: _plain(part) for name, part in value._asdict().items()}
+    if isinstance(value, date):
+        return value.isoformat()
     return value

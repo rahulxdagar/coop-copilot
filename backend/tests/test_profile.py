@@ -41,6 +41,7 @@ def posting(text: str, title: str = "Intern") -> Posting:
         ("Duration: 2 months", "Lasts 2 months, you want 4 to 12 months"),
         ("Duration: 16 months or more", "Lasts 16 months or longer, you want 4 to 12 months"),
         ("Starting in September 2026", "Started already (September 2026)"),
+        ("Applications close: 16 December 2026", "The deadline was December 16, 2026"),
         (
             "This job is only open to students of Waterloo University",
             "Only for students of Waterloo University",
@@ -69,6 +70,7 @@ def test_conflict(text: str, message: str) -> None:
         "graduating in December 2027 or later",
         "Duration: 12 months or more",
         "Starting in December 2026",
+        "Apply by December 29, 2026",
         "This job is only open to students of Example University",
         "Must be legally authorized to work in Canada",
         "Duration: 8 months\nStarting in May 2027\nMust return to school after the internship",

@@ -1,6 +1,7 @@
 """What we want to know about a posting. Every answer carries the exact words it came from."""
 
 from dataclasses import dataclass
+from datetime import date
 from enum import StrEnum
 from typing import NamedTuple
 
@@ -15,6 +16,8 @@ class Status(StrEnum):
 
 class Method(StrEnum):
     RULE = "rule"
+    FIELD = "field"
+    """The job board gives it in a field of its own, so there are no words to quote."""
     AI = "ai"
 
 
@@ -109,3 +112,4 @@ class Facts:
     returns_to_school: Fact[bool]
     school: Fact[str]
     work_authorization: Fact[WorkAuthorization]
+    deadline: Fact[date]

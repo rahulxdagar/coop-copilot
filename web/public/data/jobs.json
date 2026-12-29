@@ -80,6 +80,11 @@
      "quotes": [
       "You must be authorized to work in Canada."
      ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -169,6 +174,11 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -244,6 +254,11 @@
      "quotes": []
     },
     "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -324,6 +339,11 @@
      "quotes": [
       "Candidates must be Canadian citizens or permanent residents."
      ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -338,7 +358,7 @@
    "published": "2026-12-21",
    "first_seen": "2026-12-29",
    "software": true,
-   "text": "Gravy Boat brings food from small kitchens to big offices.\nWhat you will do\nBuild the page where 300 people order lunch at the same minute.\nTest it with a keyboard, a screen reader and a slow phone.\nWhat we look for\nSolid HTML, CSS and TypeScript. React helps.\nCurrently enrolled in a university or college program.\nAn eye for the detail that is one pixel off.\nThe internship lasts 4 to 8 months and can start in May 2027.\nApplicants must have a valid work permit for the full length of the internship.",
+   "text": "Gravy Boat brings food from small kitchens to big offices.\nWhat you will do\nBuild the page where 300 people order lunch at the same minute.\nTest it with a keyboard, a screen reader and a slow phone.\nWhat we look for\nSolid HTML, CSS and TypeScript. React helps.\nCurrently enrolled in a university or college program.\nAn eye for the detail that is one pixel off.\nThe internship lasts 4 to 8 months and can start in May 2027.\nApplicants must have a valid work permit for the full length of the internship.\nApplications close on January 5, 2027.",
    "facts": {
     "term_length": {
      "status": "found",
@@ -398,6 +418,13 @@
      "value": "must be allowed to work in the country",
      "quotes": [
       "Applicants must have a valid work permit for the full length of the internship."
+     ]
+    },
+    "deadline": {
+     "status": "found",
+     "value": "2027-01-05",
+     "quotes": [
+      "Applications close on January 5, 2027."
      ]
     }
    }
@@ -477,6 +504,11 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -542,6 +574,11 @@
      "quotes": []
     },
     "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -622,6 +659,11 @@
      "quotes": [
       "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
      ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -676,6 +718,11 @@
      "quotes": []
     },
     "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -741,6 +788,11 @@
      "quotes": [
       "We do not offer immigration sponsorship."
      ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -816,6 +868,11 @@
      "quotes": [
       "Visa sponsorship is available for this position."
      ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -890,6 +947,11 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "found",
+     "value": "2027-01-12",
+     "quotes": []
     }
    }
   },
@@ -904,7 +966,7 @@
    "published": "2026-12-10",
    "first_seen": "2026-12-29",
    "software": true,
-   "text": "A small lab next to the campus that builds arms for people who cannot use their own.\nThe work\nWrite motion planning code in C++ and Python, and test it on a real arm.\nSafety comes first, second and third.\nWho can apply\nThis position is only open to students of Lakeshore University who are in the co-op program.\nYou are pursuing a degree in Engineering or Computer Science.\nLength: 4 months\nStart date: May 2027",
+   "text": "A small lab next to the campus that builds arms for people who cannot use their own.\nThe work\nWrite motion planning code in C++ and Python, and test it on a real arm.\nSafety comes first, second and third.\nWho can apply\nThis position is only open to students of Lakeshore University who are in the co-op program.\nYou are pursuing a degree in Engineering or Computer Science.\nLength: 4 months\nStart date: May 2027\nApplication deadline: January 15, 2026",
    "facts": {
     "term_length": {
      "status": "found",
@@ -965,6 +1027,13 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
+      "Application deadline: January 15, 2026"
+     ]
     }
    }
   },
@@ -1043,6 +1112,11 @@
      "quotes": [
       "You must be legally authorized to work in Canada."
      ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -1057,7 +1131,7 @@
    "published": "2026-11-19",
    "first_seen": "2026-12-29",
    "software": true,
-   "text": "We make apps for museums, so that visitors look at the wall and not at the phone.\nYou will\nBuild screens in Swift or Kotlin with one other developer.\nVisit the museum, watch people use the app, and fix what confuses them.\nYou have\nA place in a co-op program at a Canadian university or college.\nSomething you made that runs on a phone.\nDates\nJanuary 2027 to April 2027",
+   "text": "We make apps for museums, so that visitors look at the wall and not at the phone.\nYou will\nBuild screens in Swift or Kotlin with one other developer.\nVisit the museum, watch people use the app, and fix what confuses them.\nYou have\nA place in a co-op program at a Canadian university or college.\nSomething you made that runs on a phone.\nDates\nJanuary 2027 to April 2027\nPlease apply by December 20.",
    "facts": {
     "term_length": {
      "status": "found",
@@ -1109,6 +1183,13 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "deadline": {
+     "status": "found",
+     "value": "2026-12-20",
+     "quotes": [
+      "Please apply by December 20."
+     ]
     }
    }
   },
@@ -1175,6 +1256,11 @@
      "quotes": [
       "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
      ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -1190,7 +1276,7 @@
    "published": "2026-12-11",
    "first_seen": "2026-12-29",
    "software": true,
-   "text": "Toque Health helps clinics spot patients who wait too long for a specialist.\nThe internship\nYou will train and test models that sort referral letters, and measure where they go wrong.\nYou will work with two scientists and a nurse, who will tell you when a good score is still a bad idea.\nRequirements\nCurrently pursuing a Master's degree or PhD in Computer Science, Statistics or a similar field.\nHands-on work with PyTorch and scikit-learn.\nGraduating in December 2027 or later.\nNice to have\nTwo or more years of experience with health data.\nFrench.\nLength\n8 months, May 2027 to December 2027\nWe are unable to provide visa sponsorship for this position.",
+   "text": "Toque Health helps clinics spot patients who wait too long for a specialist.\nThe internship\nYou will train and test models that sort referral letters, and measure where they go wrong.\nYou will work with two scientists and a nurse, who will tell you when a good score is still a bad idea.\nRequirements\nCurrently pursuing a Master's degree or PhD in Computer Science, Statistics or a similar field.\nHands-on work with PyTorch and scikit-learn.\nGraduating in December 2027 or later.\nNice to have\nTwo or more years of experience with health data.\nFrench.\nLength\n8 months, May 2027 to December 2027\nWe are unable to provide visa sponsorship for this position.\nApplication deadline: January 31, 2027",
    "facts": {
     "term_length": {
      "status": "found",
@@ -1259,6 +1345,13 @@
      "value": "no sponsorship",
      "quotes": [
       "We are unable to provide visa sponsorship for this position."
+     ]
+    },
+    "deadline": {
+     "status": "found",
+     "value": "2027-01-31",
+     "quotes": [
+      "Application deadline: January 31, 2027"
      ]
     }
    }
@@ -1343,6 +1436,11 @@
      "quotes": []
     },
     "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
      "status": "unknown",
      "value": null,
      "quotes": []

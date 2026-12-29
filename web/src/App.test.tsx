@@ -53,6 +53,18 @@ describe("the job feed", () => {
     expect(row(/Lockwood Signal/).textContent).toContain("Only for citizens");
   });
 
+  it("shows how long a job is open, and the last day to apply", async () => {
+    const user = await open();
+    expect(row(/Gravy Boat/).textContent).toContain("Posted 8 days ago");
+    expect(row(/Gravy Boat/).textContent).toContain("Apply by January 5, in 7 days");
+    expect(row(/Sugar Shack/).textContent).toContain("The deadline was December 20");
+    expect(row(/Sugar Shack/).textContent).not.toContain("Apply by");
+    await user.click(row(/Portage Maps/));
+    const deadline = within(reader()).getByRole("button", { name: /Deadline/ });
+    expect(deadline.textContent).toContain("January 12, in 14 days");
+    expect(deadline.textContent).toContain("From the job board");
+  });
+
   it("steps the graduation month", async () => {
     const user = await open();
     await user.click(screen.getByRole("button", { name: "graduation: less" }));

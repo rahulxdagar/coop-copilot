@@ -3,7 +3,7 @@
 import hashlib
 import json
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from enum import StrEnum
 
 
@@ -36,6 +36,8 @@ class Posting:
     employment_type: str | None = None
     department: str | None = None
     published_at: datetime | None = None
+    deadline: date | None = None
+    """The last day to apply, if the board has a field for it. Most boards do not."""
 
     @property
     def key(self) -> str:
@@ -56,6 +58,8 @@ class Posting:
             self.employment_type,
             self.department,
         ]
+        if self.deadline:
+            content.append(self.deadline.isoformat())
         return hashlib.sha256(json.dumps(content, ensure_ascii=False).encode()).hexdigest()
 
     @property

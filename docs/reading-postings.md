@@ -1,7 +1,8 @@
 # How requirements are read
 
-A posting is plain text written for people. Fixed rules look for eight things in it: term length, start date, years of
-experience, education, graduation date, returning to school, a specific school, and permission to work.
+A posting is plain text written for people. Fixed rules look for nine things in it: term length, start date, years of
+experience, education, graduation date, returning to school, a specific school, permission to work, and the last day to
+apply.
 
 ## The rules never guess
 
@@ -23,6 +24,14 @@ Some cases that need care:
   experience, and "regardless of citizenship" is not a work permit rule.
 - **Two languages.** Some Quebec postings are in French, so the main rules know both.
 
+## The last day to apply
+
+Most companies never give one. Some write it in the text, and Greenhouse has a field for it, which wins over the text.
+
+- "Apply by January 5" has no year. It means the first January 5 after the job was posted.
+- A deadline from before the job was posted is a typing mistake, so it is "unclear" and you see the sentence.
+- Greenhouse gives a moment, such as 3 AM in Toronto, and not a day. The app shows the last full day.
+
 ## Conflicts
 
 The facts are compared with a profile (`backend/profile.example.json`). A **conflict** means that the posting, taken
@@ -40,6 +49,8 @@ company boards that had never been used before, most of them in the US:
   Those were fixed afterwards, so the number above is from before the fixes.
 - In 8,059 postings of all kinds, all 11,264 quotes appear word for word in their posting.
 - One posting takes about 3 milliseconds.
+- In the same 8,059 postings, 113 gave a deadline: 64 in the text and 49 in the field. Each date from the text was compared
+  with its sentence, and all were right. None of the 44 open software jobs for students gave one.
 
 This is a first measurement. A set of postings labelled by hand, with precision and recall, is planned for Phase 3.
 

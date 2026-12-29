@@ -13,6 +13,7 @@ const none: Facts = {
   returns_to_school: nothing,
   school: nothing,
   work_authorization: nothing,
+  deadline: nothing,
 };
 const quoted = (...quotes: string[]) => ({ status: "found" as const, value: null, quotes });
 

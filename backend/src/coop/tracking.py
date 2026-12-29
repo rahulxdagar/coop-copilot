@@ -4,7 +4,7 @@ import hashlib
 import json
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field, replace
-from datetime import datetime
+from datetime import date, datetime
 from importlib.resources import files
 from typing import Any
 
@@ -111,6 +111,8 @@ def _tracked(job: dict[str, Any]) -> Tracked:
                 "source": Source(posting["source"]),
                 "locations": tuple(posting["locations"]),
                 "published_at": datetime.fromisoformat(published) if published else None,
+                # Files from before 2026-12-30 do not have it.
+                "deadline": date.fromisoformat(deadline) if (deadline := posting.get("deadline")) else None,
             }
         ),
         first_seen=datetime.fromisoformat(job["first_seen"]),
@@ -119,6 +121,6 @@ def _tracked(job: dict[str, Any]) -> Tracked:
 
 
 def _encode(value: object) -> str:
-    if isinstance(value, datetime):
+    if isinstance(value, date):
         return value.isoformat()
     raise TypeError(f"cannot save {type(value).__name__}")

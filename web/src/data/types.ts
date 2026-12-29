@@ -47,6 +47,8 @@ export interface Facts {
   returns_to_school: Fact<boolean>;
   school: Fact<string>;
   work_authorization: Fact<WorkAuthorization>;
+  /** The last day to apply, such as "2027-01-15". No quotes if it comes from a field of the job board. */
+  deadline: Fact<string>;
 }
 
 export type FactName = keyof Facts;

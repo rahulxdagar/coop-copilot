@@ -1,3 +1,4 @@
+import type { Day } from "../data/days.ts";
 import type { Graduation, Months, Season, Start, YearMonth } from "../data/types.ts";
 
 const MONTHS = [
@@ -73,6 +74,10 @@ export function startRange({ year, month, season }: Start): [YearMonth, YearMont
 /** Counts months from year 0, so that dates can be compared and subtracted. */
 export function monthCount({ year, month }: YearMonth): number {
   return year * 12 + month - 1;
+}
+
+export function monthOf(day: Day): YearMonth {
+  return { year: Number(day.slice(0, 4)), month: Number(day.slice(5, 7)) };
 }
 
 export function fromMonthCount(count: number): YearMonth {

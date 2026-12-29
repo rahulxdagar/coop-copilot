@@ -39,6 +39,8 @@ EXTRA_TEXTS = (
     "PhD degree in Physics",
     "Bachelor's degree in Computer Science",
     "Graduating no later than May 2027",
+    "Apply by December 28, 2026",
+    "Apply by December 29, 2026",
     "Duration: 1 month",
     "Duration: 16 months or more",
     "At least 1 year of experience",
@@ -64,6 +66,7 @@ def postings() -> list[Posting]:
             locations=tuple(row["locations"]),
             url=f"https://example.com/{row['id']}",
             text=row["text"].strip(),
+            deadline=row.get("deadline"),
             published_at=datetime.combine(date.fromisoformat(row["published"]), time(), UTC),
         )
         for row in rows

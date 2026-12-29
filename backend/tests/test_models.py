@@ -1,5 +1,5 @@
 from dataclasses import replace
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
 from coop.models import Posting, Source
 
@@ -28,3 +28,7 @@ def test_hash_ignores_location_order_and_publish_date() -> None:
         POSTING, locations=("Toronto, ON", "Ottawa, ON"), published_at=datetime(2026, 12, 29, tzinfo=UTC)
     )
     assert same.content_hash == POSTING.content_hash
+
+
+def test_a_new_deadline_is_a_change() -> None:
+    assert replace(POSTING, deadline=date(2027, 1, 8)).content_hash != POSTING.content_hash

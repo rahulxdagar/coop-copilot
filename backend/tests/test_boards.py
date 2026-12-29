@@ -1,6 +1,7 @@
 """The samples are real answers from 2026-12-29, cut to two postings each with shorter descriptions."""
 
 import json
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -83,3 +84,18 @@ def test_unexpected_answer_fails_the_whole_board(body: bytes) -> None:
 def test_board_name_cannot_change_the_address() -> None:
     url = board_url(Board(Source.ASHBY, "Superhuman Platform Inc/../x?y", "Superhuman"))
     assert url == "https://api.ashbyhq.com/posting-api/job-board/Superhuman%20Platform%20Inc%2F..%2Fx%3Fy"
+
+
+@pytest.mark.parametrize(
+    ("field", "last_day"),
+    [
+        ("2027-01-01T03:00:00-05:00", date(2026, 12, 31)),  # midnight in California
+        ("2027-01-15T23:59:00-05:00", date(2027, 1, 15)),
+        ("2027-02-12T10:22:42-05:00", date(2027, 2, 12)),
+        (None, None),
+    ],
+)
+def test_greenhouse_deadline_is_the_last_day_to_apply(field: str | None, last_day: date | None) -> None:
+    job = {"id": 1, "title": "Intern", "absolute_url": "https://x.test", "application_deadline": field}
+    [posting] = parse_jobs([job])
+    assert posting.deadline == last_day

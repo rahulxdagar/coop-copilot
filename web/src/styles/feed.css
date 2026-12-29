@@ -167,7 +167,15 @@
   gap: 3px;
 }
 
+.job-age {
+  color: var(--ink-soft);
+}
+
 .job-company {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  align-items: baseline;
   font-size: 0.875rem;
   line-height: 1.3;
 }
@@ -190,6 +198,20 @@
   content: "/";
   margin-inline: 0.6em;
   opacity: 0.6;
+}
+
+.due {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 3px 7px;
+  border: 1.5px solid currentColor;
+  text-wrap: balance;
+}
+
+.due[data-soon="true"] {
+  border-color: var(--ink);
+  background: var(--yellow);
+  color: var(--ink);
 }
 
 .job-reason {
@@ -243,7 +265,7 @@
   color: var(--cream);
 }
 
-.job[data-open="true"] .job-meta {
+.job[data-open="true"] :is(.job-meta, .job-age) {
   color: inherit;
 }
 

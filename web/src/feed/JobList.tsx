@@ -1,5 +1,6 @@
 import { Fragment, useRef } from "react";
 import { jobAddress } from "../data/address.ts";
+import { type Day, daysBetween, describeDue, howLongAgo } from "../data/days.ts";
 import { capital, describeMonths, describeStart } from "../profile/describe.ts";
 import type { Verdict } from "../profile/flags.ts";
 import { Star } from "../ui/icons.tsx";
@@ -11,6 +12,7 @@ import { placeLabel } from "./places.ts";
 interface Props {
   /** In the order they are shown. */
   jobs: JudgedJob[];
+  today: Day;
   open: string | null;
   saved: Set<string>;
   onOpen: (id: string) => void;
@@ -23,7 +25,10 @@ const GROUPS: Record<Verdict, string> = {
   conflict: "The wording rules you out",
 };
 
-export function JobList({ jobs, open, saved, onOpen, onSave }: Props) {
+/** Days until a deadline from which it gets the marker. */
+const SOON = 14;
+
+export function JobList({ jobs, today, open, saved, onOpen, onSave }: Props) {
   const list = useRef<HTMLUListElement>(null);
   useSlide(list);
   return (
@@ -31,7 +36,7 @@ export function JobList({ jobs, open, saved, onOpen, onSave }: Props) {
       {jobs.map(({ job, flags, verdict }, index) => {
         const isFirst = verdict !== jobs[index - 1]?.verdict;
         const isSaved = saved.has(job.id);
-        const { start, term_length: length } = job.facts;
+        const { start, term_length: length, deadline } = job.facts;
         return (
           <Fragment key={job.id}>
             {isFirst && (
@@ -55,13 +60,28 @@ export function JobList({ jobs, open, saved, onOpen, onSave }: Props) {
               >
                 <Tile company={job.company} verdict={verdict} />
                 <span className="job-words">
-                  <span className="job-company">{job.company}</span>
+                  <span className="job-company">
+                    {job.company}
+                    {job.published && (
+                      <span className="job-age label">
+                        Posted {howLongAgo(job.published.slice(0, 10), today)}
+                      </span>
+                    )}
+                  </span>
                   <span className="job-title">{job.title}</span>
                   <span className="job-meta label">
                     <span>{placeLabel(job)}</span>
                     {start.value && <span>{capital(describeStart(start.value))}</span>}
                     {length.value && <span>{describeMonths(length.value)}</span>}
                   </span>
+                  {deadline.value && deadline.value >= today && (
+                    <span
+                      className="due label"
+                      data-soon={daysBetween(today, deadline.value) <= SOON}
+                    >
+                      Apply by {describeDue(deadline.value, today)}
+                    </span>
+                  )}
                   {flags[0] && (
                     <span className={`job-reason ${verdict}`}>
                       {flags[0].message}

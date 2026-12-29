@@ -1,5 +1,6 @@
+import json
 from dataclasses import replace
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 from coop.boards import BoardResult
 from coop.models import Posting, Source
@@ -88,6 +89,16 @@ def test_other_jobs_on_the_board_are_ignored() -> None:
 def test_snapshot_survives_saving_and_loading() -> None:
     snapshot = run(fetched(JOB, OTHER), fetched(OTHER)).snapshot
     assert from_json(to_json(snapshot)) == snapshot
+
+
+def test_deadline_survives_and_older_files_without_one_still_load() -> None:
+    saved = to_json(run(fetched(replace(JOB, deadline=date(2027, 1, 8)))).snapshot)
+    [job] = from_json(saved).jobs.values()
+    assert job.posting.deadline == date(2027, 1, 8)
+    older = json.loads(saved)
+    del older["jobs"][JOB.key]["posting"]["deadline"]
+    [job] = from_json(json.dumps(older)).jobs.values()
+    assert job.posting.deadline is None
 
 
 def test_new_rules_ask_for_the_whole_board_again() -> None:

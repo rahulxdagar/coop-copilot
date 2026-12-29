@@ -6,9 +6,10 @@ rule does not understand, or says two different things, the answer is "unclear",
 
 import re
 from collections.abc import Sequence
-from datetime import datetime
+from datetime import date, datetime
 
 from coop.dates import (
+    DAY,
     MONTH_RANGE,
     MONTH_YEAR,
     SEASON,
@@ -16,6 +17,7 @@ from coop.dates import (
     SEASON_YEAR,
     YEAR,
     YEAR_ALONE,
+    day_after,
     month_number,
     periods,
     season_named,
@@ -28,6 +30,7 @@ from coop.facts import (
     Fact,
     Facts,
     Graduation,
+    Method,
     Months,
     Start,
     WorkAuthorization,
@@ -52,6 +55,7 @@ def extract(posting: Posting) -> Facts:
         returns_to_school=returns_to_school(parts),
         school=school(parts),
         work_authorization=work_authorization(parts),
+        deadline=deadline(parts, posting),
     )
 
 
@@ -447,3 +451,38 @@ def work_authorization(parts: Sequence[Sentence]) -> Fact[WorkAuthorization]:
         if kind in answers:
             return found(kind, answers[kind])
     return next((unclear(part.quote) for part in body if _NATIONALITY.search(part.text)), Fact())
+
+
+# --- Until when you can apply ---
+
+_APPLY_BY = re.compile(
+    r"\b(application deadline|deadline (to apply|for appl\w+)|clos(e|ing) date"
+    r"|apply (\w+ ){0,3}(by|before|no later than|until)"
+    r"|applications? (will )?(close|due|must be (received|submitted|in))[sd]?|(are|is) due"
+    r"|(posting|position|role|job|window) (will )?(close|expire)s?"
+    r"|submit \w+ (application|resume)\w* (by|before))\b",
+    re.IGNORECASE,
+)
+_SOON_AFTER = 45
+
+
+def deadline(parts: Sequence[Sentence], posting: Posting) -> Fact[date]:
+    if posting.deadline:
+        return found(posting.deadline, method=Method.FIELD)
+    published = posting.published_at.date() if posting.published_at else None
+    for part in parts:
+        if match := _APPLY_BY.search(part.text):
+            day = DAY.search(part.text, match.end(), match.end() + _SOON_AFTER)
+            quote = part.quote
+        elif _APPLY_BY.search(part.label):
+            # A heading "Deadline to apply" with only the day under it.
+            day = DAY.match(part.text)
+            quote = f"{part.label}\n{part.quote}"
+        else:
+            continue
+        if day:
+            value = day_after(day, published)
+            # Some companies write last year by mistake. Nothing closes before it opens.
+            is_possible = value and (published is None or value >= published)
+            return found(value, quote) if value and is_possible else unclear(quote)
+    return Fact()

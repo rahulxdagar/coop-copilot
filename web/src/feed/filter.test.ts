@@ -7,7 +7,7 @@ import { choices, type JudgedJob, matches, NO_FILTERS, order, termOf, waysOut } 
 import { placeLabel, placesOf } from "./places.ts";
 
 const jobs: JudgedJob[] = (file.jobs as Job[]).map((job) => {
-  const flags = findFlags(job.facts, file.profile as Profile, { year: 2026, month: 12 });
+  const flags = findFlags(job.facts, file.profile as Profile, "2026-12-29");
   return { job, flags, verdict: verdict(flags) };
 });
 const nobody = new Set<string>();

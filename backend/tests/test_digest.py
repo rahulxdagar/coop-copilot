@@ -74,6 +74,12 @@ def test_no_new_jobs_means_no_email(tmp_path: Path) -> None:
     assert outbox.sent == []
 
 
+def test_email_says_until_when_you_can_apply() -> None:
+    email = write_email(matches(replace(JOB, text="Applications close on January 8, 2027.")))
+    assert "apply by January 8, 2027" in email.text
+    assert "apply by January 8, 2027" in email.html
+
+
 def test_conflicts_come_last_with_the_words() -> None:
     strict = replace(JOB, id="3", company="A first company", text="Maximum 3 years of experience")
     email = write_email(matches(strict, JOB))

@@ -4,7 +4,7 @@ import html
 import json
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from typing import Any
 from urllib.parse import quote
 
@@ -67,6 +67,7 @@ def _greenhouse(board: Board, job: Json) -> Posting:
         text=html_to_text(html.unescape(job.get("content") or "")),
         department=_first(d.get("name") for d in job.get("departments") or []),
         published_at=_iso_date(job.get("first_published")),
+        deadline=_last_day(_iso_date(job.get("application_deadline"))),
     )
 
 
@@ -147,3 +148,11 @@ def _first(values: Iterable[str | None]) -> str | None:
 
 def _iso_date(value: str | None) -> datetime | None:
     return datetime.fromisoformat(value) if value else None
+
+
+def _last_day(deadline: datetime | None) -> date | None:
+    """The last day you can still apply.
+
+    "January 1, 3:00 in Toronto" is midnight in California, so the last day is December 31.
+    """
+    return (deadline - timedelta(hours=6)).date() if deadline else None

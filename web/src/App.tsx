@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { canGoBack, jobAddress, useView } from "./data/address.ts";
+import { dayOf } from "./data/days.ts";
 import { loadJobs } from "./data/load.ts";
 import { useRemembered } from "./data/remember.ts";
-import type { JobFile, YearMonth } from "./data/types.ts";
+import type { JobFile } from "./data/types.ts";
 import { FilterBar } from "./feed/FilterBar.tsx";
 import { choices, type Filters, type JudgedJob, matches, order, waysOut } from "./feed/filter.ts";
 import { JobList } from "./feed/JobList.tsx";
 import { Wall } from "./hero/Wall.tsx";
+import { monthOf } from "./profile/describe.ts";
 import { findFlags, type Verdict, verdict } from "./profile/flags.ts";
 import { ProfileSentence } from "./profile/ProfileSentence.tsx";
 import { DEFAULT_PROFILE, isProfile } from "./profile/profile.ts";
@@ -56,11 +58,8 @@ function Ready({ file }: { file: JobFile }) {
   const listPosition = useRef(0);
 
   const saved = useMemo(() => new Set(savedIds), [savedIds]);
-  const today = useMemo<YearMonth>(() => {
-    // The made-up jobs always look as they did on the day they were written.
-    const now = file.sample ? new Date(file.made_at) : new Date();
-    return { year: now.getFullYear(), month: now.getMonth() + 1 };
-  }, [file]);
+  // The made-up jobs always look as they did on the day they were written.
+  const today = useMemo(() => dayOf(file.sample ? new Date(file.made_at) : new Date()), [file]);
 
   const jobs = useMemo<JudgedJob[]>(
     () =>
@@ -224,7 +223,7 @@ function Ready({ file }: { file: JobFile }) {
             <h1 className="poster">
               Skip the <span className="whole">co-ops</span> that rule you out
             </h1>
-            <ProfileSentence profile={profile} onChange={setProfile} today={today} />
+            <ProfileSentence profile={profile} onChange={setProfile} today={monthOf(today)} />
             <p className="sentence-note">
               Your answers stay in this browser.{" "}
               {isChanged && (
@@ -263,6 +262,7 @@ function Ready({ file }: { file: JobFile }) {
           <div className="feed-columns">
             <JobList
               jobs={shown}
+              today={today}
               open={isWide ? openId : null}
               saved={saved}
               onOpen={openJob}
