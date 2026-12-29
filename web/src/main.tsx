@@ -6,6 +6,7 @@ import "./styles/base.css";
 import "./styles/hero.css";
 import "./styles/feed.css";
 import "./styles/reader.css";
+import "./styles/tracker.css";
 import { App } from "./App.tsx";
 
 const root = document.getElementById("root");

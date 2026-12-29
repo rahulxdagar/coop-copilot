@@ -10,7 +10,6 @@ const jobs: JudgedJob[] = (file.jobs as Job[]).map((job) => {
   const flags = findFlags(job.facts, file.profile as Profile, "2026-12-29");
   return { job, flags, verdict: verdict(flags) };
 });
-const nobody = new Set<string>();
 const at = (...locations: string[]) => ({ locations });
 
 describe("places", () => {
@@ -46,8 +45,8 @@ describe("terms", () => {
 });
 
 describe("filters", () => {
-  const find = (filters: Partial<typeof NO_FILTERS>, saved = nobody) =>
-    jobs.filter((job) => matches(job, { ...NO_FILTERS, ...filters }, saved));
+  const find = (filters: Partial<typeof NO_FILTERS>) =>
+    jobs.filter((job) => matches(job, { ...NO_FILTERS, ...filters }));
 
   it("searches every word, without accents", () => {
     expect(find({ search: "montreal machine" }).map(({ job }) => job.company)).toEqual([
@@ -68,13 +67,13 @@ describe("filters", () => {
 
   it("counts what each choice would show", () => {
     const filters = { ...NO_FILTERS, places: ["Ottawa"] };
-    for (const { name, count } of choices(jobs, filters, nobody, "terms")) {
+    for (const { name, count } of choices(jobs, filters, "terms")) {
       expect(find({ ...filters, terms: [name] })).toHaveLength(count);
     }
     // The choice in the list itself does not hide the other choices.
-    const places = choices(jobs, filters, nobody, "places");
+    const places = choices(jobs, filters, "places");
     expect(places.find(({ name }) => name === "Toronto")?.count).toBeGreaterThan(1);
-    expect(choices(jobs, NO_FILTERS, nobody, "terms").map(({ name }) => name)).toEqual([
+    expect(choices(jobs, NO_FILTERS, "terms").map(({ name }) => name)).toEqual([
       "Winter 2027",
       "Summer 2027",
       "Fall 2027",
@@ -95,7 +94,7 @@ describe("filters", () => {
   it("offers a way out of an empty result", () => {
     const filters = { ...NO_FILTERS, places: ["Halifax"], search: "bank" };
     expect(find(filters)).toHaveLength(0);
-    expect(waysOut(jobs, filters, nobody).map(({ label, count }) => [label, count])).toEqual([
+    expect(waysOut(jobs, filters).map(({ label, count }) => [label, count])).toEqual([
       ["“bank”", 1],
       ["Halifax", find({ search: "bank" }).length],
     ]);
@@ -104,16 +103,16 @@ describe("filters", () => {
 
 it("a view survives the trip through the address", () => {
   const view = {
+    page: "tracker" as const,
     filters: {
       search: "c++ & rust",
       places: ["Montréal", "Toronto"],
       terms: ["Doesn't say"],
       verdicts: ["clear" as const],
-      savedOnly: true,
     },
     job: "lever/a b/1",
   };
   expect(readView(writeView(view))).toEqual(view);
-  expect(writeView({ filters: NO_FILTERS, job: null })).toBe("");
+  expect(writeView({ page: "jobs", filters: NO_FILTERS, job: null })).toBe("");
   expect(readView("?show=nonsense").filters.verdicts).toEqual([]);
 });

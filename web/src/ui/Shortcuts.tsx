@@ -1,24 +1,26 @@
 import { useEffect, useRef } from "react";
 
-type Key = "j" | "k" | "s" | "/" | "Escape";
+export type Key = "j" | "k" | "s" | "t" | "/" | "Escape";
 
 const KEYS: [key: string, meaning: string][] = [
   ["J", "next job"],
   ["K", "previous job"],
   ["S", "save or remove"],
   ["/", "search"],
+  ["T", "tracker and back"],
   ["?", "this list"],
 ];
 
 /** One key does one thing, as long as you are not typing in a field. */
-export function Shortcuts({ actions }: { actions: Record<Key, () => void> }) {
+export function Shortcuts({ actions }: { actions: Partial<Record<Key, () => void>> }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const latest = useRef(actions);
   latest.current = actions;
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      if (event.metaKey || event.ctrlKey || event.altKey || dialog.current?.open) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (document.querySelector("dialog[open]")) return;
       const target = event.target as HTMLElement;
       if (target.closest("input, select, textarea")) {
         if (event.key === "Escape") target.blur();

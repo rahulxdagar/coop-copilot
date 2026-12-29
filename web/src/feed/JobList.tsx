@@ -1,8 +1,11 @@
 import { Fragment, useRef } from "react";
-import { jobAddress } from "../data/address.ts";
-import { type Day, daysBetween, describeDue, howLongAgo } from "../data/days.ts";
+import { follow, jobAddress } from "../data/address.ts";
+import { type Day, howLongAgo } from "../data/days.ts";
+import type { Job } from "../data/types.ts";
 import { capital, describeMonths, describeStart } from "../profile/describe.ts";
 import type { Verdict } from "../profile/flags.ts";
+import { type Application, isUntouched, STAGE_NAMES } from "../tracker/tracker.ts";
+import { Due } from "../ui/Due.tsx";
 import { Star } from "../ui/icons.tsx";
 import { useSlide } from "../ui/motion.ts";
 import { Tile } from "../ui/Tile.tsx";
@@ -14,9 +17,10 @@ interface Props {
   jobs: JudgedJob[];
   today: Day;
   open: string | null;
-  saved: Set<string>;
+  /** The jobs in your tracker, by id. */
+  tracked: Map<string, Application>;
   onOpen: (id: string) => void;
-  onSave: (id: string) => void;
+  onSave: (job: Job) => void;
 }
 
 const GROUPS: Record<Verdict, string> = {
@@ -25,17 +29,15 @@ const GROUPS: Record<Verdict, string> = {
   conflict: "The wording rules you out",
 };
 
-/** Days until a deadline from which it gets the marker. */
-const SOON = 14;
-
-export function JobList({ jobs, today, open, saved, onOpen, onSave }: Props) {
+export function JobList({ jobs, today, open, tracked, onOpen, onSave }: Props) {
   const list = useRef<HTMLUListElement>(null);
   useSlide(list);
   return (
     <ul className="jobs" ref={list}>
       {jobs.map(({ job, flags, verdict }, index) => {
         const isFirst = verdict !== jobs[index - 1]?.verdict;
-        const isSaved = saved.has(job.id);
+        const mine = tracked.get(job.id);
+        const isInProgress = mine && !isUntouched(mine);
         const { start, term_length: length, deadline } = job.facts;
         return (
           <Fragment key={job.id}>
@@ -51,17 +53,15 @@ export function JobList({ jobs, today, open, saved, onOpen, onSave }: Props) {
               <a
                 href={`?job=${encodeURIComponent(jobAddress(job.id))}`}
                 aria-current={job.id === open ? "true" : undefined}
-                onClick={(event) => {
-                  // Leave "open in a new tab" to the browser.
-                  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-                  event.preventDefault();
-                  onOpen(job.id);
-                }}
+                onClick={(event) => follow(event, () => onOpen(job.id))}
               >
                 <Tile company={job.company} verdict={verdict} />
                 <span className="job-words">
                   <span className="job-company">
                     {job.company}
+                    {mine && mine.stage !== "saved" && (
+                      <span className="job-stage label">{STAGE_NAMES[mine.stage]}</span>
+                    )}
                     {job.published && (
                       <span className="job-age label">
                         Posted {howLongAgo(job.published.slice(0, 10), today)}
@@ -75,12 +75,7 @@ export function JobList({ jobs, today, open, saved, onOpen, onSave }: Props) {
                     {length.value && <span>{describeMonths(length.value)}</span>}
                   </span>
                   {deadline.value && deadline.value >= today && (
-                    <span
-                      className="due label"
-                      data-soon={daysBetween(today, deadline.value) <= SOON}
-                    >
-                      Apply by {describeDue(deadline.value, today)}
-                    </span>
+                    <Due field="Apply by" day={deadline.value} today={today} />
                   )}
                   {flags[0] && (
                     <span className={`job-reason ${verdict}`}>
@@ -93,11 +88,15 @@ export function JobList({ jobs, today, open, saved, onOpen, onSave }: Props) {
               <button
                 type="button"
                 className="save"
-                aria-pressed={isSaved}
-                aria-label={`Save ${job.title} at ${job.company}`}
-                onClick={() => onSave(job.id)}
+                aria-pressed={isInProgress ? undefined : Boolean(mine)}
+                aria-label={
+                  isInProgress
+                    ? `Your notes on ${job.title} at ${job.company}`
+                    : `Save ${job.title} at ${job.company}`
+                }
+                onClick={() => onSave(job)}
               >
-                <Star filled={isSaved} />
+                <Star filled={Boolean(mine)} />
               </button>
             </li>
           </Fragment>

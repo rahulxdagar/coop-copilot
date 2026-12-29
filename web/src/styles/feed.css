@@ -171,6 +171,17 @@
   color: var(--ink-soft);
 }
 
+.job-stage {
+  padding: 1px 6px;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.job[data-open="true"] .job-stage {
+  background: var(--cream);
+  color: var(--ink);
+}
+
 .job-company {
   display: flex;
   flex-wrap: wrap;
@@ -181,6 +192,7 @@
 }
 
 .job-title {
+  text-wrap: balance;
   font-size: 1.125rem;
   font-weight: 750;
   line-height: 1.25;
@@ -208,10 +220,17 @@
   text-wrap: balance;
 }
 
-.due[data-soon="true"] {
+/* "Soon" gets the marker, and "late" is as loud as a poster. */
+.due[data-urgency="soon"] {
   border-color: var(--ink);
   background: var(--yellow);
   color: var(--ink);
+}
+
+.due[data-urgency="late"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--yellow);
 }
 
 .job-reason {
@@ -333,6 +352,8 @@
   left: 50%;
   translate: -50% 0;
   z-index: 10;
+  width: max-content;
+  max-width: calc(100% - 24px);
 }
 
 .toast p {
@@ -344,7 +365,7 @@
   background: var(--ink);
   color: var(--cream);
   font-weight: 600;
-  white-space: nowrap;
+  line-height: 1.4;
   animation: rise 0.3s cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 

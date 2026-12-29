@@ -17,7 +17,8 @@ const turned = (degrees: number) => `perspective(300px) rotateX(${degrees}deg)`;
 
 interface Props {
   company: string;
-  verdict: Verdict;
+  /** "own" is a job without a posting to check. */
+  verdict: Verdict | "own";
   /** Tiles on the wall flip one after the other. */
   delay?: number;
   /** Also flip when the tile appears. */

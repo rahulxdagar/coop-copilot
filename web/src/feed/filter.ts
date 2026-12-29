@@ -16,7 +16,6 @@ export interface Filters {
   places: string[];
   terms: string[];
   verdicts: Verdict[];
-  savedOnly: boolean;
 }
 
 export const NO_FILTERS: Filters = {
@@ -24,7 +23,6 @@ export const NO_FILTERS: Filters = {
   places: [],
   terms: [],
   verdicts: [],
-  savedOnly: false,
 };
 
 export const UNKNOWN_TERM = "Doesn't say";
@@ -39,9 +37,8 @@ export function termOf(start: Start | null): string {
   return `${capital(season)} ${year}`;
 }
 
-export function matches({ job, verdict }: JudgedJob, filters: Filters, saved: Set<string>) {
+export function matches({ job, verdict }: JudgedJob, filters: Filters) {
   return (
-    (!filters.savedOnly || saved.has(job.id)) &&
     (!filters.verdicts.length || filters.verdicts.includes(verdict)) &&
     (!filters.terms.length || filters.terms.includes(termOf(job.facts.start.value))) &&
     (!filters.places.length || placesOf(job).some((place) => filters.places.includes(place))) &&
@@ -62,18 +59,13 @@ export interface Choice {
   count: number;
 }
 
-export function choices(
-  jobs: JudgedJob[],
-  filters: Filters,
-  saved: Set<string>,
-  list: "places" | "terms",
-): Choice[] {
+export function choices(jobs: JudgedJob[], filters: Filters, list: "places" | "terms"): Choice[] {
   const namesOf = ({ job }: JudgedJob) =>
     list === "places" ? placesOf(job) : [termOf(job.facts.start.value)];
   const counts = new Map(jobs.flatMap(namesOf).map((name) => [name, 0]));
   const others = { ...filters, [list]: [] };
   for (const job of jobs) {
-    if (!matches(job, others, saved)) continue;
+    if (!matches(job, others)) continue;
     for (const name of namesOf(job)) counts.set(name, (counts.get(name) ?? 0) + 1);
   }
   const all = [...counts].map(([name, count]) => ({ name, count }));
@@ -102,17 +94,16 @@ export function order(jobs: JudgedJob[]): JudgedJob[] {
 }
 
 /** For "no results": each filter that, if you drop it, brings jobs back. */
-export function waysOut(jobs: JudgedJob[], filters: Filters, saved: Set<string>) {
+export function waysOut(jobs: JudgedJob[], filters: Filters) {
   const names: { label: string; without: Partial<Filters> }[] = [
     { label: `“${filters.search.trim()}”`, without: { search: "" } },
     { label: filters.places.join(" or "), without: { places: [] } },
     { label: filters.terms.join(" or "), without: { terms: [] } },
     { label: filters.verdicts.join(" or "), without: { verdicts: [] } },
-    { label: "saved only", without: { savedOnly: false } },
   ];
   return names.flatMap(({ label, without }) => {
     const next = { ...filters, ...without };
-    const count = jobs.filter((job) => matches(job, next, saved)).length;
+    const count = jobs.filter((job) => matches(job, next)).length;
     return count ? [{ label, filters: next, count }] : [];
   });
 }

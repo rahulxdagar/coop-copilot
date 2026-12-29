@@ -78,21 +78,40 @@ describe("the job feed", () => {
   it("remembers your answers and your saved jobs in this browser", async () => {
     const user = await open();
     await user.click(screen.getByRole("button", { name: "experience: more" }));
-    await user.click(screen.getByRole("button", { name: /^Save .* at Portage Maps/ }));
+    await user.click(screen.getByRole("button", { name: /^Save .* at Chinook Grid/ }));
     document.body.replaceChildren();
     await open();
     expect(screen.getByLabelText("Your years of work experience")).toHaveProperty("value", "3");
-    expect(screen.getByRole("button", { name: "Saved 1" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Tracker 7" })).toBeTruthy();
   });
 
   it("can undo removing a saved job", async () => {
     const user = await open();
-    const star = screen.getByRole("button", { name: /^Save .* at Portage Maps/ });
+    const star = screen.getByRole("button", { name: /^Save .* at Chinook Grid/ });
     await user.click(star);
     await user.click(star);
     expect(star.getAttribute("aria-pressed")).toBe("false");
     await user.click(screen.getByRole("button", { name: "Undo" }));
     expect(star.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("never throws your notes away with the star, but opens them", async () => {
+    const user = await open();
+    expect(row(/Portage Maps/).textContent).toContain("Interview");
+    await user.click(screen.getByRole("button", { name: /^Your notes on .* at Portage Maps/ }));
+    expect(screen.getByLabelText("Notes")).toHaveProperty(
+      "value",
+      expect.stringContaining("ski route project"),
+    );
+  });
+
+  it("moves a job to the tracker when you say that you applied", async () => {
+    const user = await open();
+    await user.click(row(/Chinook Grid/));
+    await user.click(within(reader()).getByRole("button", { name: "I applied" }));
+    expect(screen.getByRole("status").textContent).toContain("Follow up January 5, in 7 days");
+    expect(row(/Chinook Grid/).textContent).toContain("Applied");
+    expect(within(reader()).queryByRole("button", { name: "I applied" })).toBeNull();
   });
 
   it("filters, and offers a way back when nothing is left", async () => {
@@ -114,11 +133,14 @@ describe("the job feed", () => {
     expect(within(reader()).getByRole("heading", { level: 2 }).textContent).not.toBe(first);
     await user.keyboard("k");
     expect(within(reader()).getByRole("heading", { level: 2 }).textContent).toBe(first);
+    await user.click(row(/Chinook Grid/));
     await user.keyboard("s");
-    expect(screen.getByRole("button", { name: "Saved 1" })).toBeTruthy();
-    await user.keyboard("/jks");
-    expect(screen.getByRole("searchbox")).toHaveProperty("value", "jks");
-    expect(screen.getByRole("button", { name: "Saved 1" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Tracker 7" })).toBeTruthy();
+    await user.keyboard("/jkst");
+    expect(screen.getByRole("searchbox")).toHaveProperty("value", "jkst");
+    expect(screen.getByRole("link", { name: "Tracker 7" })).toBeTruthy();
+    await user.keyboard("{Escape}t");
+    expect(document.activeElement?.textContent).toContain("things to do today");
   });
 });
 

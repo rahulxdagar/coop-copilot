@@ -12,9 +12,7 @@ interface Props {
 
 export function FilterBar({ filters, places, terms, found, searchBox, onChange }: Props) {
   const isFiltered =
-    filters.search ||
-    filters.savedOnly ||
-    filters.places.length + filters.terms.length + filters.verdicts.length > 0;
+    filters.search || filters.places.length + filters.terms.length + filters.verdicts.length > 0;
   return (
     <search className="filters">
       <div className="search">
