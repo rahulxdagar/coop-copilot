@@ -1,0 +1,105 @@
+"""Makes the sample data for the web app from the made-up postings in demo/postings.toml.
+
+Writes two files:
+- the jobs of the demo site
+- cases that hold the Python and the TypeScript version of the profile check to the same answers
+"""
+
+import json
+import tomllib
+from datetime import UTC, date, datetime, time
+from pathlib import Path
+
+from coop.export import export, facts_as_json, profile_as_json
+from coop.facts import Degree, Months, YearMonth
+from coop.models import Posting, Source
+from coop.profile import Profile, flags
+from coop.rules import extract
+from coop.tracking import Tracked
+
+BACKEND = Path(__file__).parents[1]
+POSTINGS = BACKEND / "demo" / "postings.toml"
+WEB = BACKEND.parent / "web"
+JOBS_FILE = WEB / "public" / "data" / "jobs.json"
+CASES_FILE = WEB / "src" / "profile" / "cases.json"
+
+TODAY = date(2026, 12, 29)
+"""The demo always looks as it did on this day, so its jobs never go out of date."""
+
+VISITOR = Profile(Degree.MASTER, YearMonth(2028, 4), "Example University", 2, Months(4, 8), False)
+PROFILES = (
+    VISITOR,
+    Profile(Degree.BACHELOR, YearMonth(2027, 12), "University of Lakeshore", 0, Months(4, 4), True),
+    Profile(Degree.PHD, YearMonth(2027, 8), "Example University", 6, Months(6, 16), False),
+    Profile(Degree.MASTER, YearMonth(2027, 4), "", 4, Months(1, 3), False),
+)
+
+# Wording that the sample postings do not have.
+EXTRA_TEXTS = (
+    "PhD degree in Physics",
+    "Bachelor's degree in Computer Science",
+    "Graduating no later than May 2027",
+    "Duration: 1 month",
+    "Duration: 16 months or more",
+    "At least 1 year of experience",
+    "Maximum 1 year of experience",
+    "Starting in September 2026",
+    "Starting in December 2026",
+    "Internship in winter 2027",
+    "Internship in winter 2026",
+    "Duration: 12 months\nStarting in May 2027\nMust return to school after the internship",
+    "",
+)
+
+
+def postings() -> list[Posting]:
+    rows = tomllib.loads(POSTINGS.read_text(encoding="utf-8"))["posting"]
+    return [
+        Posting(
+            source=Source.LEVER,
+            board="sample",
+            id=row["id"],
+            company=row["company"],
+            title=row["title"],
+            locations=tuple(row["locations"]),
+            url=f"https://example.com/{row['id']}",
+            text=row["text"].strip(),
+            published_at=datetime.combine(date.fromisoformat(row["published"]), time(), UTC),
+        )
+        for row in rows
+    ]
+
+
+def jobs() -> str:
+    now = datetime.combine(TODAY, time(14), UTC)
+    return export([Tracked(posting, now) for posting in postings()], VISITOR, now, sample=True)
+
+
+def cases() -> str:
+    extra = [
+        Posting(Source.LEVER, "sample", str(n), "Example", "Intern", (), "", text)
+        for n, text in enumerate(EXTRA_TEXTS)
+    ]
+    checked = []
+    for facts in (extract(posting) for posting in [*postings(), *extra]):
+        answers = [
+            [
+                {"level": flag.level, "message": flag.message, "quotes": flag.quotes}
+                for flag in flags(facts, profile, TODAY)
+            ]
+            for profile in PROFILES
+        ]
+        checked.append({"facts": facts_as_json(facts), "flags": answers})
+    content = {
+        "today": TODAY.isoformat(),
+        "profiles": [profile_as_json(profile) for profile in PROFILES],
+        "postings": checked,
+    }
+    return json.dumps(content, ensure_ascii=False, indent=1) + "\n"
+
+
+if __name__ == "__main__":
+    for file, content in ((JOBS_FILE, jobs()), (CASES_FILE, cases())):
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(content, encoding="utf-8")
+        print(f"wrote {file.relative_to(BACKEND.parent)}")

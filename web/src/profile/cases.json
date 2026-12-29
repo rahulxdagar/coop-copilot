@@ -1,0 +1,2881 @@
+{
+ "today": "2026-12-29",
+ "profiles": [
+  {
+   "degree": "master",
+   "graduation": {
+    "year": 2028,
+    "month": 4
+   },
+   "school": "Example University",
+   "years_of_experience": 2,
+   "wanted_months": {
+    "minimum": 4,
+    "maximum": 8
+   },
+   "citizen_or_permanent_resident": false
+  },
+  {
+   "degree": "bachelor",
+   "graduation": {
+    "year": 2027,
+    "month": 12
+   },
+   "school": "University of Lakeshore",
+   "years_of_experience": 0,
+   "wanted_months": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "citizen_or_permanent_resident": true
+  },
+  {
+   "degree": "phd",
+   "graduation": {
+    "year": 2027,
+    "month": 8
+   },
+   "school": "Example University",
+   "years_of_experience": 6,
+   "wanted_months": {
+    "minimum": 6,
+    "maximum": 16
+   },
+   "citizen_or_permanent_resident": false
+  },
+  {
+   "degree": "master",
+   "graduation": {
+    "year": 2027,
+    "month": 4
+   },
+   "school": "",
+   "years_of_experience": 4,
+   "wanted_months": {
+    "minimum": 1,
+    "maximum": 3
+   },
+   "citizen_or_permanent_resident": false
+  }
+ ],
+ "postings": [
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "quotes": [
+      "Duration\n4 months, starting in May 2027"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 5,
+      "season": null
+     },
+     "quotes": [
+      "4 months, starting in May 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "bachelor",
+       "master"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "Currently pursuing a Bachelor's or Master's degree in Computer Science or a related field."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "Returning to school for at least one term after the co-op."
+     ]
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "found",
+     "value": "must be allowed to work in the country",
+     "quotes": [
+      "You must be legally authorized to work in Canada."
+     ]
+    }
+   },
+   "flags": [
+    [],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for bachelor's or master's students, you are a PhD student",
+      "quotes": [
+       "Currently pursuing a Bachelor's or Master's degree in Computer Science or a related field."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months",
+      "quotes": [
+       "Duration\n4 months, starting in May 2027"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "You must return to school after it, but it ends in September 2027 or later",
+      "quotes": [
+       "Returning to school for at least one term after the co-op."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months",
+      "quotes": [
+       "Duration\n4 months, starting in May 2027"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "You must return to school after it, but it ends in September 2027 or later",
+      "quotes": [
+       "Returning to school for at least one term after the co-op."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 8,
+      "maximum": 8
+     },
+     "quotes": [
+      "Length\n8 months, May 2027 to December 2027"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 5,
+      "season": null
+     },
+     "quotes": [
+      "8 months, May 2027 to December 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "master",
+       "phd"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "Currently pursuing a Master's degree or PhD in Computer Science, Statistics or a similar field."
+     ]
+    },
+    "graduation": {
+     "status": "found",
+     "value": {
+      "earliest": {
+       "year": 2027,
+       "month": 12
+      },
+      "latest": null
+     },
+     "quotes": [
+      "Graduating in December 2027 or later."
+     ]
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "found",
+     "value": "no sponsorship",
+     "quotes": [
+      "We are unable to provide visa sponsorship for this position."
+     ]
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "No sponsorship, so your own work permit must cover this job",
+      "quotes": [
+       "We are unable to provide visa sponsorship for this position."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for master's or PhD students, you are a bachelor's student",
+      "quotes": [
+       "Currently pursuing a Master's degree or PhD in Computer Science, Statistics or a similar field."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 8 months",
+      "quotes": [
+       "Length\n8 months, May 2027 to December 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Wants graduation in December 2027 or later, yours is August 2027",
+      "quotes": [
+       "Graduating in December 2027 or later."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "No sponsorship, so your own work permit must cover this job",
+      "quotes": [
+       "We are unable to provide visa sponsorship for this position."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Wants graduation in December 2027 or later, yours is April 2027",
+      "quotes": [
+       "Graduating in December 2027 or later."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 8 months",
+      "quotes": [
+       "Length\n8 months, May 2027 to December 2027"
+      ]
+     },
+     {
+      "level": "check",
+      "message": "No sponsorship, so your own work permit must cover this job",
+      "quotes": [
+       "We are unable to provide visa sponsorship for this position."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
+      "Summer 2027, 16 weeks"
+     ]
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "bachelor"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "Working toward a Bachelor's degree in Computer, Electrical or Software Engineering."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "found",
+     "value": "export control rules apply",
+     "quotes": [
+      "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
+     ]
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for bachelor's students, you are a master's student",
+      "quotes": [
+       "Working toward a Bachelor's degree in Computer, Electrical or Software Engineering."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "Export rules can exclude some nationalities",
+      "quotes": [
+       "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for bachelor's students, you are a PhD student",
+      "quotes": [
+       "Working toward a Bachelor's degree in Computer, Electrical or Software Engineering."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "Export rules can exclude some nationalities",
+      "quotes": [
+       "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for bachelor's students, you are a master's student",
+      "quotes": [
+       "Working toward a Bachelor's degree in Computer, Electrical or Software Engineering."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "Export rules can exclude some nationalities",
+      "quotes": [
+       "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 8,
+      "maximum": 8
+     },
+     "quotes": [
+      "This is an 8 month position from May 2027 to December 2027."
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 5,
+      "season": null
+     },
+     "quotes": [
+      "This is an 8 month position from May 2027 to December 2027."
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "bachelor",
+       "master"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "Enrolled in a Master's or Bachelor's program in Computer Science."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 8 months",
+      "quotes": [
+       "This is an 8 month position from May 2027 to December 2027."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for bachelor's or master's students, you are a PhD student",
+      "quotes": [
+       "Enrolled in a Master's or Bachelor's program in Computer Science."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 8 months",
+      "quotes": [
+       "This is an 8 month position from May 2027 to December 2027."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "quotes": [
+      "Length: 4 months"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": null,
+      "season": "fall"
+     },
+     "quotes": [
+      "Platform Engineering Intern, Fall 2027"
+     ]
+    },
+    "experience": {
+     "status": "found",
+     "value": {
+      "minimum": null,
+      "maximum": 2
+     },
+     "quotes": [
+      "You are pursuing a degree in Computer Science or Engineering, have no more than 2 years of full-time work experience, and are graduating between December 2027 and August 2028."
+     ]
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "any"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "You are pursuing a degree in Computer Science or Engineering, have no more than 2 years of full-time work experience, and are graduating between December 2027 and August 2028."
+     ]
+    },
+    "graduation": {
+     "status": "found",
+     "value": {
+      "earliest": {
+       "year": 2027,
+       "month": 12
+      },
+      "latest": {
+       "year": 2028,
+       "month": 8
+      }
+     },
+     "quotes": [
+      "You are pursuing a degree in Computer Science or Engineering, have no more than 2 years of full-time work experience, and are graduating between December 2027 and August 2028."
+     ]
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for at most 2 years of experience, you have 6",
+      "quotes": [
+       "You are pursuing a degree in Computer Science or Engineering, have no more than 2 years of full-time work experience, and are graduating between December 2027 and August 2028."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Wants graduation between December 2027 and August 2028, yours is August 2027",
+      "quotes": [
+       "You are pursuing a degree in Computer Science or Engineering, have no more than 2 years of full-time work experience, and are graduating between December 2027 and August 2028."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months",
+      "quotes": [
+       "Length: 4 months"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for at most 2 years of experience, you have 4",
+      "quotes": [
+       "You are pursuing a degree in Computer Science or Engineering, have no more than 2 years of full-time work experience, and are graduating between December 2027 and August 2028."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Wants graduation between December 2027 and August 2028, yours is April 2027",
+      "quotes": [
+       "You are pursuing a degree in Computer Science or Engineering, have no more than 2 years of full-time work experience, and are graduating between December 2027 and August 2028."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months",
+      "quotes": [
+       "Length: 4 months"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "quotes": [
+      "Duration\n16 weeks"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": null,
+      "season": "summer"
+     },
+     "quotes": [
+      "Software Developer Intern, Summer 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "bachelor"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "You must be currently enrolled in a Bachelor's degree and returning to school in the fall of 2027."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "You must be currently enrolled in a Bachelor's degree and returning to school in the fall of 2027."
+     ]
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "found",
+     "value": "citizens or permanent residents only",
+     "quotes": [
+      "Candidates must be Canadian citizens or permanent residents."
+     ]
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for bachelor's students, you are a master's student",
+      "quotes": [
+       "You must be currently enrolled in a Bachelor's degree and returning to school in the fall of 2027."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Only for citizens or permanent residents",
+      "quotes": [
+       "Candidates must be Canadian citizens or permanent residents."
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for bachelor's students, you are a PhD student",
+      "quotes": [
+       "You must be currently enrolled in a Bachelor's degree and returning to school in the fall of 2027."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months",
+      "quotes": [
+       "Duration\n16 weeks"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "You must return to school after it, but it ends in August 2027 or later",
+      "quotes": [
+       "You must be currently enrolled in a Bachelor's degree and returning to school in the fall of 2027."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Only for citizens or permanent residents",
+      "quotes": [
+       "Candidates must be Canadian citizens or permanent residents."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for bachelor's students, you are a master's student",
+      "quotes": [
+       "You must be currently enrolled in a Bachelor's degree and returning to school in the fall of 2027."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months",
+      "quotes": [
+       "Duration\n16 weeks"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "You must return to school after it, but it ends in August 2027 or later",
+      "quotes": [
+       "You must be currently enrolled in a Bachelor's degree and returning to school in the fall of 2027."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Only for citizens or permanent residents",
+      "quotes": [
+       "Candidates must be Canadian citizens or permanent residents."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 8,
+      "maximum": 12
+     },
+     "quotes": [
+      "Duration\n8 or 12 months, starting in May 2027"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 5,
+      "season": null
+     },
+     "quotes": [
+      "8 or 12 months, starting in May 2027"
+     ]
+    },
+    "experience": {
+     "status": "found",
+     "value": {
+      "minimum": 1,
+      "maximum": null
+     },
+     "quotes": [
+      "At least 1 year of experience with data pipelines, from work or a previous co-op."
+     ]
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "any"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "Current enrolment in a post-secondary program in Canada."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for at least 1 year of experience, you have 0",
+      "quotes": [
+       "At least 1 year of experience with data pipelines, from work or a previous co-op."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 8 to 12 months",
+      "quotes": [
+       "Duration\n8 or 12 months, starting in May 2027"
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 8 to 12 months",
+      "quotes": [
+       "Duration\n8 or 12 months, starting in May 2027"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 12,
+      "maximum": 16
+     },
+     "quotes": [
+      "Placement length\n12 or 16 months, starting September 2027"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 9,
+      "season": null
+     },
+     "quotes": [
+      "12 or 16 months, starting September 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "bachelor",
+       "master"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "A Bachelor's or Master's student in Computer Science, Computer Engineering or Mathematics."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "found",
+     "value": "citizens or permanent residents only",
+     "quotes": [
+      "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
+     ]
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 12 to 16 months",
+      "quotes": [
+       "Placement length\n12 or 16 months, starting September 2027"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Only for citizens or permanent residents",
+      "quotes": [
+       "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 12 to 16 months",
+      "quotes": [
+       "Placement length\n12 or 16 months, starting September 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for bachelor's or master's students, you are a PhD student",
+      "quotes": [
+       "A Bachelor's or Master's student in Computer Science, Computer Engineering or Mathematics."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Only for citizens or permanent residents",
+      "quotes": [
+       "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 12 to 16 months",
+      "quotes": [
+       "Placement length\n12 or 16 months, starting September 2027"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Only for citizens or permanent residents",
+      "quotes": [
+       "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
+      "We take interns in summer 2027 or fall 2027."
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 4,
+      "maximum": 8
+     },
+     "quotes": [
+      "The internship lasts 4 to 8 months and can start in May 2027."
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 5,
+      "season": null
+     },
+     "quotes": [
+      "The internship lasts 4 to 8 months and can start in May 2027."
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "any"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "Currently enrolled in a university or college program."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "found",
+     "value": "must be allowed to work in the country",
+     "quotes": [
+      "Applicants must have a valid work permit for the full length of the internship."
+     ]
+    }
+   },
+   "flags": [
+    [],
+    [],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 4 to 8 months",
+      "quotes": [
+       "The internship lasts 4 to 8 months and can start in May 2027."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 6,
+      "maximum": 6
+     },
+     "quotes": [
+      "Length\n6 months, starting in May 2027"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 5,
+      "season": null
+     },
+     "quotes": [
+      "6 months, starting in May 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "phd"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "Currently pursuing a PhD in Computer Science, Robotics or a related field."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "found",
+     "value": "sponsorship is possible",
+     "quotes": [
+      "Visa sponsorship is available for this position."
+     ]
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for PhD students, you are a master's student",
+      "quotes": [
+       "Currently pursuing a PhD in Computer Science, Robotics or a related field."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for PhD students, you are a bachelor's student",
+      "quotes": [
+       "Currently pursuing a PhD in Computer Science, Robotics or a related field."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 6 months",
+      "quotes": [
+       "Length\n6 months, starting in May 2027"
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for PhD students, you are a master's student",
+      "quotes": [
+       "Currently pursuing a PhD in Computer Science, Robotics or a related field."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 6 months",
+      "quotes": [
+       "Length\n6 months, starting in May 2027"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "quotes": [
+      "January 2027 to April 2027"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 1,
+      "season": null
+     },
+     "quotes": [
+      "January 2027 to April 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months",
+      "quotes": [
+       "January 2027 to April 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months",
+      "quotes": [
+       "January 2027 to April 2027"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 8,
+      "maximum": 8
+     },
+     "quotes": [
+      "Duration: 8 months"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 5,
+      "season": null
+     },
+     "quotes": [
+      "Start: May 2027"
+     ]
+    },
+    "experience": {
+     "status": "found",
+     "value": {
+      "minimum": null,
+      "maximum": 3
+     },
+     "quotes": [
+      "Maximum 3 years of experience in software development or testing."
+     ]
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "any"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "Currently pursuing a diploma or a degree in a technical field."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 8 months",
+      "quotes": [
+       "Duration: 8 months"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for at most 3 years of experience, you have 6",
+      "quotes": [
+       "Maximum 3 years of experience in software development or testing."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for at most 3 years of experience, you have 4",
+      "quotes": [
+       "Maximum 3 years of experience in software development or testing."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 8 months",
+      "quotes": [
+       "Duration: 8 months"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "quotes": [
+      "May 2027 to August 2027"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 5,
+      "season": null
+     },
+     "quotes": [
+      "May 2027 to August 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "master",
+       "phd"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "You are pursuing a Master's degree or higher in Computer Science or a related field."
+     ]
+    },
+    "graduation": {
+     "status": "found",
+     "value": {
+      "earliest": {
+       "year": 2028,
+       "month": 4
+      },
+      "latest": {
+       "year": 2028,
+       "month": 12
+      }
+     },
+     "quotes": [
+      "You will graduate between April 2028 and December 2028."
+     ]
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for master's or PhD students, you are a bachelor's student",
+      "quotes": [
+       "You are pursuing a Master's degree or higher in Computer Science or a related field."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Wants graduation between April 2028 and December 2028, yours is December 2027",
+      "quotes": [
+       "You will graduate between April 2028 and December 2028."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Wants graduation between April 2028 and December 2028, yours is August 2027",
+      "quotes": [
+       "You will graduate between April 2028 and December 2028."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months",
+      "quotes": [
+       "May 2027 to August 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Wants graduation between April 2028 and December 2028, yours is April 2027",
+      "quotes": [
+       "You will graduate between April 2028 and December 2028."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months",
+      "quotes": [
+       "May 2027 to August 2027"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "quotes": [
+      "The program runs for 4 months."
+     ]
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "found",
+     "value": "no sponsorship",
+     "quotes": [
+      "We do not offer immigration sponsorship."
+     ]
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "No sponsorship, so your own work permit must cover this job",
+      "quotes": [
+       "We do not offer immigration sponsorship."
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months",
+      "quotes": [
+       "The program runs for 4 months."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "No sponsorship, so your own work permit must cover this job",
+      "quotes": [
+       "We do not offer immigration sponsorship."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months",
+      "quotes": [
+       "The program runs for 4 months."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "No sponsorship, so your own work permit must cover this job",
+      "quotes": [
+       "We do not offer immigration sponsorship."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "found",
+     "value": {
+      "minimum": 5,
+      "maximum": null
+     },
+     "quotes": [
+      "At least 5 years of experience with Linux, at home or at work."
+     ]
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "bachelor",
+       "master"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "Currently pursuing a Bachelor's or Master's degree."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for at least 5 years of experience, you have 2",
+      "quotes": [
+       "At least 5 years of experience with Linux, at home or at work."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for at least 5 years of experience, you have 0",
+      "quotes": [
+       "At least 5 years of experience with Linux, at home or at work."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for bachelor's or master's students, you are a PhD student",
+      "quotes": [
+       "Currently pursuing a Bachelor's or Master's degree."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for at least 5 years of experience, you have 4",
+      "quotes": [
+       "At least 5 years of experience with Linux, at home or at work."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "quotes": [
+      "Length: 4 months"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 5,
+      "season": null
+     },
+     "quotes": [
+      "Start date: May 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "any"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "You are pursuing a degree in Engineering or Computer Science."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "found",
+     "value": "Lakeshore University",
+     "quotes": [
+      "This position is only open to students of Lakeshore University who are in the co-op program."
+     ]
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Only for students of Lakeshore University",
+      "quotes": [
+       "This position is only open to students of Lakeshore University who are in the co-op program."
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Only for students of Lakeshore University",
+      "quotes": [
+       "This position is only open to students of Lakeshore University who are in the co-op program."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months",
+      "quotes": [
+       "Length: 4 months"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Only for students of Lakeshore University",
+      "quotes": [
+       "This position is only open to students of Lakeshore University who are in the co-op program."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months",
+      "quotes": [
+       "Length: 4 months"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
+      "The internship lasts 4 months, with the option to extend to 8 months."
+     ]
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "bachelor"
+      ],
+      "enrolled": false
+     },
+     "quotes": [
+      "A Bachelor's degree completed or in progress in Computer Science or similar."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "found",
+     "value": "must be allowed to work in the country",
+     "quotes": [
+      "You must be authorized to work in Canada."
+     ]
+    }
+   },
+   "flags": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "phd"
+      ],
+      "enrolled": false
+     },
+     "quotes": [
+      "PhD degree in Physics"
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for a PhD degree",
+      "quotes": [
+       "PhD degree in Physics"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for a PhD degree",
+      "quotes": [
+       "PhD degree in Physics"
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for a PhD degree",
+      "quotes": [
+       "PhD degree in Physics"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "bachelor"
+      ],
+      "enrolled": false
+     },
+     "quotes": [
+      "Bachelor's degree in Computer Science"
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "found",
+     "value": {
+      "earliest": null,
+      "latest": {
+       "year": 2027,
+       "month": 5
+      }
+     },
+     "quotes": [
+      "Graduating no later than May 2027"
+     ]
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Wants graduation by May 2027, yours is April 2028",
+      "quotes": [
+       "Graduating no later than May 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Wants graduation by May 2027, yours is December 2027",
+      "quotes": [
+       "Graduating no later than May 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Wants graduation by May 2027, yours is August 2027",
+      "quotes": [
+       "Graduating no later than May 2027"
+      ]
+     }
+    ],
+    []
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 1,
+      "maximum": 1
+     },
+     "quotes": [
+      "Duration: 1 month"
+     ]
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 1 month",
+      "quotes": [
+       "Duration: 1 month"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 1 month",
+      "quotes": [
+       "Duration: 1 month"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 1 month",
+      "quotes": [
+       "Duration: 1 month"
+      ]
+     }
+    ],
+    []
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 16,
+      "maximum": null
+     },
+     "quotes": [
+      "Duration: 16 months or more"
+     ]
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 16 months or longer",
+      "quotes": [
+       "Duration: 16 months or more"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 16 months or longer",
+      "quotes": [
+       "Duration: 16 months or more"
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 16 months or longer",
+      "quotes": [
+       "Duration: 16 months or more"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "found",
+     "value": {
+      "minimum": 1,
+      "maximum": null
+     },
+     "quotes": [
+      "At least 1 year of experience"
+     ]
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for at least 1 year of experience, you have 0",
+      "quotes": [
+       "At least 1 year of experience"
+      ]
+     }
+    ],
+    [],
+    []
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "found",
+     "value": {
+      "minimum": null,
+      "maximum": 1
+     },
+     "quotes": [
+      "Maximum 1 year of experience"
+     ]
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for at most 1 year of experience, you have 2",
+      "quotes": [
+       "Maximum 1 year of experience"
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for at most 1 year of experience, you have 6",
+      "quotes": [
+       "Maximum 1 year of experience"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for at most 1 year of experience, you have 4",
+      "quotes": [
+       "Maximum 1 year of experience"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2026,
+      "month": 9,
+      "season": null
+     },
+     "quotes": [
+      "Starting in September 2026"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Started already (September 2026)",
+      "quotes": [
+       "Starting in September 2026"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Started already (September 2026)",
+      "quotes": [
+       "Starting in September 2026"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Started already (September 2026)",
+      "quotes": [
+       "Starting in September 2026"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Started already (September 2026)",
+      "quotes": [
+       "Starting in September 2026"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2026,
+      "month": 12,
+      "season": null
+     },
+     "quotes": [
+      "Starting in December 2026"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": null,
+      "season": "winter"
+     },
+     "quotes": [
+      "Internship in winter 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [],
+    [],
+    [],
+    []
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2026,
+      "month": null,
+      "season": "winter"
+     },
+     "quotes": [
+      "Internship in winter 2026"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Started already (winter 2026)",
+      "quotes": [
+       "Internship in winter 2026"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Started already (winter 2026)",
+      "quotes": [
+       "Internship in winter 2026"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Started already (winter 2026)",
+      "quotes": [
+       "Internship in winter 2026"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Started already (winter 2026)",
+      "quotes": [
+       "Internship in winter 2026"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 12,
+      "maximum": 12
+     },
+     "quotes": [
+      "Duration: 12 months"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 5,
+      "season": null
+     },
+     "quotes": [
+      "Starting in May 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "Must return to school after the internship"
+     ]
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 12 months",
+      "quotes": [
+       "Duration: 12 months"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "You must return to school after it, but it ends in May 2028 or later",
+      "quotes": [
+       "Must return to school after the internship"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 12 months",
+      "quotes": [
+       "Duration: 12 months"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "You must return to school after it, but it ends in May 2028 or later",
+      "quotes": [
+       "Must return to school after the internship"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "You must return to school after it, but it ends in May 2028 or later",
+      "quotes": [
+       "Must return to school after the internship"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 12 months",
+      "quotes": [
+       "Duration: 12 months"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "You must return to school after it, but it ends in May 2028 or later",
+      "quotes": [
+       "Must return to school after the internship"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [],
+    [],
+    [],
+    []
+   ]
+  }
+ ]
+}

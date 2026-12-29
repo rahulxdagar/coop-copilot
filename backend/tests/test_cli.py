@@ -88,3 +88,7 @@ def test_jobs_with_a_conflict_are_listed_last_with_the_words(
     cli.write_digest(tmp_path, now.date(), now)
     assert "Nothing new, so no email" in capsys.readouterr().out
     assert len(list((tmp_path / "outbox").glob("*.html"))) == 1
+
+    cli.write_export(tmp_path, now)
+    assert "3 jobs written to" in capsys.readouterr().out
+    assert len(json.loads((tmp_path / "web.json").read_text())["jobs"]) == 3

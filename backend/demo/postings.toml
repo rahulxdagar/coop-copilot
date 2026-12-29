@@ -1,0 +1,326 @@
+# Made-up companies and jobs for the demo. The wording is typical for real postings, so the same rules read it.
+# After a change, run: uv run python scripts/make_samples.py
+
+[[posting]]
+id = "backend"
+company = "Snowbank Payments"
+title = "Backend Developer Co-op (Summer 2027)"
+locations = ["Toronto, ON"]
+published = "2026-12-18"
+text = """
+Snowbank moves money between small shops and their suppliers. Eleven thousand shops use us every week.
+What you will do
+Build and test services in Python and PostgreSQL that settle payments every night.
+Find out why a payment is late, fix it, and write down what you learned.
+Pair with a senior developer for the first month, then own a small service yourself.
+What we ask for
+Currently pursuing a Bachelor's or Master's degree in Computer Science or a related field.
+You have written Python that other people had to read.
+Returning to school for at least one term after the co-op.
+Duration
+4 months, starting in May 2027
+Working here
+Three days a week in our Toronto office, near Union Station.
+You must be legally authorized to work in Canada. A co-op work permit is fine."""
+
+[[posting]]
+id = "ml"
+company = "Toque Health"
+title = "Machine Learning Intern"
+locations = ["Montréal, QC", "Remote, Canada"]
+published = "2026-12-11"
+text = """
+Toque Health helps clinics spot patients who wait too long for a specialist.
+The internship
+You will train and test models that sort referral letters, and measure where they go wrong.
+You will work with two scientists and a nurse, who will tell you when a good score is still a bad idea.
+Requirements
+Currently pursuing a Master's degree or PhD in Computer Science, Statistics or a similar field.
+Hands-on work with PyTorch and scikit-learn.
+Graduating in December 2027 or later.
+Nice to have
+Two or more years of experience with health data.
+French.
+Length
+8 months, May 2027 to December 2027
+We are unable to provide visa sponsorship for this position."""
+
+[[posting]]
+id = "embedded"
+company = "Tidewater Robotics"
+title = "Embedded Software Intern"
+locations = ["Halifax, NS"]
+published = "2026-12-02"
+text = """
+We build small boats without crews that measure the ocean floor.
+Your work
+Write C++ for the board that keeps the boat level when the sea does not.
+Test on the bench in the morning and in the harbour in the afternoon.
+Requirements
+Working toward a Bachelor's degree in Computer, Electrical or Software Engineering.
+You are comfortable with a soldering iron, or willing to become so.
+Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality.
+Term
+Summer 2027, 16 weeks"""
+
+[[posting]]
+id = "fullstack"
+company = "Portage Maps"
+title = "Full Stack Developer, Co-op"
+locations = ["Ottawa, ON"]
+published = "2026-12-20"
+text = """
+Portage draws maps for people who walk, paddle and ski. Our maps work without a signal.
+In this role you will
+Add features to our web map in TypeScript and React.
+Make map tiles load faster on old phones.
+Answer one support email a week, so you know who uses it.
+What you bring
+Enrolled in a Master's or Bachelor's program in Computer Science.
+One finished project that you can show us.
+Details
+This is an 8 month position from May 2027 to December 2027.
+We are in the ByWard Market in Ottawa, and work from home on Fridays."""
+
+[[posting]]
+id = "platform"
+company = "Caribou Compute"
+title = "Platform Engineering Intern, Fall 2027"
+locations = ["Vancouver, BC"]
+published = "2026-12-22"
+text = """
+Caribou rents out computers that would otherwise sit idle at night.
+About the job
+You will help the team that keeps 4,000 machines patched, watched and paid for.
+Expect Linux, Go, Terraform and a pager that you only carry in the daytime.
+Qualifications
+You are pursuing a degree in Computer Science or Engineering, have no more than 2 years of full-time work experience, and are graduating between December 2027 and August 2028.
+You can explain what happens when a process runs out of memory.
+Compensation
+$38 to $46 per hour, plus $1,500 for moving.
+Length: 4 months"""
+
+[[posting]]
+id = "bank"
+company = "Granite & Pine Bank"
+title = "Software Developer Intern, Summer 2027"
+locations = ["Toronto, ON"]
+published = "2026-12-04"
+text = """
+Every summer, 60 students join our technology teams for one project each.
+The program
+You will work on a real system, in Java or C#, with a mentor and a manager.
+At the end you present your work to the people who will keep running it.
+Who can apply
+You must be currently enrolled in a Bachelor's degree and returning to school in the fall of 2027.
+Candidates must be Canadian citizens or permanent residents.
+Duration
+16 weeks"""
+
+[[posting]]
+id = "data"
+company = "Chinook Grid"
+title = "Data Engineering Co-op"
+locations = ["Calgary, AB"]
+published = "2026-12-15"
+text = """
+Chinook Grid predicts how much power the wind will make tomorrow.
+You will
+Move weather data from nine sources into one place, on time, every hour.
+Write checks that notice a broken sensor before a customer does.
+You have
+Strong SQL and Python.
+At least 1 year of experience with data pipelines, from work or a previous co-op.
+Current enrolment in a post-secondary program in Canada.
+Duration
+8 or 12 months, starting in May 2027"""
+
+[[posting]]
+id = "security"
+company = "Lockwood Signal"
+title = "Security Software Intern"
+locations = ["Ottawa, ON", "Kanata, ON"]
+published = "2026-11-27"
+text = """
+Lockwood makes radios that still work when somebody does not want them to.
+The work
+Write tools that look for mistakes in our own firmware.
+Read other people's code slowly and carefully.
+Requirements
+A Bachelor's or Master's student in Computer Science, Computer Engineering or Mathematics.
+You must be a Canadian citizen or permanent resident, because the work needs a security clearance.
+Placement length
+12 or 16 months, starting September 2027"""
+
+[[posting]]
+id = "games"
+company = "Loon Lake Games"
+title = "Gameplay Programming Intern"
+locations = ["Québec, QC"]
+published = "2026-12-08"
+text = """
+We are 14 people making a game about running a ferry in bad weather.
+You will
+Write the C# that makes waves, wind and passengers behave.
+Play the build every Friday and say what is not fun.
+You are
+A student or a recent graduate who has finished at least one small game.
+Friendly in French or English, and willing to try the other.
+When
+We take interns in summer 2027 or fall 2027. Tell us which one suits you."""
+
+[[posting]]
+id = "frontend"
+company = "Gravy Boat"
+title = "Frontend Developer Intern"
+locations = ["Montréal, QC"]
+published = "2026-12-21"
+text = """
+Gravy Boat brings food from small kitchens to big offices.
+What you will do
+Build the page where 300 people order lunch at the same minute.
+Test it with a keyboard, a screen reader and a slow phone.
+What we look for
+Solid HTML, CSS and TypeScript. React helps.
+Currently enrolled in a university or college program.
+An eye for the detail that is one pixel off.
+The internship lasts 4 to 8 months and can start in May 2027.
+Applicants must have a valid work permit for the full length of the internship."""
+
+[[posting]]
+id = "research"
+company = "Polar Vector"
+title = "Research Engineer Intern, Computer Vision"
+locations = ["Toronto, ON"]
+published = "2026-12-01"
+text = """
+Polar Vector teaches trucks to see through snow.
+The role
+Read a paper on Monday, have it running by Thursday, and know by Friday whether it helps.
+Your work can become a publication if the results deserve it.
+Requirements
+Currently pursuing a PhD in Computer Science, Robotics or a related field.
+At least one paper at a machine learning or robotics conference.
+Length
+6 months, starting in May 2027
+Visa sponsorship is available for this position."""
+
+[[posting]]
+id = "mobile"
+company = "Sugar Shack Studio"
+title = "Mobile Developer Co-op, Winter 2027"
+locations = ["Ottawa, ON"]
+published = "2026-11-19"
+text = """
+We make apps for museums, so that visitors look at the wall and not at the phone.
+You will
+Build screens in Swift or Kotlin with one other developer.
+Visit the museum, watch people use the app, and fix what confuses them.
+You have
+A place in a co-op program at a Canadian university or college.
+Something you made that runs on a phone.
+Dates
+January 2027 to April 2027"""
+
+[[posting]]
+id = "qa"
+company = "Ice Road Logistics"
+title = "QA Automation Co-op"
+locations = ["Winnipeg, MB"]
+published = "2026-12-14"
+text = """
+Our software tells 900 truck drivers which roads are open.
+You will
+Turn manual tests into tests that run by themselves with Playwright.
+Break the app before a driver does.
+Must have
+Maximum 3 years of experience in software development or testing.
+Currently pursuing a diploma or a degree in a technical field.
+Duration: 8 months
+Start: May 2027"""
+
+[[posting]]
+id = "ai"
+company = "Two Rivers AI"
+title = "Applied AI Engineer Intern"
+locations = ["Kitchener, ON", "Toronto, ON"]
+published = "2026-12-23"
+text = """
+Two Rivers reads contracts for people who do not enjoy reading contracts.
+The job
+Build and measure systems that find a clause and show where it is written.
+You will spend as much time on the evaluation set as on the model. That is the job.
+You are a good fit if
+You are pursuing a Master's degree or higher in Computer Science or a related field.
+You have shipped something with a language model and can say when it fails.
+You will graduate between April 2028 and December 2028.
+Term
+May 2027 to August 2027"""
+
+[[posting]]
+id = "program"
+company = "Northline Rail Systems"
+title = "Technology Internship Program"
+locations = ["Edmonton, AB"]
+published = "2026-12-09"
+text = """
+Our program places 12 students in teams that keep trains on time.
+Teams
+Software, networks, data and signalling. Tell us your first and second choice.
+Who should apply
+Students in any year of a technical degree.
+People who ask why until they get an answer.
+What to know
+The program runs for 4 months. Dates are agreed with each team.
+We do not offer immigration sponsorship."""
+
+[[posting]]
+id = "sre"
+company = "Lighthouse Hosting"
+title = "Site Reliability Intern"
+locations = ["Remote, Canada"]
+published = "2026-12-17"
+text = """
+Lighthouse hosts websites for 2,000 towns, libraries and schools.
+What you will do
+Help us find slow pages before the town clerk calls.
+Write the runbook you wish you had on your first day.
+What you need
+At least 5 years of experience with Linux, at home or at work. We are flexible about what counts.
+Currently pursuing a Bachelor's or Master's degree.
+Working hours
+Full-time from anywhere in Canada, between Pacific and Atlantic time."""
+
+[[posting]]
+id = "campus"
+company = "Red Maple Robotics Lab"
+title = "Robotics Software Co-op"
+locations = ["Waterloo, ON"]
+published = "2026-12-10"
+text = """
+A small lab next to the campus that builds arms for people who cannot use their own.
+The work
+Write motion planning code in C++ and Python, and test it on a real arm.
+Safety comes first, second and third.
+Who can apply
+This position is only open to students of Lakeshore University who are in the co-op program.
+You are pursuing a degree in Engineering or Computer Science.
+Length: 4 months
+Start date: May 2027"""
+
+[[posting]]
+id = "cloud"
+company = "Beaver Creek Cloud"
+title = "Cloud Developer Intern"
+locations = ["Vancouver, BC", "Toronto, ON"]
+published = "2026-12-19"
+text = """
+Beaver Creek builds the boring parts of the cloud, so that other teams do not have to.
+You will
+Add features to our deployment tool in TypeScript and Python.
+Delete more code than you add, at least once.
+You bring
+A Bachelor's degree completed or in progress in Computer Science or similar.
+Curiosity about what a cloud bill is made of.
+The internship lasts 4 months, with the option to extend to 8 months.
+You must be authorized to work in Canada."""

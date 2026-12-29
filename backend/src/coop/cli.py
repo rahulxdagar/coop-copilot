@@ -9,12 +9,13 @@ from urllib.parse import quote
 from coop.boards import fetch_board
 from coop.companies import load_boards
 from coop.digest import FileSentLog, FolderMailer, describe, send_new
+from coop.export import export
 from coop.http import FetchError
 from coop.matches import is_software, match_all
 from coop.models import Board, Posting
 from coop.polling import poll_politely
 from coop.profile import Profile, load_profile
-from coop.tracking import Changes, Snapshot, compare, from_json, to_json
+from coop.tracking import Changes, Snapshot, Tracked, compare, from_json, to_json
 
 
 def main() -> None:
@@ -24,6 +25,7 @@ def main() -> None:
     jobs = commands.add_parser("jobs", help="list the open jobs")
     jobs.add_argument("--all", action="store_true", help="also list jobs that are not in software")
     commands.add_parser("digest", help="write an email with the software jobs that were not in one before")
+    commands.add_parser("export", help="write the open jobs to one file for the web app")
     parser.add_argument("--data", type=Path, default=Path(".local"), help="folder for profile and jobs")
     args = parser.parse_args()
 
@@ -32,6 +34,8 @@ def main() -> None:
         poll(args.data / "boards")
     elif args.command == "jobs":
         show_jobs(args.data, today, everything=args.all)
+    elif args.command == "export":
+        write_export(args.data, datetime.now(UTC))
     else:
         write_digest(args.data, today, datetime.now(UTC))
 
@@ -84,10 +88,21 @@ def write_digest(data: Path, today: date, now: datetime) -> None:
     print(f"{count} new, email written to {mailer.page}" if count else "Nothing new, so no email")
 
 
+def write_export(data: Path, now: datetime) -> None:
+    jobs = _open_jobs(data)
+    file = data / "web.json"
+    file.write_text(export(jobs, _profile(data), now), encoding="utf-8")
+    print(f"{len(jobs)} jobs written to {file}")
+
+
 def _open_postings(data: Path) -> list[Posting]:
+    return [job.posting for job in _open_jobs(data)]
+
+
+def _open_jobs(data: Path) -> list[Tracked]:
     snapshots = [from_json(file.read_text(encoding="utf-8")) for file in (data / "boards").glob("*.json")]
     # A job that was missing last time is probably closed, even if it is not confirmed yet.
-    return [job.posting for snapshot in snapshots for job in snapshot.jobs.values() if job.misses == 0]
+    return [job for snapshot in snapshots for job in snapshot.jobs.values() if job.misses == 0]
 
 
 def _profile(data: Path) -> Profile | None:
