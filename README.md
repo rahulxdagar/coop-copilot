@@ -4,8 +4,10 @@ Finding a co-op in Canada as an international student means checking dozens of c
 posting for the one line that rules you out: a graduation date, a work authorization rule, "maximum 3 years of
 experience". Co-op Copilot checks the pages every hour and points at that line.
 
-> **Status: early.** It finds jobs, reads their requirements and writes the email on a laptop. Nothing is deployed yet,
-> so the email is saved to a file and not sent.
+![The job feed: a profile sentence, a wall of job tiles, and a posting with the words that rule you out](docs/images/feed.png)
+
+> **Status: early.** Everything runs on a laptop. Nothing is deployed yet, so the email is saved to a file and not
+> sent. The companies in the picture are made up.
 
 ## What works today
 
@@ -30,9 +32,28 @@ On postings it had never seen, 87% of its answers were right.
 out. If something breaks in between, a job can be missed, and the log shows which one, but it is never sent twice. A
 job that is posted under two ids counts as one.
 
-## Try it
+**It shows the jobs in a web app.** Your profile is one sentence with blanks. Change an answer, and every job is
+checked again on the spot: tiles on the wall flip, and jobs move between "nothing against you" and "the wording rules
+you out". Open a job to see each requirement, and press one to jump to the marked words in the posting. It fits a
+phone screen, and works with only a keyboard. Your answers and saved jobs stay in your browser.
 
-You only need [uv](https://docs.astral.sh/uv/), which installs the right Python version for you.
+The check is written twice, in Python for the email and in TypeScript for the browser. Both must give the same answers
+to [one shared set of cases](web/src/profile/cases.json). In a one-time comparison on 8,059 real postings with 5
+profiles, they never differed.
+
+## Try the demo
+
+You need [Node 24](https://nodejs.org) or later. The demo uses made-up companies, and needs no account and no AWS.
+
+```sh
+cd web
+npm ci
+npm run demo
+```
+
+## Use it with real jobs
+
+You also need [uv](https://docs.astral.sh/uv/), which installs the right Python version for you.
 
 ```sh
 cd backend
@@ -41,16 +62,19 @@ mkdir -p .local && cp profile.example.json .local/profile.json   # then edit it
 uv run coop jobs                                             # software jobs, conflicts last
 uv run coop jobs --all                                       # every student job
 uv run coop digest                                           # write the email with new software jobs
+uv run coop export                                           # one file with all jobs, for the web app
+cd ../web && npm ci && npm run dev                           # the web app, now with the real jobs
 ```
 
-Your profile and the jobs stay in `backend/.local`, which Git ignores.
+Your profile and the jobs stay in `backend/.local`, which Git ignores. A build of the web app only ever contains the
+made-up jobs.
 
 ## What it will do
 
 | Phase | Feature | Status |
 | --- | --- | --- |
 | 1 | Collect postings hourly, pull out the requirements, email new matches | In progress |
-| 2 | Web app: job feed, saved jobs, application tracker | Planned |
+| 2 | Web app: job feed, saved jobs, application tracker, login | Feed and saved jobs work on a laptop |
 | 3 | Match a resume to a posting, with evidence for every point | Planned |
 | 4 | Answer newcomer questions from official pages only, with sources | Planned |
 
@@ -79,4 +103,8 @@ cd backend
 uv run ruff format --check . && uv run ruff check .
 uv run mypy
 uv run pytest
+
+cd ../web
+npm run check
+npm test
 ```

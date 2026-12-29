@@ -109,7 +109,27 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
 2. ~~Find and verify about 40 boards by calling them, save trimmed sample responses~~ Done, see [boards.md](boards.md)
 3. ~~Three fetchers, normalizing, new/changed/closed detection~~ Done
 4. ~~Rule-based extraction with quotes and conflict flags~~ Done, see [reading-postings.md](reading-postings.md)
-5. Nova step behind an interface, with a stub until the account exists
-6. ~~Email digest (one entry when a job is posted twice)~~ Done. Local demo mode and export
+5. Nova step: **on hold since 2026-12-29.** In the 44 open software jobs the rules left only 10 facts unclear, and only
+   1 of those could be answered from its text. A model would add cost and risk for almost no gain. To be checked again
+   when there are more jobs
+6. ~~Email digest (one entry when a job is posted twice)~~ Done. ~~Local demo mode~~ Done, it is the web app with
+   made-up jobs. ~~Export~~ Done for local data. The same file will be filled from AWS once that exists
 7. CDK stacks and tests, CI, teardown command
 8. Account setup, budget alerts, then the first deployment after approval
+
+The job feed of Phase 2 was built early, on 2026-12-29. It doubles as the demo mode, and it needs no AWS account, so the
+six months of the Free plan have not started yet.
+
+## Web app: how it looks and why
+
+Bold poster headlines, flat colour bands, square corners and thick lines, inspired by
+[Canadian WP Site](https://www.canadianwpsite.ca/free-sample/), with its own colours, type, words and logo.
+
+- **Three colours carry meaning.** Blue: nothing speaks against you. Yellow: the words of the posting. Red: the words
+  rule you out. Red also always comes with a strike, a sign or a sentence, for people who cannot tell the colours apart.
+- **One job is one square tile**, on the wall and in the list.
+- **Motion shows what changed**: a tile flips when its verdict changes, and a job slides to its new group. People who ask
+  their device for less motion get none.
+- **Checked on 2026-12-29** with axe-core 4: no violations on the feed, an open posting, a filtered feed, the keyboard
+  list, and the phone views. An automatic check finds only part of the problems, so a test with a screen reader is still
+  to do.
