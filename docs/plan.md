@@ -117,19 +117,32 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
 7. CDK stacks and tests, CI, teardown command
 8. Account setup, budget alerts, then the first deployment after approval
 
-The job feed of Phase 2 was built early, on 2026-12-29. It doubles as the demo mode, and it needs no AWS account, so the
-six months of the Free plan have not started yet.
+The job feed and the application tracker of Phase 2 were built early, on 2026-12-29. They double as the demo mode, and
+they need no AWS account, so the six months of the Free plan have not started yet.
+
+## Application tracker
+
+- **Stored in the browser for now**, one list of applications. With the login it moves to DynamoDB, one item per user and
+  job. The downloaded copy has the same shape, so it can be the way to move over.
+- **Each application holds a copy of its posting.** Companies take postings down, often before the interview.
+- **One date per job, and its meaning follows the stage**: apply by, follow up on, interview on, answer by. Moving to
+  "applied" plans a follow-up in a week. A new stage starts with a new date.
+- **Nothing asks "are you sure?"** Every change can be undone for six seconds. The star never removes a job that has
+  notes. A stored list that cannot be read is put aside, not overwritten.
+- **Everything works without dragging**, because a phone and a keyboard cannot drag: each card has a button for its next
+  step, and an open job has all stages and dates.
 
 ## Web app: how it looks and why
 
 Bold poster headlines, flat colour bands, square corners and thick lines, inspired by
 [Canadian WP Site](https://www.canadianwpsite.ca/free-sample/), with its own colours, type, words and logo.
 
-- **Three colours carry meaning.** Blue: nothing speaks against you. Yellow: the words of the posting. Red: the words
+- **Three colours carry meaning.** Blue: nothing speaks against you. Yellow: look here, the words of the posting or a
+  date that is close. Red: the words
   rule you out. Red also always comes with a strike, a sign or a sentence, for people who cannot tell the colours apart.
 - **One job is one square tile**, on the wall and in the list.
 - **Motion shows what changed**: a tile flips when its verdict changes, and a job slides to its new group. People who ask
   their device for less motion get none.
 - **Checked on 2026-12-29** with axe-core 4: no violations on the feed, an open posting, a filtered feed, the keyboard
-  list, and the phone views. An automatic check finds only part of the problems, so a test with a screen reader is still
+  list, the tracker, an open application, an empty tracker, and the phone views. An automatic check finds only part of the problems, so a test with a screen reader is still
   to do.
