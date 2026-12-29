@@ -560,16 +560,16 @@
    "published": "2026-11-27",
    "first_seen": "2026-12-29",
    "software": true,
-   "text": "Lockwood makes radios that still work when somebody does not want them to.\nThe work\nWrite tools that look for mistakes in our own firmware.\nRead other people's code slowly and carefully.\nRequirements\nA Bachelor's or Master's student in Computer Science, Computer Engineering or Mathematics.\nYou must be a Canadian citizen or permanent resident, because the work needs a security clearance.\nPlacement length\n12 or 16 months, starting September 2027",
+   "text": "Lockwood makes radios that still work when somebody does not want them to.\nThe work\nWrite tools that look for mistakes in our own firmware.\nRead other people's code slowly and carefully.\nRequirements\nA Bachelor's or Master's student in Computer Science, Computer Engineering or Mathematics.\nYou must be a Canadian citizen or permanent resident, because the work needs a security clearance.\nPlacement length\n8 or 12 months, starting September 2027",
    "facts": {
     "term_length": {
      "status": "found",
      "value": {
-      "minimum": 12,
-      "maximum": 16
+      "minimum": 8,
+      "maximum": 12
      },
      "quotes": [
-      "Placement length\n12 or 16 months, starting September 2027"
+      "Placement length\n8 or 12 months, starting September 2027"
      ]
     },
     "start": {
@@ -580,7 +580,7 @@
       "season": null
      },
      "quotes": [
-      "12 or 16 months, starting September 2027"
+      "8 or 12 months, starting September 2027"
      ]
     },
     "experience": {

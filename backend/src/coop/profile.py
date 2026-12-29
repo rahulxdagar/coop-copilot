@@ -84,7 +84,8 @@ def _flags(facts: Facts, me: Profile, today: date) -> Iterator[Flag]:
         yield conflict(f"Wants graduation {wanted}, yours is {_month(me.graduation)}", graduation.quotes)
 
     if (length := facts.term_length).value and not _overlap(length.value, me.wanted_months):
-        yield conflict(f"Lasts {describe_months(length.value)}", length.quotes)
+        wanted = describe_months(me.wanted_months)
+        yield conflict(f"Lasts {describe_months(length.value)}, you want {wanted}", length.quotes)
 
     if facts.start.value:
         first, last = _start_range(facts.start.value)

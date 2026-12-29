@@ -38,8 +38,8 @@ def posting(text: str, title: str = "Intern") -> Posting:
             "graduating between May 2027 and December 2027",
             "Wants graduation between May 2027 and December 2027, yours is April 2028",
         ),
-        ("Duration: 2 months", "Lasts 2 months"),
-        ("Duration: 16 months or more", "Lasts 16 months or longer"),
+        ("Duration: 2 months", "Lasts 2 months, you want 4 to 12 months"),
+        ("Duration: 16 months or more", "Lasts 16 months or longer, you want 4 to 12 months"),
         ("Starting in September 2026", "Started already (September 2026)"),
         (
             "This job is only open to students of Waterloo University",
