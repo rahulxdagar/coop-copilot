@@ -5,6 +5,9 @@ description = "Collects Canadian co-op and internship postings from public job b
 requires-python = ">=3.14"
 dependencies = []
 
+[project.scripts]
+coop = "coop.cli:main"
+
 [dependency-groups]
 dev = ["mypy", "pytest", "ruff"]
 
@@ -26,7 +29,7 @@ select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF", "PT", "DTZ"]
 
 [tool.mypy]
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "scripts"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
