@@ -1,0 +1,27 @@
+# Personal notes, never commit
+HANDOFF.md
+resumes/
+
+# Secrets
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Node and CDK
+node_modules/
+cdk.out/
+dist/
+
+# Local app data
+.local/
+
+.DS_Store
+*.log
