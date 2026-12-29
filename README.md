@@ -4,22 +4,41 @@ Finding a co-op in Canada as an international student means checking dozens of c
 posting for the one line that rules you out: a graduation date, a work authorization rule, "maximum 3 years of
 experience". Co-op Copilot checks the pages every hour and points at that line.
 
-> **Status: early.** The collector works on a laptop. It does not read the requirements or send email yet, and nothing
-> is deployed.
+> **Status: early.** Finding jobs and reading their requirements works on a laptop. Email comes next, and nothing is
+> deployed yet.
 
 ## What works today
 
-On 29 December 2026 it checked [40 company boards](docs/boards.md) in 39 seconds, read about 3,000 postings, and found
-**70 open student jobs in Canada**. When it ran again, all 40 boards answered "nothing changed", so nothing was
-downloaded or reported twice.
+**It finds jobs.** On 29 December 2026 it checked [40 company boards](docs/boards.md) in 39 seconds, read about 3,000
+postings, and found 70 open student jobs in Canada. When it ran again, all 40 boards answered "nothing changed", so
+nothing was downloaded or reported twice.
 
-Try it. You only need [uv](https://docs.astral.sh/uv/), which installs the right Python version for you:
+**It reads the requirements and shows what speaks against you**, with the words from the posting:
+
+```
+DoorDash: Software Engineer, Intern (Summer 2027) - TOR
+  Toronto, ON | starts May 2027, 3 months
+  CONFLICT: Asks for at most 2 years of experience, you have 4
+    "You are pursuing a B.S. or M.S. Degree in Computer Science or equivalent, have no more than 2 years of full-time
+     work experience, and are graduating between Fall 2027 to Summer 2028."
+```
+
+On postings it had never seen, 87% of its answers were right.
+[How it works, how that was measured, and what it misses](docs/reading-postings.md).
+
+## Try it
+
+You only need [uv](https://docs.astral.sh/uv/), which installs the right Python version for you.
 
 ```sh
 cd backend
-uv run coop poll   # check every board, and show new, changed and closed jobs
-uv run coop jobs   # list the open jobs
+uv run coop poll                                             # check every board
+mkdir -p .local && cp profile.example.json .local/profile.json   # then edit it
+uv run coop jobs                                             # software jobs, conflicts last
+uv run coop jobs --all                                       # every student job
 ```
+
+Your profile and the jobs stay in `backend/.local`, which Git ignores.
 
 ## What it will do
 
