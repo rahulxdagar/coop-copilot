@@ -105,11 +105,11 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
 
 ## Phase 1 order of work
 
-1. Repo setup, tests, lint, secret scanning
-2. Find and verify about 40 boards by calling them, save trimmed sample responses
-3. Three fetchers, normalizing, duplicates, new/changed/closed detection
+1. ~~Repo setup, tests, lint, secret scanning~~ Done
+2. ~~Find and verify about 40 boards by calling them, save trimmed sample responses~~ Done, see [boards.md](boards.md)
+3. ~~Three fetchers, normalizing, new/changed/closed detection~~ Done
 4. Rule-based extraction with quotes and conflict flags
 5. Nova step behind an interface, with a stub until the account exists
-6. Email digest, local demo mode and export
+6. Email digest (one entry when a job is posted twice), local demo mode and export
 7. CDK stacks and tests, CI, teardown command
 8. Account setup, budget alerts, then the first deployment after approval

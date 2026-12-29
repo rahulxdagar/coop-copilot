@@ -4,7 +4,22 @@ Finding a co-op in Canada as an international student means checking dozens of c
 posting for the one line that rules you out: a graduation date, a work authorization rule, "maximum 3 years of
 experience". Co-op Copilot checks the pages every hour and points at that line.
 
-> **Status: early.** Phase 1 is being built and tested locally. Nothing is deployed yet.
+> **Status: early.** The collector works on a laptop. It does not read the requirements or send email yet, and nothing
+> is deployed.
+
+## What works today
+
+On 29 December 2026 it checked [40 company boards](docs/boards.md) in 39 seconds, read about 3,000 postings, and found
+**70 open student jobs in Canada**. When it ran again, all 40 boards answered "nothing changed", so nothing was
+downloaded or reported twice.
+
+Try it. You only need [uv](https://docs.astral.sh/uv/), which installs the right Python version for you:
+
+```sh
+cd backend
+uv run coop poll   # check every board, and show new, changed and closed jobs
+uv run coop jobs   # list the open jobs
+```
 
 ## What it will do
 
@@ -22,6 +37,7 @@ experience". Co-op Copilot checks the pages every hour and points at that line.
 - **Public job board APIs only.** Greenhouse, Lever and Ashby publish APIs for this. No scraping of LinkedIn or
   Indeed, and no pages behind a login.
 - **Polite polling.** One request at a time per service, and unchanged boards are not downloaded again.
+- **An outage is not a closed job.** A job counts as closed only after it is missing twice in a row.
 - **No auto-apply.**
 
 ## How it will run
@@ -34,11 +50,8 @@ The full design, data model, costs and risks are in [docs/plan.md](docs/plan.md)
 
 ## Run the checks
 
-You need [uv](https://docs.astral.sh/uv/). It installs the right Python version for you.
-
 ```sh
 cd backend
-uv sync
 uv run ruff format --check . && uv run ruff check .
 uv run mypy
 uv run pytest
