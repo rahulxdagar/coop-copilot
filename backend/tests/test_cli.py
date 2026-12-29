@@ -1,4 +1,4 @@
-from dataclasses import replace
+import json
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -9,7 +9,6 @@ from coop.boards import BoardResult, parse_board
 from coop.companies import load_boards
 from coop.http import FetchError
 from coop.models import Board, Posting, Source
-from coop.profile import load_profile
 from coop.tracking import Snapshot, compare, to_json
 
 SAMPLE = Path(__file__).parent / "samples" / "greenhouse.json"
@@ -37,19 +36,20 @@ def test_poll_reports_a_job_once_and_names_the_failed_board(
     monkeypatch.setattr(cli, "load_boards", lambda: (GOOD, BROKEN))
     monkeypatch.setattr(cli, "fetch_board", fake_fetch)
 
-    cli.poll(tmp_path)
+    cli.poll(tmp_path / "boards")
     first = capsys.readouterr().out
     assert "1 new\n  Example: AI Software Intern (Canada) (Toronto, Ontario, Canada)" in first
     assert "failed: Broken Inc: answered 500" in first
 
-    cli.poll(tmp_path)
+    cli.poll(tmp_path / "boards")
     second = capsys.readouterr().out
     assert "0 new" in second
     assert "1 of 2 boards answered, 1 of them unchanged" in second
 
-    cli.show_jobs(tmp_path, None, date(2026, 12, 29))
+    cli.show_jobs(tmp_path, date(2026, 12, 29))
     shown = capsys.readouterr().out
-    assert shown.startswith("1 open, 0 hidden")
+    assert "Copy profile.example.json" in shown
+    assert "1 open, 0 hidden" in shown
     assert "=== 1 with no conflict found ===" in shown
 
 
@@ -68,14 +68,23 @@ def test_jobs_with_a_conflict_are_listed_last_with_the_words(
     )
     now = datetime(2026, 12, 29, tzinfo=UTC)
     changes = compare(Snapshot(), BoardResult(postings, None), now)
-    (tmp_path / "x.json").write_text(to_json(changes.snapshot))
-    cli.show_jobs(tmp_path, load_profile(EXAMPLE_PROFILE.read_text()), now.date())
+    (tmp_path / "boards").mkdir()
+    (tmp_path / "boards" / "x.json").write_text(to_json(changes.snapshot))
+    profile = json.loads(EXAMPLE_PROFILE.read_text())
+    (tmp_path / "profile.json").write_text(json.dumps(profile))
+    cli.show_jobs(tmp_path, now.date())
     assert "CONFLICT" not in capsys.readouterr().out
 
-    experienced = replace(load_profile(EXAMPLE_PROFILE.read_text()), years_of_experience=4)
-    cli.show_jobs(tmp_path, experienced, now.date())
+    (tmp_path / "profile.json").write_text(json.dumps(profile | {"years_of_experience": 4}))
+    cli.show_jobs(tmp_path, now.date())
     out = capsys.readouterr().out
     assert out.startswith("3 open, 1 hidden")
     assert out.index("B Software Intern") < out.index("1 with a conflict") < out.index("A Software Intern")
     assert "at most 3 years of experience, you have 4" in out
     assert '"Maximum 3 years of experience"' in out
+
+    cli.write_digest(tmp_path, now.date(), now)
+    assert "2 new, email written to" in capsys.readouterr().out
+    cli.write_digest(tmp_path, now.date(), now)
+    assert "Nothing new, so no email" in capsys.readouterr().out
+    assert len(list((tmp_path / "outbox").glob("*.html"))) == 1

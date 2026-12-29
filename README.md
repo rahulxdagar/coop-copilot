@@ -4,8 +4,8 @@ Finding a co-op in Canada as an international student means checking dozens of c
 posting for the one line that rules you out: a graduation date, a work authorization rule, "maximum 3 years of
 experience". Co-op Copilot checks the pages every hour and points at that line.
 
-> **Status: early.** Finding jobs and reading their requirements works on a laptop. Email comes next, and nothing is
-> deployed yet.
+> **Status: early.** It finds jobs, reads their requirements and writes the email on a laptop. Nothing is deployed yet,
+> so the email is saved to a file and not sent.
 
 ## What works today
 
@@ -26,6 +26,10 @@ DoorDash: Software Engineer, Intern (Summer 2027) - TOR
 On postings it had never seen, 87% of its answers were right.
 [How it works, how that was measured, and what it misses](docs/reading-postings.md).
 
+**It writes one email with the new jobs, and never repeats a job.** Each job is claimed in a log before the email goes
+out. If something breaks in between, a job can be missed, and the log shows which one, but it is never sent twice. A
+job that is posted under two ids counts as one.
+
 ## Try it
 
 You only need [uv](https://docs.astral.sh/uv/), which installs the right Python version for you.
@@ -36,6 +40,7 @@ uv run coop poll                                             # check every board
 mkdir -p .local && cp profile.example.json .local/profile.json   # then edit it
 uv run coop jobs                                             # software jobs, conflicts last
 uv run coop jobs --all                                       # every student job
+uv run coop digest                                           # write the email with new software jobs
 ```
 
 Your profile and the jobs stay in `backend/.local`, which Git ignores.

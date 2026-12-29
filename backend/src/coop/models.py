@@ -57,3 +57,9 @@ class Posting:
             self.department,
         ]
         return hashlib.sha256(json.dumps(content, ensure_ascii=False).encode()).hexdigest()
+
+    @property
+    def fingerprint(self) -> str:
+        """The same for one job posted twice under different ids, for example once per city."""
+        content = [self.company, self.title.casefold(), self.text]
+        return hashlib.sha256(json.dumps(content, ensure_ascii=False).encode()).hexdigest()

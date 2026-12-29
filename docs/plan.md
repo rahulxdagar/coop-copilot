@@ -110,6 +110,6 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
 3. ~~Three fetchers, normalizing, new/changed/closed detection~~ Done
 4. ~~Rule-based extraction with quotes and conflict flags~~ Done, see [reading-postings.md](reading-postings.md)
 5. Nova step behind an interface, with a stub until the account exists
-6. Email digest (one entry when a job is posted twice), local demo mode and export
+6. ~~Email digest (one entry when a job is posted twice)~~ Done. Local demo mode and export
 7. CDK stacks and tests, CI, teardown command
 8. Account setup, budget alerts, then the first deployment after approval
