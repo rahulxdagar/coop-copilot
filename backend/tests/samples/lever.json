@@ -1,0 +1,75 @@
+[
+  {
+    "additionalPlain": "Employment Equity & Accommodation Statement \nKepler Communications is an equal opportunity employer committed to building a diverse and inclusive workplace. We welcome applications from all qualified ",
+    "additional": "<div><strong style=\"font-size: 12pt;\">Employment Equity &amp; Accommodation Statement</strong><span style=\"font-size: 12pt;\">&nbsp;</span></div>",
+    "categories": {
+      "commitment": "Full-time Regular",
+      "department": "Engineering",
+      "location": "Toronto, Ontario",
+      "team": "Software",
+      "allLocations": [
+        "Toronto, Ontario",
+        "Canada"
+      ]
+    },
+    "createdAt": 1795561571119,
+    "descriptionPlain": "At Kepler Communications, we're not just imagining the future of on-demand space connectivity - we're leading it!\nOur mission is to provide real-time on-orbit connectivity for critical missions, enabling a new era of data-driven intelligence and innovation. With 33 satellites launched to date, Keple",
+    "description": "<div><span style=\"font-size: 16px;\"><strong>At <a href=\"https://kepler.space/\">Kepler Communications</a>, we're not just imagining the future of on-demand space connectivity - <em>we're leading it!</em></strong></span></div>",
+    "id": "5c5a8196-f7ac-470a-9773-a13f044d7a0c",
+    "lists": [
+      {
+        "text": "Key Responsibilities:",
+        "content": "<div>\n\n<li>Design, develop, and maintain embedded Linux software that supports networking and application layers across spacecraft and ground systems</li>\n<li>Develop, integrate, and debug networking protocols and features, including routing, packet forwarding, and secure communications</li>"
+      },
+      {
+        "text": "Required Skills & Qualifications:",
+        "content": "\n<li>4+ years of experience developing embedded software for complex, high-reliability systems</li>\n<li>Bachelor’s degree in Computer Science, Computer Engineering, Electrical Engineering, or equivalent practical experience</li>\n<li>Proficiency in C or C++ for embedded systems, with a solid understanding of concurrency, interrupt handling, and working with memory-mapped peripherals</li>"
+      },
+      {
+        "text": "Bonus Points:",
+        "content": "<div>\n\n<li>Master’s degree in Computer Science, Computer Engineering, or a related field</li>\n<li>Experience developing software for aerospace applications</li>\n<li>Experience implementing or extending networking protocols, developing routing or forwarding software, or programming packet-processing pipelines</li>"
+      }
+    ],
+    "text": "Embedded Software Designer (Networking)",
+    "country": "CA",
+    "workplaceType": "hybrid",
+    "hostedUrl": "https://jobs.lever.co/kepler/5c5a8196-f7ac-470a-9773-a13f044d7a0c",
+    "applyUrl": "https://jobs.lever.co/kepler/5c5a8196-f7ac-470a-9773-a13f044d7a0c/apply"
+  },
+  {
+    "additionalPlain": "Hourly Rate Range: $29.75 to $39.00 CAD\nActual total compensation will be determined at the Company’s discretion and is based on a variety of job-related factors, which may include, but are not limite",
+    "additional": "<div>\n<div><span style=\"font-size: 15px;\">Hourly Rate Range: $29.75 to $39.00 CAD</span></div>",
+    "categories": {
+      "commitment": "Intern/Co-op",
+      "department": "Internships & Co-ops",
+      "location": "Toronto, Ontario",
+      "team": "Internship",
+      "allLocations": [
+        "Toronto, Ontario"
+      ]
+    },
+    "createdAt": 1798055904097,
+    "descriptionPlain": "At Kepler Communications, we're not just imagining the future of on-demand space connectivity - we're leading it!\n \nOur mission is to provide real-time on-orbit connectivity for critical missions, enabling a new era of data-driven intelligence and innovation. With 33 satellites launched to date, Kep",
+    "description": "<div><span style=\"font-size: 16px;\"><strong>At </strong></span><a href=\"https://kepler.space/\"><strong><span style=\"font-size: 16px;\">Kepler Communications</span></strong></a><span style=\"font-size: 16px;\"><strong>, we're not just imagining the future of on-demand space connectivity - <em>we're </em></strong></span><strong><span style=\"font-size: 16px;\"><em>leading it!</em></span></strong></div>\n<div>&nbsp;</div>",
+    "id": "0cfe3ce0-5f42-4e77-9c3f-c51146628307",
+    "lists": [
+      {
+        "text": "Responsibilities",
+        "content": "<div>\n\n<li data-local-id=\"897fb7c4b28d\" data-prosemirror-content-type=\"node\" data-prosemirror-node-name=\"paragraph\" data-prosemirror-node-block=\"true\">Implement software components in accordance with established system architectures, interface definitions, and coding standards.</li>"
+      },
+      {
+        "text": "Requirements",
+        "content": "<div>\n\n<li data-local-id=\"b39296403447\" data-prosemirror-content-type=\"node\" data-prosemirror-node-name=\"paragraph\" data-prosemirror-node-block=\"true\">Currently pursuing a degree in Computer Engineering, Software Engineering, Computer Science, or a related discipline.</li>"
+      },
+      {
+        "text": "Bonus Points",
+        "content": "<div>\n<div data-mode=\"wide\" data-width=\"1800\" data-prosemirror-content-type=\"mark\" data-prosemirror-mark-name=\"breakout\" data-pm-slice=\"4 2 []\">\n<div data-node-type=\"expand\" data-title=\"\" data-expanded=\"true\" data-local-id=\"9f279c69-56d1-4b59-8faf-f4beb561e0e7\" data-prosemirror-content-type=\"node\" data-prosemirror-node-name=\"expand\" data-prosemirror-node-block=\"true\">\n\n<li data-local-id=\"826efa719aed\" data-prosemirror-content-type=\"node\" data-pro"
+      }
+    ],
+    "text": "Guidance, Navigation and Control (GNC) Software Intern (May 2027) (8 months)",
+    "country": "CA",
+    "workplaceType": "hybrid",
+    "hostedUrl": "https://jobs.lever.co/kepler/0cfe3ce0-5f42-4e77-9c3f-c51146628307",
+    "applyUrl": "https://jobs.lever.co/kepler/0cfe3ce0-5f42-4e77-9c3f-c51146628307/apply"
+  }
+]

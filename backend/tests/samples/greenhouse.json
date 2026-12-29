@@ -1,0 +1,107 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/tenstorrentuniversity/jobs/5259347007",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "education": "education_required",
+      "internal_job_id": 4690751007,
+      "location": {
+        "name": "Toronto, Ontario, Canada"
+      },
+      "metadata": [],
+      "id": 5259347007,
+      "updated_at": "2026-12-04T14:19:23-05:00",
+      "requisition_id": "20231524",
+      "title": "AI Software Intern (Canada)",
+      "company_name": "Tenstorrent University Jobs",
+      "first_published": "2026-10-08T03:48:27-04:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Tenstorrent is leading the industry on cutting-edge AI technology, revolutionizing performance expectations, ease of use, and cost efficiency. With AI redefining the computing paradigm, solutions must evolve to unify innovations in software models, compilers, platforms, networking, and semiconductors. Our diverse team of technologists have developed a high performance RISC-V CPU from scratch, and share a passion for AI and a deep desire to build the best AI platform possible. We value collaboration, curiosity, and a commitment to solving hard problems. We are growing our team and looking for contributors of all seniorities.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Overview:&lt;/strong&gt; This is the team that makes &quot;it runs on Tenstorrent hardware&quot; actually true for real models, at real scale, and builds the infrastructure that keeps the rest of engineering moving fast.&lt;/p&gt;",
+      "departments": [
+        {
+          "id": 4029766007,
+          "name": "University",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 4023686007,
+          "name": "Canada",
+          "location": "Toronto, Ontario, Canada",
+          "child_ids": [
+            4055330007,
+            4052306007,
+            4022995007
+          ],
+          "parent_id": 4023007007
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": false,
+      "ai_opt_out_request_url": "http://app7.greenhouse.io/ai_opt_out_request/job_post/5259347007/ai_opt_out"
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/tenstorrentuniversity/jobs/5258901007",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "education": "education_required",
+      "internal_job_id": 4690555007,
+      "location": {
+        "name": "Austin, Texas, United States; Santa Clara, California, United States"
+      },
+      "metadata": [],
+      "id": 5258901007,
+      "updated_at": "2026-12-04T14:19:23-05:00",
+      "requisition_id": "20231523",
+      "title": "AI Software Intern (USA)",
+      "company_name": "Tenstorrent University Jobs",
+      "first_published": "2026-10-07T03:13:47-04:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Tenstorrent is leading the industry on cutting-edge AI technology, revolutionizing performance expectations, ease of use, and cost efficiency. With AI redefining the computing paradigm, solutions must evolve to unify innovations in software models, compilers, platforms, networking, and semiconductors. Our diverse team of technologists have developed a high performance RISC-V CPU from scratch, and share a passion for AI and a deep desire to build the best AI platform possible. We value collaboration, curiosity, and a commitment to solving hard problems. We are growing our team and looking for contributors of all seniorities.&lt;/p&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Overview:&lt;/strong&gt; This is the team that makes &quot;it runs on Tenstorrent hardware&quot; actually true for real models, at real scale, and builds the infrastructure that keeps the rest of engineering moving fast.&amp;nbsp;&lt;/p&gt;",
+      "departments": [
+        {
+          "id": 4029766007,
+          "name": "University",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 4022993007,
+          "name": "Austin",
+          "location": "Austin, Texas, United States",
+          "child_ids": [],
+          "parent_id": 4023685007
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": false,
+      "ai_opt_out_request_url": "http://app7.greenhouse.io/ai_opt_out_request/job_post/5258901007/ai_opt_out"
+    }
+  ],
+  "meta": {
+    "total": 2
+  }
+}
