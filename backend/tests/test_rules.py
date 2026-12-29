@@ -117,6 +117,7 @@ def test_half_a_start_date_is_unclear(title: str) -> None:
     "text",
     [
         "with the expectation of graduating in winter 2027 or spring/summer 2028.",
+        "enrolled in an undergraduate program with an expected graduation date of Spring 2028",
         "Application Deadline: January 31st, 2027",
         "Collection of Summer 2024 Intern Projects",
     ],
