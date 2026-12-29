@@ -1,0 +1,172 @@
+import { render, screen, waitFor, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import file from "../public/data/jobs.json";
+import { App } from "./App.tsx";
+
+let isWide = true;
+
+beforeEach(() => {
+  isWide = true;
+  localStorage.clear();
+  history.replaceState(null, "", "/");
+  vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  Element.prototype.scrollIntoView = vi.fn<typeof Element.prototype.scrollIntoView>();
+  Element.prototype.animate = vi.fn<typeof Element.prototype.animate>();
+  window.matchMedia = (query: string) =>
+    ({
+      matches: query.includes("min-width") && isWide,
+      addEventListener() {},
+      removeEventListener() {},
+    }) as unknown as MediaQueryList;
+  answer(file);
+});
+afterEach(() => vi.unstubAllGlobals());
+
+function answer(body: unknown, status = 200) {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => new Response(JSON.stringify(body), { status })),
+  );
+}
+
+async function open() {
+  render(<App />);
+  await screen.findByRole("heading", { level: 1, name: /skip the co-ops/i });
+  return userEvent.setup();
+}
+
+const possible = () => screen.getByText(/jobs do not rule you out/).textContent;
+const reader = () => screen.getByRole("article");
+const row = (name: RegExp) => screen.getByRole("link", { name });
+
+describe("the job feed", () => {
+  it("counts the jobs that do not rule you out, and changes with your answers", async () => {
+    const user = await open();
+    const before = possible();
+    await user.selectOptions(screen.getByLabelText("Canadian citizen or permanent resident"), "am");
+    expect(possible()).not.toBe(before);
+    expect(row(/Lockwood Signal/).textContent).not.toContain("Only for citizens");
+
+    await user.click(screen.getByRole("button", { name: "Start over" }));
+    expect(possible()).toBe(before);
+    expect(row(/Lockwood Signal/).textContent).toContain("Only for citizens");
+  });
+
+  it("steps the graduation month", async () => {
+    const user = await open();
+    await user.click(screen.getByRole("button", { name: "graduation: less" }));
+    expect(screen.getByLabelText("Your graduation month")).toHaveProperty(
+      "selectedOptions.0.text",
+      "Mar 2028",
+    );
+    expect(row(/Two Rivers AI/).textContent).toContain("yours is March 2028");
+  });
+
+  it("remembers your answers and your saved jobs in this browser", async () => {
+    const user = await open();
+    await user.click(screen.getByRole("button", { name: "experience: more" }));
+    await user.click(screen.getByRole("button", { name: /^Save .* at Portage Maps/ }));
+    document.body.replaceChildren();
+    await open();
+    expect(screen.getByLabelText("Your years of work experience")).toHaveProperty("value", "3");
+    expect(screen.getByRole("button", { name: "Saved 1" })).toBeTruthy();
+  });
+
+  it("can undo removing a saved job", async () => {
+    const user = await open();
+    const star = screen.getByRole("button", { name: /^Save .* at Portage Maps/ });
+    await user.click(star);
+    await user.click(star);
+    expect(star.getAttribute("aria-pressed")).toBe("false");
+    await user.click(screen.getByRole("button", { name: "Undo" }));
+    expect(star.getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("filters, and offers a way back when nothing is left", async () => {
+    const user = await open();
+    await user.click(screen.getByRole("button", { name: /^Halifax/ }));
+    expect(screen.getByText("1 job")).toBeTruthy();
+    await user.type(screen.getByRole("searchbox"), "bank");
+    expect(screen.getByRole("heading", { name: "No job fits all of that" })).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: /Without “bank”/ }));
+    expect(row(/Tidewater Robotics/)).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(screen.getByText(`${file.jobs.length} jobs`)).toBeTruthy();
+  });
+
+  it("works with the keyboard", async () => {
+    const user = await open();
+    const first = within(reader()).getByRole("heading", { level: 2 }).textContent;
+    await user.keyboard("j");
+    expect(within(reader()).getByRole("heading", { level: 2 }).textContent).not.toBe(first);
+    await user.keyboard("k");
+    expect(within(reader()).getByRole("heading", { level: 2 }).textContent).toBe(first);
+    await user.keyboard("s");
+    expect(screen.getByRole("button", { name: "Saved 1" })).toBeTruthy();
+    await user.keyboard("/jks");
+    expect(screen.getByRole("searchbox")).toHaveProperty("value", "jks");
+    expect(screen.getByRole("button", { name: "Saved 1" })).toBeTruthy();
+  });
+});
+
+describe("the reader", () => {
+  it("shows the words that rule you out, and marks them in the posting", async () => {
+    const user = await open();
+    await user.click(row(/Granite & Pine Bank/));
+    const asks = within(reader()).getByRole("button", { name: /Permission to work/ });
+    const words = "Candidates must be Canadian citizens or permanent residents.";
+    expect(asks.textContent).toContain(words);
+    const mark = reader().querySelector('mark[data-facts~="work_authorization"]');
+    expect(mark?.textContent).toBe(words);
+    expect(mark?.className).toBe("against");
+    await user.click(asks);
+    expect(mark?.getAttribute("data-strong")).toBe("true");
+    expect(location.search).toBe("?job=lever%2Fsample%2Fbank");
+  });
+
+  it("draws the job and your graduation on one line, without guessing the month", async () => {
+    const user = await open();
+    await user.click(row(/Portage Maps/));
+    expect(screen.getByRole("figure").textContent).toContain(
+      "Starts in May 2027, ends in December 2027. You graduate in April 2028.",
+    );
+    await user.click(row(/Granite & Pine Bank/));
+    expect(screen.getByRole("figure").textContent).toContain("Starts in summer 2027, drawn here");
+    await user.click(row(/Lighthouse Hosting/));
+    expect(screen.queryByRole("figure")).toBeNull();
+  });
+
+  it("replaces the list on a phone, and Back returns to it", async () => {
+    isWide = false;
+    const user = await open();
+    expect(screen.queryByRole("article")).toBeNull();
+    await user.click(row(/Portage Maps/));
+    expect(document.activeElement?.textContent).toBe("Full Stack Developer, Co-op");
+    expect(screen.queryByRole("searchbox")).toBeNull();
+    await user.click(screen.getByRole("button", { name: /All jobs/ }));
+    await waitFor(() => expect(screen.getByRole("searchbox")).toBeTruthy());
+  });
+
+  it("never turns the text or the link of a posting into code", async () => {
+    const [job] = file.jobs;
+    const text = '<img src=x onerror="alert(1)">';
+    answer({ ...file, jobs: [{ ...job, title: text, text, url: "javascript:alert(1)" }] });
+    await open();
+    expect(document.querySelector("img")).toBeNull();
+    expect(within(reader()).queryByRole("link")).toBeNull();
+    expect(within(reader()).getAllByText(text).length).toBe(2);
+  });
+});
+
+describe("loading", () => {
+  it("says so while it waits, and offers another try when it fails", async () => {
+    answer("", 503);
+    render(<App />);
+    expect(screen.getByRole("status").textContent).toBe("Reading the postings");
+    expect((await screen.findByRole("alert")).textContent).toContain("answered 503");
+    answer(file);
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await screen.findByRole("article")).toBeTruthy();
+  });
+});

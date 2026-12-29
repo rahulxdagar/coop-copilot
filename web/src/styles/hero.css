@@ -1,0 +1,347 @@
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px 20px;
+  padding-block: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  color: inherit;
+  font-size: 1.625rem;
+  text-decoration: none;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+
+.top .label {
+  color: inherit;
+}
+
+.top-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid currentColor;
+  background: none;
+  font-weight: 700;
+  transition:
+    background var(--quick),
+    color var(--quick);
+}
+
+.top-button:hover,
+.top-button[aria-pressed="true"] {
+  background: var(--cream);
+  color: var(--blue);
+}
+
+.hero {
+  background: var(--blue);
+  color: var(--cream);
+  border-bottom: var(--line);
+}
+
+.hero-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px clamp(32px, 5vw, 80px);
+  align-items: start;
+  padding-block: clamp(20px, 4vw, 48px) clamp(36px, 5vw, 64px);
+}
+
+.hero h1 {
+  font-size: clamp(3.25rem, 7.1vw, 6.75rem);
+}
+
+.sentence {
+  margin-top: clamp(20px, 2.6vw, 36px);
+  max-width: 40rem;
+  font-size: clamp(1.125rem, 1.7vw, 1.4375rem);
+  line-height: 2.05;
+}
+
+.blank {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.4em;
+  border: var(--line);
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.55;
+  white-space: nowrap;
+  transition: background var(--quick);
+}
+
+.blank:hover,
+.blank:focus-within,
+.blank:focus {
+  background: var(--yellow);
+}
+
+.choose select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  /* Shows only when open. The text under it is what you see. */
+  opacity: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.choose:focus-within {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.school {
+  width: calc(var(--letters) * 0.86ch + 1.2em);
+  max-width: 100%;
+  height: 1.7em;
+}
+
+@supports (field-sizing: content) {
+  .school {
+    width: auto;
+    min-width: 6em;
+    field-sizing: content;
+  }
+}
+
+.school::placeholder {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.stepper {
+  display: inline-flex;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.stepper button {
+  width: 1.75em;
+  border: var(--line);
+  background: var(--blue-deep);
+  color: var(--cream);
+  font-weight: 700;
+  line-height: 1.55;
+  padding: 0;
+  transition: background var(--quick);
+}
+
+.stepper button:first-child {
+  border-right: 0;
+}
+
+.stepper button:last-child {
+  border-left: 0;
+}
+
+.stepper button:hover {
+  background: var(--ink);
+}
+
+.stepper button:active {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.stepper button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sentence-note {
+  margin-top: 14px;
+  opacity: 0.92;
+}
+
+.link-button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.wall-count {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.wall-number {
+  font-size: clamp(6rem, 11vw, 10rem);
+  line-height: 0.76;
+}
+
+.rolling {
+  display: inline-flex;
+  overflow: hidden;
+  height: 0.8em;
+}
+
+.rolling-digit {
+  height: 10em;
+}
+
+.rolling-strip {
+  display: block;
+  width: min-content;
+  height: 10em;
+  line-height: 1em;
+  margin-top: -0.115em;
+  /* One digit per line. */
+  word-break: break-all;
+  transition: translate 0.6s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.wall-grid {
+  --tile-size: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 7px;
+  margin-top: 22px;
+}
+
+.wall-grid.many {
+  --tile-size: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px;
+}
+
+.wall-tile {
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: translate var(--quick);
+}
+
+.wall-tile:hover {
+  translate: 0 -4px;
+}
+
+/* Hidden by a filter: the tile turns to its empty side. */
+.wall-tile.off .tile {
+  border-color: rgb(255 246 224 / 38%);
+  background: none;
+  color: var(--cream);
+  font-weight: 500;
+}
+
+.wall-tile.off .tile::after {
+  content: none;
+}
+
+.wall-hint {
+  margin-top: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--cream);
+  background: none;
+  transition:
+    background var(--quick),
+    color var(--quick);
+}
+
+.legend button:hover,
+.legend button[aria-pressed="true"] {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.swatch.tile {
+  width: 18px;
+}
+
+.legend button:is(:hover, [aria-pressed="true"]) .swatch.clear {
+  --tile: var(--blue);
+}
+
+@media (max-width: 999px) {
+  .hero-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 13.4vw, 6.5rem);
+  }
+}
+
+/* Room for a thumb. */
+@media (pointer: coarse) {
+  .sentence {
+    line-height: 2.75;
+  }
+
+  .blank,
+  .stepper button {
+    line-height: 2.1;
+  }
+
+  .stepper button {
+    width: 2.2em;
+  }
+
+  .school {
+    height: 2.3em;
+  }
+}
+
+@media (max-width: 559px) and (pointer: fine) {
+  .sentence {
+    line-height: 2.2;
+  }
+}
+
+@media (max-width: 559px) {
+  .top .label,
+  .keys-button {
+    display: none;
+  }
+
+  .brand {
+    font-size: 1.375rem;
+  }
+
+  .legend button {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 8px;
+  }
+}
