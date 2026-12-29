@@ -46,6 +46,7 @@ def read(text: str = "", title: str = "Intern") -> Facts:
         ("Durée de stage\n6 mois", Months(6, 6)),
         ("Ability to participate in a paid full-time internship between May–August, 2027.", Months(4, 4)),
         ("May 17, 2027 - December 17, 2027", Months(7, 7)),
+        ("Duration\n4 months, starting in May 2027", Months(4, 4)),  # made up
     ],
 )
 def test_term_length(text: str, months: Months) -> None:
@@ -169,6 +170,11 @@ def test_other_years_are_not_required_experience(text: str) -> None:
         ("Currently pursuing a degree in Computer Science", Education((ANY,), True)),
         ("Working towards an Undergraduate degree in Mechanical Engineering", Education((B,), True)),
         ("Bachelor’s degree in Computer Science or a related field.", Education((B,), False)),
+        (
+            "Currently pursuing or recently completed a Master’s or PhD in computer science, robotics",
+            Education((M, P), False),
+        ),
+        ("BS/MS degree (completed or in progress) in Electrical Engineering", Education((B, M), False)),
         ("Tu prépares un diplôme de niveau Bac+5 (Master 2 ou dernière année)", Education((M,), True)),
         (
             "Currently enrolled in a bachelor's degree in software engineering; final-year students are preferred.",

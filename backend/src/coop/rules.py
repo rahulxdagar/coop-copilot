@@ -90,8 +90,8 @@ def term_length(parts: Sequence[Sentence]) -> Fact[Months]:
             around = part.text[max(0, match.start() - _NEARBY) : match.end() + _NEARBY]
             if _NOT_THE_JOB.search(around):
                 continue
-            if match[0] == part.text and _ABOUT_THE_JOB.search(part.label):
-                # A heading "Duration" with only "6 months" under it.
+            if match.start() == 0 and _ABOUT_THE_JOB.search(part.label):
+                # A heading "Duration" with "6 months" or "4 months, starting in May" under it.
                 clear.append((_months(match, part.text), f"{part.label}\n{part.quote}"))
                 continue
             if part.in_title or _ABOUT_THE_JOB.search(part.text):
@@ -302,6 +302,14 @@ _ENROLLED = re.compile(
     re.IGNORECASE,
 )
 
+_OR_FINISHED = re.compile(
+    r"\b(completed|obtained|finished|earned) or (are |is |be )?(currently )?"
+    r"(in progress|pursuing|enrolled|working)"
+    r"|\b(in progress|pursuing|enrolled in|working towards?) or (have |has |having )?(recently )?"
+    r"(completed|obtained|finished|earned)\b",
+    re.IGNORECASE,
+)
+
 
 def education(parts: Sequence[Sentence]) -> Fact[Education]:
     levels: dict[Degree, Sentence] = {}
@@ -330,7 +338,10 @@ def education(parts: Sequence[Sentence]) -> Fact[Education]:
         sources = {Degree.ANY: any_level[0]}.values()
     else:
         return unclear(wished[0]) if wished else Fact()
-    enrolled = any(part.in_title or _ENROLLED.search(part.text) for part in sources)
+    enrolled = any(
+        part.in_title or (_ENROLLED.search(part.text) and not _OR_FINISHED.search(part.text))
+        for part in sources
+    )
     return found(Education(named_levels, enrolled), *(part.quote for part in sources))
 
 
