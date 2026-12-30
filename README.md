@@ -98,11 +98,16 @@ made-up jobs.
 
 ## How it will run
 
-EventBridge Scheduler starts a Lambda function every hour. It puts one message per company on an SQS queue, and a
-second function fetches each board, compares it with the last copy in S3, and saves only what changed to DynamoDB.
-The infrastructure is written in AWS CDK, in one Canadian region, for about $1 a month (estimated, not measured yet).
+Every hour, a schedule starts a Lambda function that puts one message per company on an SQS queue. A second function
+takes them, one at a time for each job service, asks the company's board, and saves what changed to S3. Twenty minutes
+later a third function reads everything and emails the new jobs. DynamoDB makes sure that no job is sent twice.
 
-The full design, data model, costs and risks are in [docs/plan.md](docs/plan.md).
+It is written in AWS CDK, in one Canadian region, for [about $0.20 a month](docs/costs.md) (calculated, not measured yet).
+The functions have run in Amazon's Lambda container against imitated services: two hourly runs, 40 of 40 boards each, one
+email with 44 jobs after the first and none after the second.
+
+- [How to deploy it, and how to take it down again](docs/deploy.md)
+- [The full design, data model and risks](docs/plan.md)
 
 ## Run the checks
 
@@ -115,4 +120,9 @@ uv run pytest
 cd ../web
 npm run check
 npm test
+
+cd ../infra
+npm run check
+npm test
+npm run synth
 ```

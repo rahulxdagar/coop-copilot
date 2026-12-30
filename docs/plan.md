@@ -16,27 +16,38 @@ for input and 12 times more for output than Nova Lite).
 
 ## Architecture
 
-```
-EventBridge Scheduler (hourly)
-  -> Dispatcher Lambda -> SQS, one message per company board -> (3 failures) dead-letter queue
-                           -> Worker Lambda
-                                1. fetch the board, sending the last ETag (304 = nothing to do)
-                                2. normalize, compare with the last snapshot in S3
-                                3. extract facts with rules
-                                4. ask Nova Lite only about unclear facts (cached, daily cap)
-                                5. write only new, changed and closed Canadian intern/co-op jobs
-EventBridge Scheduler (hourly, 20 minutes later) -> Digest Lambda -> SES email
+Phase 1, written and tested, not deployed:
 
+```
+EventBridge Scheduler (every hour at :07)
+  -> Dispatch function -> SQS FIFO queue, one message per company, one group per job service
+                            -> Work function
+                                 1. read what we know about the company from S3
+                                 2. ask its board, sending the last ETag (304 = nothing changed)
+                                 3. compare, and write back only if something changed
+                            -> after 3 failures: dead-letter queue -> alarm
+EventBridge Scheduler (every hour at :27)
+  -> Digest function -> reads all companies and the profile from S3, applies the rules
+                     -> claims each new job in DynamoDB -> SES email
+CloudWatch alarms -> SNS email. The budget is a stack of its own, deployed first.
+```
+
+Later phases:
+
+```
 Browser -> CloudFront -> private S3 (React app)
-        -> API Gateway HTTP API (Cognito token check, throttled) -> API Lambda -> DynamoDB / S3
+        -> API Gateway HTTP API (Cognito token check, throttled) -> API function -> DynamoDB / S3
 Phases 3 and 4: Titan embeddings -> S3 Vectors; Nova Lite writes answers from retrieved text only
 ```
 
 ### Main decisions
 
-- **Compare snapshots in S3, write only differences to DynamoDB.** One board can hold 800+ postings and 14 MB of
-  JSON. Rewriting everything hourly would exceed the free 25 write units.
-- **One queue message per company.** One broken board retries alone and never blocks the others.
+- **Jobs live in S3, one small file per company, and not in DynamoDB.** The first plan had a `jobs` table. Then the first
+  real run found 70 open jobs, which the email function reads in under a second. A table with an index would add cost and
+  code and answer no question that the files cannot. It comes back when there are thousands of jobs or many users.
+- **One queue message per company, one group per job service.** The queue gives out one message per group at a time, so
+  each service gets one request at a time, as promised. The price: a board that fails holds up the others of its service
+  for up to three tries.
 - **A job is closed only after it is missing from two successful fetches.** An outage must not look like closures.
 - **Every extracted fact carries `value`, `status`, `quote` and `method`.** The quote must appear word for word in
   the posting, otherwise the fact is shown as "unknown". This also blocks most invented AI answers.
@@ -44,35 +55,23 @@ Phases 3 and 4: Titan embeddings -> S3 Vectors; Nova Lite writes answers from re
 - **Claim, then send.** A conditional write records the job as claimed before the email goes out. If a crash
   happens in between, an email may be missed and logged, but never sent twice.
 
-## Data model (DynamoDB, provisioned)
+## Data model
 
-| Table | Key | Holds |
+| Where | Key | Holds |
 | --- | --- | --- |
-| `jobs` | `JOB#source#board#id` | Posting, content hash, first seen, closed date, extracted facts |
-| `jobs` | `BOARD#source#board` | ETag, last success, error count |
-| `jobs` | `AI#contentHash` | Cached Nova result |
-| `jobs` | `CAP#date` | Counter that enforces the daily Nova limit |
-| `users` | `USER#id` + `PROFILE` / `JOB#..` / `SENT#..` / `RESUME#..` / `MATCH#..` | One person's data, in one partition |
+| S3 | `boards/<service>-<company>.json` | ETag, and each open job with its text, first day seen, and how often it was missing |
+| S3 | `profile.json` | Your answers, until there is a login |
+| DynamoDB `Users` | `USER#id` + `SENT#job` | Which jobs were emailed. Later also `PROFILE`, `JOB#..`, `RESUME#..`, `MATCH#..` |
 
-- `jobs` has one index: open jobs by first-seen date.
-- Capacity: `jobs` 5/5, its index 5/5, `users` 5/5. Total **15 read / 15 write** of the free 25/25.
+- One person's data is one partition. Capacity is 5 reads and 5 writes a second, of the 25 and 25 that are always free.
 - The user id always comes from the verified login token, never from the request. Deleting an account removes one
   partition, one S3 prefix and the Cognito user.
 
-## Estimated monthly cost: about $1 of credits
+## Estimated monthly cost: about $0.20 of credits
 
-Assumes 40 boards polled hourly (29,200 worker runs), 50 Nova calls a day and one user.
-
-| Item | Working | Cost |
-| --- | --- | --- |
-| Nova Lite | 1,500 calls x (2,500 in + 300 out) at $0.064 / $0.256 per million | $0.36 |
-| S3 | up to 29,200 snapshot writes at $0.0055 per 1,000, plus reads and under 1 GB | up to $0.20 |
-| Embeddings and S3 Vectors (phases 3 and 4) | about 1M tokens at $0.10 per million, tiny index | $0.15 |
-| Resume matching and Q&A with Nova Lite | light personal use | $0.10 |
-| API Gateway and SES | 20,000 requests, 100 emails | $0.04 |
-| Lambda | about 146,000 GB-s of 400,000 always free | $0 |
-| SQS | about 660,000 idle polls of 1M always free. A second polled queue would go over | $0 |
-| DynamoDB, Cognito, CloudFront, Scheduler, CloudWatch | inside always-free limits | $0 |
+The calculation is in [costs.md](costs.md). It was about $1 in the first plan, most of it for Nova, which is on hold. The
+later phases add about $0.30: embeddings and S3 Vectors $0.15, resume matching and answers with Nova Lite $0.10, API
+Gateway $0.03.
 
 CloudFront must use pay-as-you-go. Its flat-rate plans are
 [not open to Free Tier accounts](https://docs.aws.amazon.com/PricingPlanManager/latest/UserGuide/plans.html).
@@ -90,6 +89,8 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
   [never had an AWS account](https://aws.amazon.com/free/free-tier-faqs/).
 - CLI sign-in: [`aws login`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html) (CLI 2.32 or
   later). It gives temporary credentials for up to 12 hours.
+- Never run `aws signup`, which came with CLI 2.41. It
+  [makes the "new" kind of account](https://docs.aws.amazon.com/accounts/latest/reference/getting-started.html).
 - Budgets update up to three times a day and warn only. They must be set to exclude credits, or they will read $0.
 
 ## Risks
@@ -101,6 +102,7 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
 | Free plan service list: AWS publishes one for the "new" sign-up only. It does not name S3 Vectors separately | Confirm each service on the first small deployment |
 | Account closes after six months | Local demo mode, data export and teardown are built in Phase 1 |
 | SES sandbox: verified addresses only, 200 emails a day. Mail may land in spam | One digest per run, and a mail filter |
+| Tested only against imitated AWS services, which are more forgiving than the real ones | Deploy the budget first, then watch the first two hourly runs |
 | Nova Lite is an older model (December 2024), currently Active | Model id is a config value. AWS gives at least 6 months of legacy notice |
 
 ## Phase 1 order of work
@@ -114,7 +116,7 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
    when there are more jobs
 6. ~~Email digest (one entry when a job is posted twice)~~ Done. ~~Local demo mode~~ Done, it is the web app with
    made-up jobs. ~~Export~~ Done for local data. The same file will be filled from AWS once that exists
-7. CDK stacks and tests, CI, teardown command
+7. ~~CDK stacks and tests, CI, copy and teardown command~~ Done, see [deploy.md](deploy.md)
 8. Account setup, budget alerts, then the first deployment after approval
 
 The job feed and the application tracker of Phase 2 were built early, on 2026-12-29. They double as the demo mode, and

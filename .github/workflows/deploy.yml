@@ -1,0 +1,37 @@
+name: Deploy
+
+# Only starts by hand, and waits until it is approved on the "aws" environment. See docs/deploy.md.
+on: workflow_dispatch
+
+permissions: {}
+
+concurrency: deploy
+
+jobs:
+  alerts:
+    name: Alerts
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: aws
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          aws-region: ca-central-1
+          role-to-assume: ${{ secrets.AWS_ROLE }}
+          mask-aws-account-id: true # the logs are public
+      # The approval was already given on GitHub. AWS remembers the email address from the first deployment.
+      - run: npx cdk deploy CoopAlerts --require-approval never
