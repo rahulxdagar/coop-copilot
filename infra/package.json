@@ -1,0 +1,27 @@
+{
+  "name": "coop-copilot-infra",
+  "version": "0.1.0",
+  "description": "Everything that Co-op Copilot has in AWS",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "biome check . && tsc",
+    "fix": "biome check --write .",
+    "test": "vitest run",
+    "synth": "cdk synth --quiet"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.280.0",
+    "constructs": "^10.8.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
+    "aws-cdk": "^2.1153.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
