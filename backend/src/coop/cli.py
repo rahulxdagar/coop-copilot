@@ -4,18 +4,17 @@ import argparse
 from collections.abc import Iterable
 from datetime import UTC, date, datetime
 from pathlib import Path
-from urllib.parse import quote
 
-from coop.boards import fetch_board
+from coop.collect import FolderStore, check_board, open_jobs
 from coop.companies import load_boards
 from coop.digest import FileSentLog, FolderMailer, describe, send_new
 from coop.export import export
 from coop.http import FetchError
 from coop.matches import is_software, match_all
-from coop.models import Board, Posting
+from coop.models import Posting
 from coop.polling import poll_politely
 from coop.profile import Profile, load_profile
-from coop.tracking import Changes, Snapshot, Tracked, compare, from_json, to_json
+from coop.tracking import Tracked
 
 
 def main() -> None:
@@ -41,20 +40,8 @@ def main() -> None:
 
 
 def poll(folder: Path) -> None:
-    folder.mkdir(parents=True, exist_ok=True)
-
-    def visit(board: Board) -> tuple[Changes, bool]:
-        file = _file(folder, board)
-        previous = from_json(file.read_text(encoding="utf-8")) if file.exists() else Snapshot()
-        result = fetch_board(board, previous.usable_etag)
-        changes = compare(previous, result, datetime.now(UTC))
-        # Written under another name first, so stopping halfway never leaves half a file.
-        draft = file.with_suffix(".tmp")
-        draft.write_text(to_json(changes.snapshot), encoding="utf-8")
-        draft.replace(file)
-        return changes, result.postings is None
-
-    results = poll_politely(load_boards(), visit)
+    store = FolderStore(folder)
+    results = poll_politely(load_boards(), lambda board: check_board(board, store, datetime.now(UTC)))
     done = [answer for _, answer in results if not isinstance(answer, FetchError)]
     for label in ("new", "changed", "closed"):
         postings = [posting for changes, _ in done for posting in getattr(changes, label)]
@@ -100,9 +87,7 @@ def _open_postings(data: Path) -> list[Posting]:
 
 
 def _open_jobs(data: Path) -> list[Tracked]:
-    snapshots = [from_json(file.read_text(encoding="utf-8")) for file in (data / "boards").glob("*.json")]
-    # A job that was missing last time is probably closed, even if it is not confirmed yet.
-    return [job for snapshot in snapshots for job in snapshot.jobs.values() if job.misses == 0]
+    return open_jobs(load_boards(), FolderStore(data / "boards"))
 
 
 def _profile(data: Path) -> Profile | None:
@@ -116,7 +101,3 @@ def _profile(data: Path) -> Profile | None:
 def _print_postings(postings: Iterable[Posting]) -> None:
     for posting in sorted(postings, key=lambda posting: (posting.company.casefold(), posting.title)):
         print(f"  {posting.company}: {posting.title} ({'; '.join(posting.locations)})\n    {posting.url}")
-
-
-def _file(folder: Path, board: Board) -> Path:
-    return folder / f"{board.source}-{quote(board.token, safe='')}.json"

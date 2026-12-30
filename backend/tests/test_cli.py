@@ -4,12 +4,12 @@ from pathlib import Path
 
 import pytest
 
-from coop import cli
+from coop import cli, collect
 from coop.boards import BoardResult, parse_board
 from coop.companies import load_boards
 from coop.http import FetchError
 from coop.models import Board, Posting, Source
-from coop.tracking import Snapshot, compare, to_json
+from coop.tracking import Snapshot, compare
 
 SAMPLE = Path(__file__).parent / "samples" / "greenhouse.json"
 EXAMPLE_PROFILE = Path(__file__).parents[1] / "profile.example.json"
@@ -34,7 +34,7 @@ def test_poll_reports_a_job_once_and_names_the_failed_board(
         return BoardResult(postings=parse_board(board, SAMPLE.read_bytes()), etag='"v1"')
 
     monkeypatch.setattr(cli, "load_boards", lambda: (GOOD, BROKEN))
-    monkeypatch.setattr(cli, "fetch_board", fake_fetch)
+    monkeypatch.setattr(collect, "fetch_board", fake_fetch)
 
     cli.poll(tmp_path / "boards")
     first = capsys.readouterr().out
@@ -54,8 +54,11 @@ def test_poll_reports_a_job_once_and_names_the_failed_board(
 
 
 def test_jobs_with_a_conflict_are_listed_last_with_the_words(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
+    board = Board(Source.LEVER, "x", "Example")
+    monkeypatch.setattr(cli, "load_boards", lambda: (board,))
+
     def posting(title: str, text: str = "") -> Posting:
         return Posting(
             Source.LEVER, "x", title, "Example", title, ("Ottawa, ON",), "https://example.com", text
@@ -68,8 +71,7 @@ def test_jobs_with_a_conflict_are_listed_last_with_the_words(
     )
     now = datetime(2026, 12, 29, tzinfo=UTC)
     changes = compare(Snapshot(), BoardResult(postings, None), now)
-    (tmp_path / "boards").mkdir()
-    (tmp_path / "boards" / "x.json").write_text(to_json(changes.snapshot))
+    collect.FolderStore(tmp_path / "boards").save(board, changes.snapshot)
     profile = json.loads(EXAMPLE_PROFILE.read_text())
     (tmp_path / "profile.json").write_text(json.dumps(profile))
     cli.show_jobs(tmp_path, now.date())

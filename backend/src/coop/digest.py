@@ -3,6 +3,8 @@
 Before the email goes out, its jobs are claimed in the sent log. If the program stops between claiming and
 sending, those jobs are never sent. They stay "claimed" in the log, so the gap can be seen. The other order,
 sending first, could send the same email every hour.
+
+Only if the mail service says for certain that nothing went out are the jobs released, to try again later.
 """
 
 import json
@@ -31,6 +33,13 @@ class SentLog(Protocol):
 
     def confirm(self, jobs: Iterable[str], now: datetime) -> None: ...
 
+    def release(self, jobs: Iterable[str]) -> None:
+        """Takes the claims back."""
+
+
+class NotSent(Exception):
+    """The mail service refused the email, so nobody got it."""
+
 
 class Mailer(Protocol):
     def send(self, email: Email) -> None: ...
@@ -48,7 +57,11 @@ def send_new(matches: Iterable[Match], log: SentLog, mailer: Mailer, now: dateti
         if all(fresh):
             claimed.append(match)
     if claimed:
-        mailer.send(write_email(claimed))
+        try:
+            mailer.send(write_email(claimed))
+        except NotSent:
+            log.release(claims)
+            raise
     log.confirm(claims, now)
     return len(claimed)
 
@@ -160,6 +173,11 @@ class FileSentLog:
     def confirm(self, jobs: Iterable[str], now: datetime) -> None:
         for job in jobs:
             self._entries[job]["sent"] = now.isoformat()
+        self._save()
+
+    def release(self, jobs: Iterable[str]) -> None:
+        for job in jobs:
+            del self._entries[job]
         self._save()
 
     def _save(self) -> None:

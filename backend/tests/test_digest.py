@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from coop.digest import Email, FileSentLog, send_new, write_email
+from coop.digest import Email, FileSentLog, NotSent, send_new, write_email
 from coop.facts import Degree, Months, YearMonth
 from coop.matches import Match, match_all
 from coop.models import Posting, Source
@@ -66,6 +66,18 @@ def test_failed_email_is_never_repeated_but_stays_visible(tmp_path: Path) -> Non
     assert send_new(matches(JOB), FileSentLog(file), Outbox(), NOW) == 0
     assert '"claimed"' in file.read_text()
     assert '"sent"' not in file.read_text()
+
+
+class RefusingMailer:
+    def send(self, email: Email) -> None:
+        raise NotSent("address not verified")
+
+
+def test_refused_email_is_tried_again(tmp_path: Path) -> None:
+    log = FileSentLog(tmp_path / "sent.json")
+    with pytest.raises(NotSent):
+        send_new(matches(JOB), log, RefusingMailer(), NOW)
+    assert send_new(matches(JOB), log, Outbox(), NOW) == 1
 
 
 def test_no_new_jobs_means_no_email(tmp_path: Path) -> None:
