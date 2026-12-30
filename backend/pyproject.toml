@@ -9,7 +9,14 @@ dependencies = []
 coop = "coop.cli:main"
 
 [dependency-groups]
-dev = ["mypy", "pytest", "ruff"]
+dev = [
+    "boto3[crt]>=1.45.10",
+    "moto[cloudformation,dynamodb,s3,ses,sqs,sts]>=5.2.7",
+    "mypy",
+    "pytest",
+    "ruff",
+    "types-boto3[dynamodb,s3,sesv2,sqs]>=1.44.23",
+]
 
 [build-system]
 requires = ["uv_build>=0.14,<0.15"]
