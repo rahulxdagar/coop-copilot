@@ -3,8 +3,8 @@
 > **Not done yet.** The code is checked, and the functions ran in Amazon's own Lambda container against imitated
 > services. Nobody has followed this page with a real account so far. Expect to correct it.
 
-You need [Node 24](https://nodejs.org), [uv](https://docs.astral.sh/uv/) and about an hour. The Free plan lasts six months
-from the day you sign up and cannot be extended, so sign up when you want to start. What it costs: [costs.md](costs.md).
+You need [Node 24](https://nodejs.org) and [uv](https://docs.astral.sh/uv/). The Free plan lasts six months from the day
+you sign up and cannot be extended, so sign up when you want to start. What it costs: [costs.md](costs.md).
 
 ## 1. Make the account
 
