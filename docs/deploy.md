@@ -11,8 +11,8 @@ you sign up and cannot be extended, so sign up when you want to start. What it c
 In the browser. AWS asks for an email address, a phone number, an address and a payment card. The Free plan
 [does not charge the card](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html).
 
-1. Open [Sign up for AWS (advanced)](https://docs.aws.amazon.com/accounts/latest/reference/getting-started.html) and
-   follow its link. **Do not use "Sign up for AWS (new)" or the command `aws signup`.** They put the account in an
+1. Open [the sign-up page](https://signin.aws.amazon.com/signup?request_type=register). Its heading must be **Sign up for
+   AWS (advanced)**. Ignore its link to "Sign up for AWS (new)", and never run `aws signup`. Both put the account in an
    organization, and in the United States.
 2. Choose the **Free** plan. If it is not offered, stop there and do not finish.
 3. If it asks for a support plan, choose Basic, which is free.
@@ -26,9 +26,11 @@ Never join an AWS organization or turn on Control Tower. Both
 The email address you signed up with is the root user, which can do everything. Use it for these steps and then not again.
 
 1. Top right, **Security credentials**: add a passkey or an authenticator app. Make no access keys.
-2. Open **IAM**, **Users**, **Create user**. Give it access to the console, and attach the policies
+2. Top right, **Account**, **IAM user and role access to Billing information**, **Edit**: activate it. Only the root user
+   can do this, and without it the new user cannot see the bill.
+3. Open **IAM**, **Users**, **Create user**. Give it access to the console, and attach the policies
    `AdministratorAccess` and `SignInLocalDevelopmentAccess`.
-3. Sign out, sign in as the new user, and add a passkey or an authenticator app to it as well.
+4. Sign out, sign in as the new user, and add a passkey or an authenticator app to it as well.
 
 ## 3. Sign in on your computer
 
