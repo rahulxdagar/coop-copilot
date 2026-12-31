@@ -14,7 +14,7 @@ web app it assumes one person who opens it 20 times a day and saves 100 changes 
 | S3, storage | under 0.1 GB | | $0.025 per GB | $0.00 |
 | SES | about 100 emails | | $0.10 per 1,000 | $0.01 |
 | SQS | about 850,000 requests, mostly Lambda asking for messages | 1,000,000 | $0.50 per million | $0 |
-| Lambda, time | under 25,000 GB-seconds (the first check of all boards took 31, the email 2.5) | 400,000 | $0.0000133 each | $0 |
+| Lambda, time | under 62,000 GB-seconds (a check that downloads all 90 boards takes 80, the email 2.5) | 400,000 | $0.0000133 each | $0 |
 | Lambda, calls | about 73,000 | 1,000,000 | $0.20 per million | $0 |
 | DynamoDB | 15 reads and 10 writes a second, under 1 GB | 25 and 25, 25 GB | | $0 |
 | Scheduler | 1,488 | 14,000,000 | $1.10 per million | $0 |
