@@ -55,6 +55,8 @@ def test_employment_type_is_enough() -> None:
         "Québec, QC",
         "Toronto, CAN",
         "Kanata, CAN",  # made up
+        "North York",
+        "Oakville",  # made up
         "Ottawa",
         "Calgary Headquarters",
         "Remote (United States | Canada)",

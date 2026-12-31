@@ -5,7 +5,7 @@ import re
 from coop.models import Posting
 
 _STUDENT_TITLE = re.compile(
-    r"\b(interns?|internships?|co-?ops?|stagiaires?|student|étudiante?)\b"
+    r"\b(interns?|internships?|co-?ops?|work[- ]terms?|stagiaires?|student|étudiante?)\b"
     # The French word for internship. "Late Stage" and "Stage Manager" are something else.
     r"|(^|[-\u2013\u2014|(]\s*)stage\b(?! manager)",
     re.IGNORECASE,
@@ -15,7 +15,8 @@ _STUDENT_TYPE = re.compile(r"\b(intern|internship|co-?op|student|stage|stagiaire
 _CANADA = re.compile(
     r"\b(canada|ontario|british columbia|alberta|manitoba|saskatchewan|nova scotia|new brunswick|newfoundland"
     r"|prince edward island|qu[eé]bec|toronto|ottawa|montr[eé]al|vancouver|calgary|edmonton|waterloo"
-    r"|kitchener|mississauga|markham|winnipeg|halifax|burnaby)\b",
+    r"|kitchener|mississauga|markham|winnipeg|halifax|burnaby|oakville|brampton|guelph|kanata|gatineau|laval"
+    r"|north york|etobicoke|saskatoon|regina|fredericton|moncton|kelowna)\b",
     re.IGNORECASE,
 )
 # "CA" is left out on purpose: in these fields it nearly always means California.
