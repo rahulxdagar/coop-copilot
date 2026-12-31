@@ -1,4 +1,4 @@
-"""The samples are real answers from 2026-12-29, cut to two postings each with shorter descriptions."""
+"""The samples are real answers from the end of December 2026, cut to two short postings each."""
 
 import json
 from datetime import date
@@ -60,6 +60,31 @@ def test_ashby_posting_gets_its_country_from_the_address() -> None:
     assert intern.title == "Machine Learning Research Intern"
     assert intern.locations == ("Hub - Toronto, Canada", "Hub - New York, United States")
     assert intern.employment_type == "Intern"
+
+
+def test_recruitee_posting() -> None:
+    intern = parse(Source.RECRUITEE)[0]
+    assert intern.title == "Intern Engineer - ML Infrastructure"
+    assert intern.locations == ("Waterloo, Ontario, Canada",)
+    assert intern.url == "https://huaweicanada.recruitee.com/o/intern-engineer-ml-infrastructure"
+    assert intern.employment_type == "internship"
+    assert intern.published_at is not None
+    assert intern.published_at.isoformat() == "2026-12-11T14:02:43+00:00"
+    assert intern.text.startswith(
+        "Huawei Canada has an immediate 4-8 month internship opening for an Engineer."
+    )
+    assert "About the ideal candidate:" in intern.text  # The requirements are in a field of their own.
+
+
+def test_workable_posting() -> None:
+    canada, usa = parse(Source.WORKABLE)
+    assert canada.id == "2FB6A93BF6"
+    assert canada.title == "Software Engineer Internship - Winter 2027"
+    assert canada.locations == ("Vancouver, British Columbia, Canada",)
+    assert canada.url == "https://apply.workable.com/j/2FB6A93BF6"
+    assert canada.published_at is not None
+    assert canada.published_at.date() == date(2026, 11, 4)
+    assert usa.locations == ("Mountain View, California, United States",)
 
 
 def test_unlisted_ashby_posting_is_left_out() -> None:

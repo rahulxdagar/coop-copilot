@@ -11,11 +11,13 @@ class Source(StrEnum):
     GREENHOUSE = "greenhouse"
     LEVER = "lever"
     ASHBY = "ashby"
+    RECRUITEE = "recruitee"
+    WORKABLE = "workable"
 
 
 @dataclass(frozen=True, slots=True)
 class Board:
-    """One company's job board on one of the three services."""
+    """One company's job board on one of these services."""
 
     source: Source
     token: str

@@ -1,0 +1,68 @@
+{
+ "offers": [
+  {
+   "id": 2861287,
+   "title": "Intern Engineer - ML Infrastructure",
+   "status": "published",
+   "location": "Waterloo, Ontario, Canada",
+   "locations": [
+    {
+     "id": 99961,
+     "name": "Waterloo, 300 Hagey Boulevard",
+     "state": "Ontario",
+     "country": "Canada",
+     "city": "Waterloo",
+     "country_code": "CA",
+     "state_code": "ON",
+     "postal_code": "N2L 0A4",
+     "street": "300 Hagey Boulevard"
+    }
+   ],
+   "careers_url": "https://huaweicanada.recruitee.com/o/intern-engineer-ml-infrastructure",
+   "employment_type_code": "internship",
+   "department": "Technology Planning and Cooperation Department",
+   "published_at": "2026-12-11 14:02:43 UTC",
+   "close_at": null,
+   "description": "<p><strong><span style=\"font-size:1.2em\"><span style=\"color:#121317\">Huawei Canada has an immediate 4-8 month internship opening for an Engineer.</span></span></strong></p><p style=\"min-height: 1.7em;\"></p><p><strong><span style=\"font-size:1.2em\"><span style=\"color:#121317\">About the team:</span></span></strong></p><p class=\"MsoNormal\"><span style=\"color:#121317\">The Technology Planning and Cooperation Department promotes strategic innovation across all of Huawei Canada. Working with fellow experts, the focus is researching new and upcoming areas of technology as well as strategic planning to help achieve long term vision of Huawei. This department offers a unique opportunity to leverage both technical and business skills.</span></p><p style=\"min-height: 1.7em;\"></p><p><strong><span style=\"font-size:1.2em\"><span style=\"color:#121317\">About the job:</span></span></strong></p>",
+   "requirements": "<p><strong><span style=\"font-size:1.2em\"><span style=\"color:#121317\">About the ideal candidate:</span></span></strong></p>",
+   "country_code": "CA",
+   "city": "Waterloo",
+   "tags": [
+    "Interns",
+    "RC-Waterloo"
+   ]
+  },
+  {
+   "id": 2857993,
+   "title": "Associate Administrative Manager",
+   "status": "published",
+   "location": "Markham, Ontario, Canada",
+   "locations": [
+    {
+     "id": 99954,
+     "name": "Markham, 19 Allstate Parkway",
+     "state": "Ontario",
+     "country": "Canada",
+     "city": "Markham",
+     "country_code": "CA",
+     "state_code": "ON",
+     "postal_code": " L3R 5B4",
+     "street": "19 Allstate Parkway"
+    }
+   ],
+   "careers_url": "https://huaweicanada.recruitee.com/o/associate-administrative-manager",
+   "employment_type_code": "contract",
+   "department": "Quality & Operation Department",
+   "published_at": "2026-12-07 17:05:04 UTC",
+   "close_at": null,
+   "description": "<p><strong><span style=\"font-size:1.2em\"><span style=\"color:#121317\">Huawei Canada has an immediate 12-month contract&nbsp;opening for an Associate Administrative Manager.</span></span></strong></p><p style=\"min-height: 1.7em;\"></p><p class=\"MsoNormal\"><strong><span style=\"font-size:1.2em\"><span style=\"color:#121317\">About the Team:</span></span></strong></p><p class=\"MsoNormal\"><span style=\"color:#121317\">From Procurement to Finance to IT services and much more, the Quality &amp; Operation Department provides critical support for all of Huawei Canada. This department prides itself on its ability to solve complex problems, often under tight deadlines, while provided world class service. The department’s name reflects its commitment to quality and operational excellence.</span></p><p class=\"MsoNormal\" style=\"min-height: 1.7em;\"></p>",
+   "requirements": "<p class=\"MsoNormal\"><strong><span style=\"font-size:1.2em\"><span style=\"color:#121317\">About the ideal candidate:</span></span></strong><span style=\"color:#121317\">&nbsp;</span></p>",
+   "country_code": "CA",
+   "city": "Markham",
+   "tags": [
+    "L15",
+    "RC-Toronto"
+   ]
+  }
+ ]
+}
