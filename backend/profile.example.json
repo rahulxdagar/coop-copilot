@@ -4,5 +4,8 @@
   "school": "Example University",
   "years_of_experience": 1,
   "wanted_months": [4, 8],
-  "citizen_or_permanent_resident": false
+  "citizen_or_permanent_resident": false,
+  "available_from": "2027-05",
+  "speaks_french": false,
+  "in_coop_program": true
 }

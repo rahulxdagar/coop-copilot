@@ -1,4 +1,4 @@
-"""Unless a comment says "made up", every sentence here is from a real posting seen on 2026-12-29."""
+"""Unless a comment says "made up", every sentence here is from a real posting seen in December 2026."""
 
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -45,6 +45,7 @@ def read(text: str = "", title: str = "Intern") -> Facts:
         ("Can commit to 3 months at least.", Months(3, None)),
         ("Duration: 6 months to 1 Year", Months(6, 12)),
         ("Durée de stage\n6 mois", Months(6, 6)),
+        ("Huawei Canada has an immediate 8-12month Co-op openings for a Researcher role.", Months(8, 12)),
         ("Ability to participate in a paid full-time internship between May–August, 2027.", Months(4, 4)),
         ("May 17, 2027 - December 17, 2027", Months(7, 7)),
         ("Duration\n4 months, starting in May 2027", Months(4, 4)),  # made up
@@ -177,6 +178,14 @@ def test_other_years_are_not_required_experience(text: str) -> None:
         ),
         ("BS/MS degree (completed or in progress) in Electrical Engineering", Education((B, M), False)),
         ("Tu prépares un diplôme de niveau Bac+5 (Master 2 ou dernière année)", Education((M,), True)),
+        ("In pursuit of Bachelor, Master, or PhD degree in Computer Science", Education((B, M, P), True)),
+        (
+            "Enrolled as Master or Ph.D. student in Computer Science, AI, or related field.",
+            Education((M, P), True),
+        ),
+        ("Currently pursuing a PhD or Master Degree in Computer Science", Education((M, P), True)),
+        ("Bachelors, Master/PhD degree in Computer Science", Education((B, M, P), False)),
+        ("Currently enrolled in Bachelor or Mater program in Computer Science", Education((B, M), True)),
         (
             "Currently enrolled in a bachelor's degree in software engineering; final-year students are preferred.",
             Education((B,), True),
@@ -336,3 +345,200 @@ def test_the_field_of_the_board_wins_and_has_no_quote() -> None:
     )
     fact = extract(posting).deadline
     assert (fact.value, fact.quotes, fact.method) == (date(2027, 1, 5), (), Method.FIELD)
+
+
+def test_french_graduation_date_is_not_a_start_date() -> None:
+    title = "Stagiaire en ingénierie d'industrialisation (été 2027)"
+    text = "Être inscrit à un programme de baccalauréat, avec une fin d'études prévue entre décembre 2027 et l'été 2028"
+    assert read(text, title).start.value == Start(2027, None, Season.SUMMER)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "We will only consider candidates looking for end of studies internships (Master or Phd)",
+        "Candidates must be in penultimate year of study",
+        "Currently completing the final year of a Master's degree or in the late stages of a PhD in AI",
+        "Students in their penultimate year of study",  # made up
+    ],
+)
+def test_a_year_of_study_is_unclear(text: str) -> None:
+    fact = read(text).graduation
+    assert (fact.status, fact.quotes) == (Status.UNCLEAR, (text,))
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "We give preference to students in their final year of study, and we also welcome others.",
+        "Students say that last year's interns loved it here.",  # made up
+    ],
+)
+def test_other_mentions_of_a_year_do_not_count(text: str) -> None:
+    assert read(text).graduation.status is Status.UNKNOWN
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Completed one or more Co-op terms of firmware or embedded software development.",
+        "At least 1 previous Software Engineering internship or equivalent relevant experience",
+    ],
+)
+def test_earlier_terms_are_unclear_experience(text: str) -> None:
+    assert read(text).experience.status is Status.UNCLEAR
+
+
+def test_only_us_persons_means_citizens_or_residents() -> None:
+    text = "To comply with these requirements, applicants must qualify as a US Person."
+    assert read(text).work_authorization.value is WorkAuthorization.CITIZEN_OR_RESIDENT
+
+
+@pytest.mark.parametrize(
+    ("text", "status"),
+    [
+        ("Start Date: Immediately (January 2027)", Status.FOUND),
+        ("Start Date: As soon as possible", Status.FOUND),
+        ("Software Engineer, Early Career — Immediate Start", Status.FOUND),
+        ("Huawei Canada has an immediate 8 to 12 month internship opening for a Researcher.", Status.UNCLEAR),
+        ("There is no immediate opening at this time, but candidates may be contacted.", Status.UNKNOWN),
+        (
+            "You'll pair-program with the team immediately and ship features within your first week.",
+            Status.UNKNOWN,
+        ),
+        (
+            "Please submit the following materials as soon as possible via the application below.",
+            Status.UNKNOWN,
+        ),
+    ],
+)
+def test_starts_now(text: str, status: Status) -> None:
+    fact = read(text).starts_now
+    assert fact.status is status
+    assert fact.quotes == (() if status is Status.UNKNOWN else (text,))
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Professional proficiency in French and English, written and spoken (required)",
+        "Strong communication and collaboration skills in both French and English",
+        "- You need to be comfortable working in French.",
+        "Solides compétences en communication orale et écrite en français et en anglais.",
+        "Maîtrise professionnelle du français et de l'anglais, à l'écrit comme à l'oral (obligatoire)",
+        "Bilingual French/English written and spoken is mandatory for this role",
+        "Français, Anglais.",
+    ],
+)
+def test_french_is_asked(text: str) -> None:
+    fact = read(text).french
+    assert (fact.value, fact.quotes) == (True, (text,))
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "French is a strong asset.",
+        "Excellent oral and written communication skills in English (French, a plus)",
+        "Professional fluency in both French and English is highly valued, but not required.",
+        "You will work with the whole team in Montreal.\nLa maîtrise du français est un atout.",  # made up
+        "Strong communication skills",
+        "Preferred\nFluency in French",  # made up
+    ],
+)
+def test_french_is_not_asked(text: str) -> None:
+    assert read(text).french.status is Status.UNKNOWN
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Huawei aims to support a French-speaking work environment for its employees in Quebec.",
+        "We have taken steps to avoid requiring a language other than French for this position.",
+        "Ce stage vous permettra de mettre en pratique vos connaissances et de créer du contenu.",
+    ],
+)
+def test_french_may_be_needed(text: str) -> None:
+    fact = read(text).french
+    assert (fact.status, fact.quotes) == (Status.UNCLEAR, (text,))
+
+
+def test_other_language() -> None:
+    text = "*Please note that fluency in both English and Mandarin is required for this position."
+    assert read(text).other_language.value == "Mandarin"
+    assert read("Fluent in Spanish. This is a big plus").other_language.value == "Spanish"
+    assert read("German is a plus for working with VWG teams in Berlin.").other_language.value is None
+    assert read("Fluent in polish and craft").other_language.value is None  # made up
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Applicants must be enrolled in a co-op program and be registered for an official co-op work term",
+        "Co-ops are only available to students enrolled in a co-op program.",
+        "Currently enrolled in a university and registered with the school’s co-op program.",
+    ],
+)
+def test_coop_program(text: str) -> None:
+    facts = read(text)
+    assert facts.coop_program.value
+    assert facts.education.value in (None, Education((ANY,), True))
+
+
+def test_coop_term_alone_does_not_ask_for_a_coop_program() -> None:
+    assert not read("Term: 4-month internship or co-op term").coop_program.value
+
+
+def test_clearance() -> None:
+    for text in (
+        "The successful candidate must be able to work in Canada and obtain Reliability Status.",
+        "You must be eligible for a security clearance",
+        "Successful candidate must possess (or be eligible to obtain) a CGP security clearance.",
+    ):
+        assert read(text).clearance.quotes == (text,)
+    assert not read("Public sector security clearance is an asset").clearance.value
+    assert not read("Candidates must undergo a criminal records check upon hire").clearance.value
+
+
+@pytest.mark.parametrize(
+    ("text", "asked"),
+    [
+        ("Proven research record by having at least one paper as the first author in top tier venues", True),
+        ("A record of publication in top conferences/journals", True),
+        ("Publications in venues such as NeurIPS, ICML, ICLR", True),
+        ("Contribute to research outputs, including patents and publications in top-tier venues.", False),
+        (
+            "Evidence of research excellence through publications, open-source contributions, or equivalent work.",
+            False,
+        ),
+        ("Publish research findings in top-tier conferences and journals", False),
+        ("Publications in top-tier venues such as NeurIPS or AAAI are an asset.", False),
+    ],
+)
+def test_publications(text: str, *, asked: bool) -> None:
+    assert bool(read(text).publications.value) is asked
+
+
+def test_waiting_list() -> None:
+    assert read(
+        "This posting is used to build a talent pipeline for future opportunities at Float."
+    ).waiting_list.value
+    assert read(
+        "There is no immediate opening at this time, but candidates may be contacted."
+    ).waiting_list.value
+    assert not read("Building a talent pipeline that is inspiring to the team").waiting_list.value
+
+
+@pytest.mark.parametrize(
+    ("text", "value", "status"),
+    [
+        # Made up, because no posting in our set names these programs.
+        ("This position is funded by the Student Work Placement Program.", "subsidy", Status.FOUND),
+        ("Applicants must meet the Canada Summer Jobs criteria.", "subsidy", Status.FOUND),
+        ("Candidates must be eligible for a wage subsidy.", None, Status.UNCLEAR),
+    ],
+)
+def test_wage_subsidy(text: str, value: str | None, status: Status) -> None:
+    fact = read(text).work_authorization
+    assert fact.value is (WorkAuthorization.SUBSIDY if value else None)
+    assert (fact.status, fact.quotes) == (status, (text,))

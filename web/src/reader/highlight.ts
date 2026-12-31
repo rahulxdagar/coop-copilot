@@ -41,7 +41,7 @@ export function highlight(text: string, facts: Facts): Line[] {
 
 function findQuotes(text: string, facts: Facts) {
   return (Object.keys(facts) as FactName[]).flatMap((fact) =>
-    facts[fact].quotes.flatMap((quote) => {
+    (facts[fact]?.quotes ?? []).flatMap((quote) => {
       const start = text.indexOf(quote);
       return start < 0 ? [] : [{ fact, start, end: start + quote.length }];
     }),

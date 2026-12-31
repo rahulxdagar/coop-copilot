@@ -1,8 +1,9 @@
 # How requirements are read
 
-A posting is plain text written for people. Fixed rules look for nine things in it: term length, start date, years of
-experience, education, graduation date, returning to school, a specific school, permission to work, and the last day to
-apply.
+A posting is plain text written for people. Fixed rules look for 16 things in it: term length, start date, years of
+experience, education, graduation date, returning to school, a specific school, permission to work, the last day to
+apply, whether they want somebody right away, French, another language, a co-op program, a security clearance, published
+research papers, and whether there is a job at all or only a list for later.
 
 ## The rules never guess
 
@@ -36,7 +37,23 @@ Most companies never give one. Some write it in the text, and Greenhouse has a f
 
 The facts are compared with a profile (`backend/profile.example.json`). A **conflict** means that the posting, taken
 word for word, rules you out. A **check** means that it depends on something else, such as your nationality under US
-export rules. A conflict never hides a job. It shows the sentence, and you decide.
+export rules, or that the posting mentions something in words that the rules cannot read. Only a job without either is
+shown under "nothing against you".
+
+The web app shows the jobs with a conflict last, with the sentence, and you decide. The email only counts them.
+
+Two rules for international students are not obvious from the words of a posting:
+
+- **Some jobs are paid by a program.** The [Student Work Placement Program](https://www.canada.ca/en/employment-social-development/programs/student-work-placements-wage-subsidies/student-work-placements-stem-business.html)
+  and Canada Summer Jobs are only for citizens, permanent residents and refugees. A posting often gives just the name.
+- **A co-op work permit** is [no longer needed since April 1, 2026](https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/intern.html)
+  for a work placement that the study program requires. Read that page for the conditions.
+
+## Only software, data and AI
+
+A job has to show that it is about one of these. The title counts first, so "Business Development Intern" and
+"Mechanical Engineering Intern" are out. When a title such as "Research Intern" does not say it, the text must name at
+least three tools or subjects, such as Python, SQL and machine learning.
 
 ## Measured on 29 December 2026
 
@@ -52,10 +69,20 @@ company boards that had never been used before, most of them in the US:
 - In the same 8,059 postings, 113 gave a deadline: 64 in the text and 49 in the field. Each date from the text was compared
   with its sentence, and all were right. None of the 44 open software jobs for students gave one.
 
-This is a first measurement. A set of postings labelled by hand, with precision and recall, is planned for Phase 3.
+That was with the first nine facts. The rules have changed a lot since, so the 87% is not a number for the rules of today.
+
+## Checked again on 31 December 2026
+
+- In 18,664 postings of all kinds, all 31,057 quotes appear word for word in their posting.
+- The Python and the TypeScript version of the check gave the same answer for each of them, with 5 profiles.
+- For one real profile, every job that was ruled out was read next to its sentence, and so were the sentences about
+  requirements in every job with "nothing against you". The mistakes that this showed are fixed. There is no new accuracy
+  number, because the same postings were used to improve the rules.
+
+A set of postings labelled by hand, with precision and recall, is planned for Phase 3.
 
 ## Known limits
 
 - A requirement in unusual words is missed, and then shows as "unknown". Always read the posting before applying.
-- Year of study ("3rd or 4th year students") and minimum grades are not read yet.
+- "Final year" and "penultimate year" only give a "check". "3rd or 4th year students" and minimum grades are not read.
 - When a job offers two sets of dates, the start is "unclear" and only the first length is used.

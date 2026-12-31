@@ -166,7 +166,7 @@
   color: var(--cream);
 }
 
-.ask:is(.check, .unclear) .ask-mark {
+.ask.check .ask-mark {
   background: var(--yellow);
   outline: 2px solid var(--ink);
   outline-offset: -2px;

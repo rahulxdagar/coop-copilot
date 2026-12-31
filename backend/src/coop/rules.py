@@ -41,7 +41,7 @@ from coop.models import Posting
 from coop.sentences import Sentence, sentences
 
 _WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
-_NUMBER = rf"(?:\d{{1,2}}|{'|'.join(_WORDS)})\b(?:\s*\(\d{{1,2}}\))?"
+_NUMBER = rf"(?:\d{{1,2}}(?!\d)|(?:{'|'.join(_WORDS)})\b)(?:\s*\(\d{{1,2}}\))?"
 
 
 def extract(posting: Posting) -> Facts:
@@ -56,6 +56,13 @@ def extract(posting: Posting) -> Facts:
         school=school(parts),
         work_authorization=work_authorization(parts),
         deadline=deadline(parts, posting),
+        starts_now=starts_now(parts),
+        french=french(parts),
+        other_language=other_language(parts),
+        coop_program=_asks(_COOP_PROGRAM, parts),
+        clearance=_asks(_CLEARANCE, parts),
+        publications=_asks(_PUBLICATIONS, parts, unless=_OR_OTHER_PROOF),
+        waiting_list=_asks(_WAITING_LIST, parts),
     )
 
 
@@ -155,7 +162,7 @@ def _digits(text: str) -> int:
 # --- When ---
 
 _OTHER_DATE = re.compile(
-    r"graduat|diplôm|deadline|apply (by|before)|applications? |interview|posted|recently|hired",
+    r"graduat|diplôm|fin d'études|deadline|apply (by|before)|applications? |interview|posted|recently|hired",
     re.IGNORECASE,
 )
 _START_BEFORE = re.compile(r"\b(start|begin|commenc|début|démarr|from\b|available)", re.IGNORECASE)
@@ -237,6 +244,14 @@ _SCHOOL = re.compile(
     r"\b(university|college|education|study|studies|school|degree|program|completed|coursework)\b",
     re.IGNORECASE,
 )
+# "Completed one or more co-op terms of firmware development."
+_EARLIER_TERMS = re.compile(
+    r"\bcomplet(ed|ion of) (at least )?(one|two|three|[1-3])( or more)? ([\w-]+ ){0,2}"
+    r"(co-?op|work|internship)[- ](terms?|placements?)\b"
+    r"|\b(one|two|three|[1-3])\+?( or more)? (previous|prior|past) ([\w-]+ ){0,3}"
+    r"(co-?ops?|internships?|work terms?)\b",
+    re.IGNORECASE,
+)
 _COMPANY_AGE = re.compile(r"\b(our|combined|collective|we have|we've)\b.{0,30}$", re.IGNORECASE)
 
 
@@ -258,7 +273,10 @@ def experience(parts: Sequence[Sentence]) -> Fact[Experience]:
                 if match["high"] and not match["high_plus"]:
                     highs.append((_number(match["high"]), part.quote))
     if not lows and not highs:
-        return Fact()
+        earlier = (
+            part for part in parts if (m := _EARLIER_TERMS.search(part.text)) and not part.is_optional(m)
+        )
+        return next((unclear(part.quote) for part in earlier), Fact())
     # With several numbers, the strictest one decides.
     low_value, low_quote = max(lows, default=(None, None), key=lambda pair: pair[0] or 0)
     high_value, high_quote = min(highs, default=(None, None), key=lambda pair: pair[0] or 0)
@@ -277,7 +295,11 @@ _LEVELS = {
     ),
     Degree.MASTER: re.compile(
         r"\b(?i:master's|masters|maîtrise|postgraduates?)\b"
-        r"|\b(?i:(?<!new )(?<!recent )graduate (?:\w+ )?(?:degree|student|program)s?)\b"
+        r"|\b(?i:(?<!new )(?<!recent )graduate (?:\w+ )?(?:degree|student|program|co-?op|intern)s?)\b"
+        # "Bachelor, Master or PhD", "Master/PhD", "Master degree". One posting writes "Mater".
+        r"|\b(?i:(?:bachelor|ph\.?\s?d|doctorate)\S{0,3}\s*(?:(?:,|/|\bor\b|\band\b)\s*)+(?:an? )?mas?ter)\b"
+        r"|\b(?i:master(?:\s*(?:,|/|\bor\b|\band\b))+\s*(?:an? )?(?:bachelor|ph\.?\s?d|doctor))"
+        r"|\b(?i:master (?:degree|student|program)s?)\b"
         r"|\bMaster (?:of|[12])\b|\bMScAC\b|\bBac ?\+ ?5\b"
         r"|\bM\.?S\.?(?:c\b\.?)?(?![\w.])(?! (?:Office|Excel|Word|Teams|Project|SQL))|\bM\.?(?:A\.?Sc|Eng)\b"
     ),
@@ -332,7 +354,9 @@ def education(parts: Sequence[Sentence]) -> Fact[Education]:
                 levels.setdefault(level, part)
             elif not part.in_optional_section:
                 wished.append(part.quote)
-        if not named and (match := _ANY_DEGREE.search(part.text)) and not part.is_optional(match):
+        if named or _COOP_PROGRAM.search(part.text):
+            continue
+        if (match := _ANY_DEGREE.search(part.text)) and not part.is_optional(match):
             any_level.append(part)
     if levels:
         named_levels = tuple(level for level in Degree if level in levels)
@@ -350,6 +374,13 @@ def education(parts: Sequence[Sentence]) -> Fact[Education]:
 
 
 _GRADUATE = re.compile(r"\bgraduat(e|es|ing|ion)\b", re.IGNORECASE)
+# Which year that is depends on the school, so these are "unclear".
+_LAST_YEARS = re.compile(
+    r"\b(must be in|only|students?|currently|completing|entering|you are)\b.{0,60}"
+    r"\b(penultimate|final|last) year\b(?!['\u2019]s)"
+    r"|\bend[- ]of[- ]stud(y|ies) internship|\bstage de fin d'études\b",
+    re.IGNORECASE,
+)
 _LATER = re.compile(r"\b(or later|or after|onwards?|no earlier than|after)\b", re.IGNORECASE)
 _EARLIER = re.compile(r"\b(or earlier|no later than|before|by)\b", re.IGNORECASE)
 
@@ -371,7 +402,14 @@ def graduation(parts: Sequence[Sentence]) -> Fact[Graduation]:
         if _EARLIER.search(rest):
             return found(Graduation(None, latest), part.quote)
         return found(Graduation(earliest, latest), part.quote)
-    return Fact()
+    return next(
+        (
+            unclear(part.quote)
+            for part in parts
+            if (match := _LAST_YEARS.search(part.text)) and not part.is_optional(match)
+        ),
+        Fact(),
+    )
 
 
 _RETURN = re.compile(
@@ -418,11 +456,19 @@ _CANADIANS_ONLY = re.compile(
     r"\b(canadian (citizen|permanent resident)|citizens? (of canada|or (a |lawful )?permanent residents?))",
     re.IGNORECASE,
 )
+# The government pays a part of these jobs, and only for citizens, permanent residents and refugees.
+_SUBSIDY = re.compile(
+    r"\b(SWPP|student work placement program|canada summer jobs|emplois d'été canada"
+    r"|programme de stages pratiques pour étudiants)\b",
+    re.IGNORECASE,
+)
+_SOME_SUBSIDY = re.compile(r"\b(wage subsid\w+|subventions? salariales?)\b", re.IGNORECASE)
 _EXPORT = re.compile(
     r"\b(export (administration|control|law|license|regulation)s?|export-controlled|ITAR|controlled goods)\b",
     re.IGNORECASE,
 )
 _NATIONALITY = re.compile(r"\b(citizen\w*|nationalit\w*|nationals)\b", re.IGNORECASE)
+_US_PERSON = re.compile(r"\b(must|qualify|required)\b.{0,80}\bU\.?S\.? persons?\b", re.IGNORECASE)
 _SPONSOR = re.compile(
     r"\b(visas?|immigration|work permits?|employment)\s+sponsorship\b"
     r"|\bsponsor\w*\b.{0,30}\b(visas?|work permits?)\b|\bwithout (the need for )?sponsorship\b",
@@ -438,10 +484,14 @@ def work_authorization(parts: Sequence[Sentence]) -> Fact[WorkAuthorization]:
     for part in body:
         text = part.text
         authorized = _AUTHORIZED.search(text)
-        if _EXPORT.search(text) and _NATIONALITY.search(text):
+        if _US_PERSON.search(text):
+            answers.setdefault(WorkAuthorization.CITIZEN_OR_RESIDENT, part.quote)
+        elif _EXPORT.search(text) and _NATIONALITY.search(text):
             answers.setdefault(WorkAuthorization.EXPORT_CONTROL, part.quote)
         elif _CANADIANS_ONLY.search(text) and not authorized and "work permit" not in text.casefold():
             answers.setdefault(WorkAuthorization.CITIZEN_OR_RESIDENT, part.quote)
+        elif _SUBSIDY.search(text):
+            answers.setdefault(WorkAuthorization.SUBSIDY, part.quote)
         elif _SPONSOR.search(text):
             kind = WorkAuthorization.NO_SPONSORSHIP if _NOT.search(text) else WorkAuthorization.SPONSORSHIP
             answers.setdefault(kind, part.quote)
@@ -450,7 +500,126 @@ def work_authorization(parts: Sequence[Sentence]) -> Fact[WorkAuthorization]:
     for kind in WorkAuthorization:
         if kind in answers:
             return found(kind, answers[kind])
-    return next((unclear(part.quote) for part in body if _NATIONALITY.search(part.text)), Fact())
+    unsure = (part for part in body if _NATIONALITY.search(part.text) or _SOME_SUBSIDY.search(part.text))
+    return next((unclear(part.quote) for part in unsure), Fact())
+
+
+# --- Other conditions ---
+
+_COOP_PROGRAM = re.compile(
+    r"\b(enrol\w*|registered|registration|inscrit\w*) (in|with|for|à|au|dans) .{0,30}\bco-?op\w* "
+    r"(program\w*|work[- ]terms?)\b",
+    re.IGNORECASE,
+)
+_CLEARANCE = re.compile(
+    r"\b(security|secret|government|enhanced|reliability|CGP|NATO)( status| security)? clearance\b"
+    r"|\bclearance under\b|\breliability status\b|\bcontrolled goods program\b"
+    r"|\b(cote|habilitation) (de sécurité|sécuritaire)\b",
+    re.IGNORECASE,
+)
+_PUBLICATIONS = re.compile(
+    r"\bat least one (first-author )?(paper|publication)\b"
+    r"|\brecord of publications?\b|\bpublication record\b|\btrack record\b.{0,30}\bpublications?\b"
+    r"|^\W*((have|proven|strong|multiple|first-author) )*(publications?|papers?) (at|in)\b",
+    re.IGNORECASE,
+)
+_OR_OTHER_PROOF = re.compile(r"\bopen-source\b|\bor (demonstrated|equivalent|substantial)\b", re.IGNORECASE)
+_WAITING_LIST = re.compile(
+    r"\bno (immediate|current) opening|\bfuture opportunity posting\b|\bpool of qualified candidates\b"
+    r"|\btalent pool\b|\b(this posting|join)\b.{0,40}\btalent (pipeline|community)\b",
+    re.IGNORECASE,
+)
+
+
+def _asks(
+    pattern: re.Pattern[str], parts: Sequence[Sentence], unless: re.Pattern[str] | None = None
+) -> Fact[bool]:
+    """Found if the posting asks for it. A mere wish does not count."""
+    for part in parts:
+        match = pattern.search(part.text)
+        if match and not part.is_optional(match) and not (unless and unless.search(part.text)):
+            return found(True, part.quote)
+    return Fact()
+
+
+_NOW = r"(immediately|as soon as possible|asap|right away|immédiatement|dès que possible)\b"
+_START_NOW = re.compile(
+    rf"\bstart(s|ing)?( date| work(ing)?)?\W{{0,3}}(is )?{_NOW}"
+    rf"|\b(available|availability|disponible)\W{{0,3}}{_NOW}"
+    r"|\bimmediate (start|availability)\b",
+    re.IGNORECASE,
+)
+_OPENING_NOW = re.compile(
+    r"(?<!no )\b(immediate|urgent) ([\w/-]+ ){0,6}(openings?|vacanc(y|ies)|need|hire)\b", re.IGNORECASE
+)
+
+
+def starts_now(parts: Sequence[Sentence]) -> Fact[bool]:
+    if (plain := _asks(_START_NOW, parts)).value:
+        return plain
+    return next((unclear(part.quote) for part in parts if _OPENING_NOW.search(part.text)), Fact())
+
+
+_FRENCH_NAME = r"\b(french|français)\b"
+_USES_LANGUAGE = (
+    r"\b(fluen\w+|proficien\w+|bilingu\w+|command|mastery|communicat\w+|skills?|speak\w*|spoken|written|comfortable"
+    r"|maîtrise\w*|compétences?|connaissance|communiqu\w+|parl\w+|aisance|aise|fonctionnels?"
+    r"|required|mandatory|needed|obligatoire|requis\w*|exig\w+)\b"
+)
+_ASKS_FRENCH = re.compile(
+    rf"{_USES_LANGUAGE}.{{0,90}}{_FRENCH_NAME}|{_FRENCH_NAME}.{{0,60}}{_USES_LANGUAGE}"
+    r"|\bbilingu\w+.{0,20}\b(required|mandatory|role|position)\b"
+    rf"|^\W*({_FRENCH_NAME}\W+(english|anglais)|(english|anglais)\W+{_FRENCH_NAME})\W*$",
+    re.IGNORECASE,
+)
+_LANGUAGE_OPTIONAL = re.compile(
+    r"\b(assets?|atouts?|advantages?|avantages?|a (big )?plus|un plus|prefer\w*|souhait\w*|nice to have"
+    r"|not required)\b",
+    re.IGNORECASE,
+)
+# "We avoid asking for a language other than French": Quebec wants this said when English is asked.
+_FRENCH_WORKPLACE = re.compile(
+    r"\bfrench-speaking work\b|\bother than french\b|\bautre\w* langue\w*.{0,25}\bque le français\b"
+    r"|\boù le français\b",
+    re.IGNORECASE,
+)
+_OTHER_LANGUAGES = (
+    r"\b(?P<{}>Mandarin|Cantonese|Chinese|Spanish|German|Japanese|Korean|Portuguese|Italian|Arabic|Hindi|Punjabi"
+    r"|Dutch|Hebrew|Russian|Turkish|Vietnamese|Tagalog)\b"
+)
+_FLUENT = r"(?i:\b(?:fluen\w+|proficien\w+|bilingual|speak\w*|spoken|native|required)\b)"
+_ASKS_LANGUAGE = re.compile(
+    rf"{_FLUENT}.{{0,50}}{_OTHER_LANGUAGES.format('after')}|{_OTHER_LANGUAGES.format('before')}.{{0,50}}{_FLUENT}"
+)
+_FRENCH_WORDS = re.compile(r"\b(le|la|les|des|du|et|en|une?|vous|nous|pour|avec|dans)\b", re.IGNORECASE)
+_ENGLISH_WORDS = re.compile(r"\b(the|of|and|to|a|you|we|for|with|in|our|your)\b", re.IGNORECASE)
+
+
+def french(parts: Sequence[Sentence]) -> Fact[bool]:
+    workplace: list[str] = []
+    for part in parts:
+        if _FRENCH_WORKPLACE.search(part.text):
+            workplace.append(part.quote)
+        elif (match := _ASKS_FRENCH.search(part.text)) and not (
+            part.is_optional(match) or _LANGUAGE_OPTIONAL.search(part.text)
+        ):
+            return found(True, part.quote)
+    if workplace:
+        return unclear(workplace[0])
+    # A posting with no English version is for somebody who reads French.
+    text = " ".join(part.text for part in parts)
+    if len(_FRENCH_WORDS.findall(text)) > len(_ENGLISH_WORDS.findall(text)):
+        longest = max(parts, key=lambda part: len(_FRENCH_WORDS.findall(part.text)))
+        return unclear(longest.quote)
+    return Fact()
+
+
+def other_language(parts: Sequence[Sentence]) -> Fact[str]:
+    for part in parts:
+        match = _ASKS_LANGUAGE.search(part.text)
+        if match and not (part.is_optional(match) or _LANGUAGE_OPTIONAL.search(part.text)):
+            return found(match["after"] or match["before"], part.quote)
+    return Fact()
 
 
 # --- Until when you can apply ---

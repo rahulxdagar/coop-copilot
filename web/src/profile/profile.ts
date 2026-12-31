@@ -8,6 +8,9 @@ export const DEFAULT_PROFILE: Profile = {
   years_of_experience: 1,
   wanted_months: { minimum: 4, maximum: 8 },
   citizen_or_permanent_resident: false,
+  available_from: null,
+  speaks_french: false,
+  in_coop_program: true,
 };
 
 export function isProfile(value: unknown): value is Profile {
@@ -22,6 +25,11 @@ export function isProfile(value: unknown): value is Profile {
     Number.isInteger(profile.years_of_experience) &&
     Number.isInteger(profile.wanted_months?.minimum) &&
     Number.isInteger(profile.wanted_months?.maximum) &&
-    typeof profile.citizen_or_permanent_resident === "boolean"
+    typeof profile.citizen_or_permanent_resident === "boolean" &&
+    (!profile.available_from ||
+      (Number.isInteger(profile.available_from.year) &&
+        Number.isInteger(profile.available_from.month))) &&
+    ["boolean", "undefined"].includes(typeof profile.speaks_french) &&
+    ["boolean", "undefined"].includes(typeof profile.in_coop_program)
   );
 }

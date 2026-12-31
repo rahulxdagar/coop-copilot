@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Profile, YearMonth } from "../data/types.ts";
 import { addMonths, describeYears, fromMonthCount, monthCount, shortMonth } from "./describe.ts";
+import { isInCoop, laterThan } from "./flags.ts";
 
 interface Props {
   profile: Profile;
@@ -11,6 +12,7 @@ interface Props {
 
 const MONTHS_AHEAD = 72;
 const MOST_YEARS = 20;
+const WAIT_MONTHS = 24;
 const LENGTHS = Array.from({ length: 16 }, (_, index) => index + 1);
 
 /** The profile as one sentence with blanks. Every change is applied right away. */
@@ -22,6 +24,9 @@ export function ProfileSentence({ profile, onChange, today }: Props) {
   const latest = Math.max(monthCount(today) + MONTHS_AHEAD, graduation);
   const { minimum, maximum } = profile.wanted_months;
   const years = profile.years_of_experience;
+  const thisMonth = monthCount(today);
+  const ready = laterThan(profile.available_from, today);
+  const lastStart = Math.max(thisMonth + WAIT_MONTHS, ready ? monthCount(ready) : 0);
 
   return (
     <div className="sentence">
@@ -99,7 +104,42 @@ export function ProfileSentence({ profile, onChange, today }: Props) {
           set({ wanted_months: { minimum: Math.min(+count, minimum), maximum: +count } })
         }
       />
+      . I can start{" "}
+      <Choose
+        label="When you can start"
+        value={ready ? String(monthCount(ready)) : "now"}
+        options={[
+          ["now", "right away"],
+          ...Array.from({ length: lastStart - thisMonth }, (_, index): [string, string] => {
+            const count = thisMonth + 1 + index;
+            return [String(count), `in ${shortMonth(fromMonthCount(count))}`];
+          }),
+        ]}
+        onChange={(count) =>
+          set({ available_from: count === "now" ? null : fromMonthCount(Number(count)) })
+        }
+      />
       . I{" "}
+      <Choose
+        label="In a co-op program"
+        value={isInCoop(profile) ? "yes" : "no"}
+        options={[
+          ["yes", "am"],
+          ["no", "am not"],
+        ]}
+        onChange={(answer) => set({ in_coop_program: answer === "yes" })}
+      />{" "}
+      in a co-op program and{" "}
+      <Choose
+        label="French"
+        value={profile.speaks_french ? "yes" : "no"}
+        options={[
+          ["no", "don’t speak"],
+          ["yes", "speak"],
+        ]}
+        onChange={(answer) => set({ speaks_french: answer === "yes" })}
+      />{" "}
+      French. I{" "}
       <Choose
         label="Canadian citizen or permanent resident"
         value={profile.citizen_or_permanent_resident ? "yes" : "no"}

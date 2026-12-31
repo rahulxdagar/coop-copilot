@@ -15,7 +15,7 @@ export interface Job {
   url: string;
   published: string | null;
   first_seen: string;
-  /** False only when the title clearly names another field. */
+  /** Software, data or AI. The app shows only these. */
   software: boolean;
   text: string;
   facts: Facts;
@@ -28,6 +28,11 @@ export interface Profile {
   years_of_experience: number;
   wanted_months: { minimum: number; maximum: number };
   citizen_or_permanent_resident: boolean;
+  // Profiles that were saved before these three existed do not have them.
+  /** null means right away. */
+  available_from?: YearMonth | null;
+  speaks_french?: boolean;
+  in_coop_program?: boolean;
 }
 
 export interface Fact<T> {
@@ -49,6 +54,15 @@ export interface Facts {
   work_authorization: Fact<WorkAuthorization>;
   /** The last day to apply, such as "2027-01-15". No quotes if it comes from a field of the job board. */
   deadline: Fact<string>;
+  // Jobs that were put in the tracker before these existed do not have them.
+  /** "found" for "start immediately", "unclear" for "immediate opening". */
+  starts_now?: Fact<boolean>;
+  french?: Fact<boolean>;
+  other_language?: Fact<string>;
+  coop_program?: Fact<boolean>;
+  clearance?: Fact<boolean>;
+  publications?: Fact<boolean>;
+  waiting_list?: Fact<boolean>;
 }
 
 export type FactName = keyof Facts;
@@ -91,6 +105,7 @@ export interface Graduation {
 
 export type WorkAuthorization =
   | "citizens or permanent residents only"
+  | "paid by a program for citizens and permanent residents"
   | "export control rules apply"
   | "no sponsorship"
   | "must be allowed to work in the country"

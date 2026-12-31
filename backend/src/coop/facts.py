@@ -96,6 +96,7 @@ class WorkAuthorization(StrEnum):
     """From strictest to most open."""
 
     CITIZEN_OR_RESIDENT = "citizens or permanent residents only"
+    SUBSIDY = "paid by a program for citizens and permanent residents"
     EXPORT_CONTROL = "export control rules apply"
     NO_SPONSORSHIP = "no sponsorship"
     MUST_BE_AUTHORIZED = "must be allowed to work in the country"
@@ -113,3 +114,15 @@ class Facts:
     school: Fact[str]
     work_authorization: Fact[WorkAuthorization]
     deadline: Fact[date]
+    starts_now: Fact[bool]
+    """Found: "start immediately". Unclear: "an immediate opening", which may leave some time."""
+    french: Fact[bool]
+    other_language: Fact[str]
+    """Such as "Mandarin"."""
+    coop_program: Fact[bool]
+    """Only for students who are registered in the co-op program of their school."""
+    clearance: Fact[bool]
+    publications: Fact[bool]
+    """Asks for research papers that you have published already."""
+    waiting_list: Fact[bool]
+    """There is no job yet. The company collects names for later."""

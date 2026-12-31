@@ -7,14 +7,14 @@ import {
   describeStart,
   describeYears,
 } from "../profile/describe.ts";
-import { type Flag, STUDENT } from "../profile/flags.ts";
+import { type Flag, isInCoop, STUDENT } from "../profile/flags.ts";
 
 export interface Row {
   fact: FactName;
   label: string;
   /** What the posting asks, in a few words. */
   asks: string;
-  state: "fits" | "check" | "conflict" | "unclear" | "info";
+  state: "fits" | "check" | "conflict" | "info";
   message?: string;
   quotes: string[];
 }
@@ -29,15 +29,31 @@ export const LABELS: Record<FactName, string> = {
   returns_to_school: "Back to school after",
   school: "School",
   work_authorization: "Permission to work",
+  starts_now: "How soon",
+  coop_program: "Co-op program",
+  french: "French",
+  other_language: "Language",
+  clearance: "Security check",
+  publications: "Research papers",
+  waiting_list: "Is there a job?",
 };
 
 const ORDER = Object.keys(LABELS) as FactName[];
+/** Few postings mention these, so it is not worth saying that one does not. */
+const RARE: FactName[] = [
+  "starts_now",
+  "coop_program",
+  "french",
+  "other_language",
+  "clearance",
+  "publications",
+  "waiting_list",
+];
 const WEIGHT: Record<Row["state"], number> = {
   conflict: 0,
   check: 1,
-  unclear: 2,
-  fits: 3,
-  info: 3,
+  fits: 2,
+  info: 2,
 };
 
 /** What the posting asks, with the problems first, and what it does not mention. */
@@ -45,18 +61,17 @@ export function readRows(facts: Facts, flags: Flag[], me: Profile, today: Day) {
   const rows: Row[] = [];
   const missing: FactName[] = [];
   for (const fact of ORDER) {
-    const { status, quotes } = facts[fact];
+    const { status, quotes } = facts[fact] ?? { status: "unknown", quotes: [] };
     const flag = flags.find((other) => other.fact === fact);
-    if (status === "unknown") missing.push(fact);
-    else if (status === "unclear") {
-      rows.push({
-        fact,
-        label: LABELS[fact],
-        asks: "Unclear",
-        state: "unclear",
-        message: "The posting mentions it, but not plainly. Read these words yourself.",
-        quotes,
-      });
+    if (status === "unknown") {
+      if (!RARE.includes(fact)) missing.push(fact);
+    } else if (status === "unclear") {
+      const asks = RARE.includes(fact) ? "Maybe" : "Unclear";
+      const row = { fact, label: LABELS[fact], asks, quotes };
+      // Without a flag, it does not matter for you. French does not, if you speak it.
+      rows.push(
+        flag ? { ...row, state: flag.level, message: flag.message } : { ...row, state: "info" },
+      );
     } else {
       const row = { fact, label: LABELS[fact], asks: asks(facts, fact, today), quotes };
       if (flag) rows.push({ ...row, state: flag.level, message: flag.message });
@@ -72,9 +87,11 @@ export function readRows(facts: Facts, flags: Flag[], me: Profile, today: Day) {
   return { rows: rows.toSorted((a, b) => WEIGHT[a.state] - WEIGHT[b.state]), missing };
 }
 
-/** A tick needs something in the profile to compare with. A start date alone is only information. */
+/** A tick needs something in the profile to compare with. Without that, the row is only information. */
 function isCompared(fact: FactName, facts: Facts, me: Profile): boolean {
-  if (fact === "start") return false;
+  if (fact === "start") return Boolean(me.available_from);
+  if (fact === "clearance") return false;
+  if (fact === "coop_program") return isInCoop(me);
   if (fact === "returns_to_school") return Boolean(facts.start.value && facts.term_length.value);
   if (fact === "work_authorization") {
     return (
@@ -108,6 +125,20 @@ function asks(facts: Facts, fact: FactName, today: Day): string {
       return `Only ${school.value}`;
     case "work_authorization":
       return capital(work_authorization.value ?? "");
+    case "starts_now":
+      return "Right away";
+    case "coop_program":
+      return "You must be in one";
+    case "french":
+      return "You need it";
+    case "other_language":
+      return facts.other_language?.value ?? "";
+    case "clearance":
+      return "You need a clearance";
+    case "publications":
+      return "You need published ones";
+    case "waiting_list":
+      return "Not yet";
   }
 }
 

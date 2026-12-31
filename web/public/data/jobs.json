@@ -13,9 +13,131 @@
    "minimum": 4,
    "maximum": 8
   },
-  "citizen_or_permanent_resident": false
+  "citizen_or_permanent_resident": false,
+  "available_from": {
+   "year": 2027,
+   "month": 5
+  },
+  "speaks_french": false,
+  "in_coop_program": true
  },
  "jobs": [
+  {
+   "id": "JOB#lever#sample#analyst",
+   "company": "Accordion Analytics",
+   "title": "Data Analyst Co-op",
+   "locations": [
+    "St. John's, NL"
+   ],
+   "url": "https://example.com/analyst",
+   "published": "2026-12-16",
+   "first_seen": "2026-12-29",
+   "software": true,
+   "text": "We count fish, ferries and visitors, and tell the province what changed.\nYou will\nClean the numbers that arrive on paper, and build the SQL and Python that make the paper unnecessary.\nDraw one chart a week that a minister can read in ten seconds.\nYou have\nCurrently pursuing a Bachelor's or Master's degree in Statistics, Computer Science or a related field.\nLength: 4 months\nStart date: May 2027\nGood to know\nThis position is funded by the Student Work Placement Program, so you must be eligible for it.",
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "quotes": [
+      "Length: 4 months"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 5,
+      "season": null
+     },
+     "quotes": [
+      "Start date: May 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "bachelor",
+       "master"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "Currently pursuing a Bachelor's or Master's degree in Statistics, Computer Science or a related field."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "found",
+     "value": "paid by a program for citizens and permanent residents",
+     "quotes": [
+      "This position is funded by the Student Work Placement Program, so you must be eligible for it."
+     ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   }
+  },
   {
    "id": "JOB#lever#sample#cloud",
    "company": "Beaver Creek Cloud",
@@ -82,6 +204,41 @@
      ]
     },
     "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -179,6 +336,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -259,6 +451,41 @@
      "quotes": []
     },
     "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -344,6 +571,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -426,6 +688,41 @@
      "quotes": [
       "Applications close on January 5, 2027."
      ]
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -509,6 +806,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -579,6 +911,41 @@
      "quotes": []
     },
     "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -664,6 +1031,43 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
+     ]
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -723,6 +1127,156 @@
      "quotes": []
     },
     "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   }
+  },
+  {
+   "id": "JOB#lever#sample#search",
+   "company": "Maison Tuque",
+   "title": "Data Science Intern",
+   "locations": [
+    "Montréal, QC"
+   ],
+   "url": "https://example.com/search",
+   "published": "2026-12-22",
+   "first_seen": "2026-12-29",
+   "software": true,
+   "text": "Maison Tuque sells winter clothes in 40 shops and one very busy website.\nThe internship\nFind out why people search for mittens in July, and make the search better at it.\nTest every idea on a small group before everybody gets it.\nRequirements\nCurrently enrolled in a Master's degree in Data Science, Computer Science or a similar field.\nFluent in French and English, because our shops work in both.\nDuration\n4 to 8 months, starting in May 2027",
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 4,
+      "maximum": 8
+     },
+     "quotes": [
+      "Duration\n4 to 8 months, starting in May 2027"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 5,
+      "season": null
+     },
+     "quotes": [
+      "4 to 8 months, starting in May 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "master"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "Currently enrolled in a Master's degree in Data Science, Computer Science or a similar field."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "Fluent in French and English, because our shops work in both."
+     ]
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -790,6 +1344,41 @@
      ]
     },
     "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -873,6 +1462,43 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "At least one paper at a machine learning or robotics conference."
+     ]
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -951,6 +1577,41 @@
     "deadline": {
      "status": "found",
      "value": "2027-01-12",
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
      "quotes": []
     }
    }
@@ -1034,6 +1695,41 @@
      "quotes": [
       "Application deadline: January 15, 2026"
      ]
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -1048,7 +1744,7 @@
    "published": "2026-12-18",
    "first_seen": "2026-12-29",
    "software": true,
-   "text": "Snowbank moves money between small shops and their suppliers. Eleven thousand shops use us every week.\nWhat you will do\nBuild and test services in Python and PostgreSQL that settle payments every night.\nFind out why a payment is late, fix it, and write down what you learned.\nPair with a senior developer for the first month, then own a small service yourself.\nWhat we ask for\nCurrently pursuing a Bachelor's or Master's degree in Computer Science or a related field.\nYou have written Python that other people had to read.\nReturning to school for at least one term after the co-op.\nDuration\n4 months, starting in May 2027\nWorking here\nThree days a week in our Toronto office, near Union Station.\nYou must be legally authorized to work in Canada. A co-op work permit is fine.",
+   "text": "Snowbank moves money between small shops and their suppliers. Eleven thousand shops use us every week.\nWhat you will do\nBuild and test services in Python and PostgreSQL that settle payments every night.\nFind out why a payment is late, fix it, and write down what you learned.\nPair with a senior developer for the first month, then own a small service yourself.\nWhat we ask for\nCurrently pursuing a Bachelor's or Master's degree in Computer Science or a related field.\nYou have written Python that other people had to read.\nReturning to school for at least one term after the co-op.\nDuration\n4 months, starting in May 2027\nWorking here\nThree days a week in our Toronto office, near Union Station.\nYou must be legally authorized to work in Canada. A study permit is fine.",
    "facts": {
     "term_length": {
      "status": "found",
@@ -1117,6 +1813,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -1131,7 +1862,7 @@
    "published": "2026-11-19",
    "first_seen": "2026-12-29",
    "software": true,
-   "text": "We make apps for museums, so that visitors look at the wall and not at the phone.\nYou will\nBuild screens in Swift or Kotlin with one other developer.\nVisit the museum, watch people use the app, and fix what confuses them.\nYou have\nA place in a co-op program at a Canadian university or college.\nSomething you made that runs on a phone.\nDates\nJanuary 2027 to April 2027\nPlease apply by December 20.",
+   "text": "We make apps for museums, so that visitors look at the wall and not at the phone.\nYou will\nBuild screens in Swift or Kotlin with one other developer.\nVisit the museum, watch people use the app, and fix what confuses them.\nYou have\nYou are registered in a co-op program at a Canadian university or college.\nSomething you made that runs on a phone.\nDates\nJanuary 2027 to April 2027\nPlease apply by December 20.",
    "facts": {
     "term_length": {
      "status": "found",
@@ -1190,6 +1921,43 @@
      "quotes": [
       "Please apply by December 20."
      ]
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "You are registered in a co-op program at a Canadian university or college."
+     ]
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -1258,6 +2026,43 @@
      ]
     },
     "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
+     ]
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -1353,6 +2158,41 @@
      "quotes": [
       "Application deadline: January 31, 2027"
      ]
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    }
   },
@@ -1441,6 +2281,41 @@
      "quotes": []
     },
     "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
      "status": "unknown",
      "value": null,
      "quotes": []

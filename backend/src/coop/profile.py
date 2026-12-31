@@ -16,10 +16,13 @@ from coop.facts import (
     Degree,
     Education,
     Experience,
+    Fact,
     Facts,
     Graduation,
     Months,
+    Season,
     Start,
+    Status,
     WorkAuthorization,
     YearMonth,
 )
@@ -47,19 +50,31 @@ class Profile:
     years_of_experience: int
     wanted_months: Months
     citizen_or_permanent_resident: bool
+    # Profiles that were saved before these three existed do not have them.
+    available_from: YearMonth | None = None
+    """None means right away."""
+    speaks_french: bool = False
+    in_coop_program: bool = True
 
 
 def load_profile(text: str) -> Profile:
     data = json.loads(text)
-    year, month = data["graduation"].split("-")
+
+    def month(text: str) -> YearMonth:
+        year, number = text.split("-")
+        return YearMonth(int(year), int(number))
+
     shortest, longest = data["wanted_months"]
     return Profile(
         degree=Degree(data["degree"]),
-        graduation=YearMonth(int(year), int(month)),
+        graduation=month(data["graduation"]),
         school=data["school"],
         years_of_experience=data["years_of_experience"],
         wanted_months=Months(shortest, longest),
         citizen_or_permanent_resident=data["citizen_or_permanent_resident"],
+        available_from=month(data["available_from"]) if data.get("available_from") else None,
+        speaks_french=data.get("speaks_french", False),
+        in_coop_program=data.get("in_coop_program", True),
     )
 
 
@@ -76,25 +91,36 @@ def profile_from_json(data: Any) -> Profile:
             raise ValueError(f"{name} is missing")
         return value
 
+    def answer(value: object, name: str) -> bool:
+        if not isinstance(value, bool):
+            raise ValueError(f"{name} is not true or false")
+        return value
+
+    def month(value: object, name: str) -> YearMonth:
+        date = part(value, name)
+        return YearMonth(
+            number(date.get("year"), 2000, 2100, "the year"), number(date.get("month"), 1, 12, "the month")
+        )
+
     data = part(data, "it")
     if data.get("degree") not in ("bachelor", "master", "phd"):
         raise ValueError("degree is unknown")
     if not isinstance(school := data.get("school"), str) or len(school) > 200:
         raise ValueError("school is not a short text")
-    if not isinstance(resident := data.get("citizen_or_permanent_resident"), bool):
-        raise ValueError("citizen_or_permanent_resident is not true or false")
-    graduation, months = part(data.get("graduation"), "graduation"), part(data.get("wanted_months"), "months")
+    months = part(data.get("wanted_months"), "months")
+    resident = data.get("citizen_or_permanent_resident")
+    ready = data.get("available_from")
     shortest = number(months.get("minimum"), 1, 60, "the shortest term")
     return Profile(
         degree=Degree(data["degree"]),
-        graduation=YearMonth(
-            number(graduation.get("year"), 2000, 2100, "the year"),
-            number(graduation.get("month"), 1, 12, "the month"),
-        ),
+        graduation=month(data.get("graduation"), "graduation"),
         school=school,
         years_of_experience=number(data.get("years_of_experience"), 0, 80, "experience"),
         wanted_months=Months(shortest, number(months.get("maximum"), shortest, 60, "the longest term")),
-        citizen_or_permanent_resident=resident,
+        citizen_or_permanent_resident=answer(resident, "citizen_or_permanent_resident"),
+        available_from=None if ready is None else month(ready, "available_from"),
+        speaks_french=answer(data.get("speaks_french", False), "speaks_french"),
+        in_coop_program=answer(data.get("in_coop_program", True), "in_coop_program"),
     )
 
 
@@ -103,50 +129,112 @@ def flags(facts: Facts, me: Profile, today: date) -> tuple[Flag, ...]:
 
 
 def _flags(facts: Facts, me: Profile, today: date) -> Iterator[Flag]:
-    def conflict(message: str, quotes: tuple[str, ...]) -> Flag:
-        return Flag(Level.CONFLICT, message, quotes)
-
     if (deadline := facts.deadline).value and deadline.value < today:
-        yield conflict(f"The deadline was {describe_day(deadline.value)}", deadline.quotes)
+        yield _conflict(f"The deadline was {describe_day(deadline.value)}", deadline)
+    elif deadline.status is Status.UNCLEAR:
+        yield _check("The deadline is not clear", deadline)
 
     if (school := facts.school).value and _school_words(school.value) != _school_words(me.school):
-        yield conflict(f"Only for students of {school.value}", school.quotes)
+        yield _conflict(f"Only for students of {school.value}", school)
 
     if (education := facts.education).value and (problem := _education_problem(education.value, me)):
-        yield conflict(problem, education.quotes)
+        yield _conflict(problem, education)
+    elif education.status is Status.UNCLEAR:
+        yield _check("Says something about degrees that this app cannot judge", education)
 
     if (experience := facts.experience).value and (problem := _experience_problem(experience.value, me)):
-        yield conflict(problem, experience.quotes)
+        yield _conflict(problem, experience)
+    elif experience.status is Status.UNCLEAR:
+        yield _check("Asks for experience that this app cannot compare with yours", experience)
 
     if (graduation := facts.graduation).value and not _accepts(graduation.value, me.graduation):
         wanted = describe_graduation(graduation.value)
-        yield conflict(f"Wants graduation {wanted}, yours is {_month(me.graduation)}", graduation.quotes)
+        yield _conflict(f"Wants graduation {wanted}, yours is {_month(me.graduation)}", graduation)
+    elif graduation.status is Status.UNCLEAR:
+        yield _check("Only for students in a certain year, so compare it with yours", graduation)
 
     if (length := facts.term_length).value and not _overlap(length.value, me.wanted_months):
-        wanted = describe_months(me.wanted_months)
-        yield conflict(f"Lasts {describe_months(length.value)}, you want {wanted}", length.quotes)
+        message = f"Lasts {describe_months(length.value)}, you want {describe_months(me.wanted_months)}"
+        if length.value.maximum == me.wanted_months.minimum - 1:
+            # Many summer internships last 12 weeks, and some schools count that as a term of 4 months.
+            yield _check(f"{message}. Ask if your school accepts it", length)
+        else:
+            yield _conflict(message, length)
+    elif length.status is Status.UNCLEAR:
+        yield _check("The length is not clear", length)
 
-    if facts.start.value:
-        first, last = _start_range(facts.start.value)
-        if last < YearMonth(today.year, today.month):
-            yield conflict(f"Started already ({describe_start(facts.start.value)})", facts.start.quotes)
-        elif facts.returns_to_school.value and facts.term_length.value:
-            end = _add_months(first, facts.term_length.value.minimum)
-            if end >= me.graduation:
-                yield conflict(
-                    f"You must return to school after it, but it ends in {_month(end)} or later",
-                    facts.returns_to_school.quotes,
-                )
+    yield from _start_flags(facts, me, YearMonth(today.year, today.month))
+
+    if not me.speaks_french:
+        if facts.french.value:
+            yield _conflict("Asks for French", facts.french)
+        elif facts.french.status is Status.UNCLEAR:
+            yield _check("You may need French", facts.french)
+
+    if facts.other_language.value:
+        yield _check(f"Asks for {facts.other_language.value}", facts.other_language)
+
+    if facts.coop_program.value and not me.in_coop_program:
+        yield _conflict("Only for students in a co-op program", facts.coop_program)
+    if facts.publications.value:
+        yield _check("Asks for research papers that you have published", facts.publications)
+    if facts.waiting_list.value:
+        yield _check("There is no job yet, only a list for later", facts.waiting_list)
 
     if not me.citizen_or_permanent_resident:
-        permission = facts.work_authorization
-        if permission.value is WorkAuthorization.CITIZEN_OR_RESIDENT:
-            yield conflict("Only for citizens or permanent residents", permission.quotes)
-        elif permission.value is WorkAuthorization.EXPORT_CONTROL:
-            yield Flag(Level.CHECK, "Export rules can exclude some nationalities", permission.quotes)
-        elif permission.value is WorkAuthorization.NO_SPONSORSHIP:
-            message = "No sponsorship, so your own work permit must cover this job"
-            yield Flag(Level.CHECK, message, permission.quotes)
+        yield from _permit_flags(facts)
+
+
+def _start_flags(facts: Facts, me: Profile, this_month: YearMonth) -> Iterator[Flag]:
+    start = facts.start
+    ready = me.available_from if me.available_from and me.available_from > this_month else None
+    if start.value:
+        first, last = _start_range(start.value)
+        if last < this_month:
+            yield _conflict(f"Started already ({describe_start(start.value)})", start)
+            return
+        if ready and last < ready:
+            yield _conflict(
+                f"Starts in {describe_start(start.value)}, you can start in {_month(ready)}", start
+            )
+        elif ready and first < ready and start.value.season is Season.SPRING:
+            yield _check(f"Spring can mean January, and you can start in {_month(ready)}", start)
+        if facts.returns_to_school.value and facts.term_length.value:
+            end = _add_months(first, facts.term_length.value.minimum)
+            if end >= me.graduation:
+                message = f"You must return to school after it, but it ends in {_month(end)} or later"
+                yield _conflict(message, facts.returns_to_school)
+    elif start.status is Status.UNCLEAR:
+        yield _check("The start is not clear", start)
+    elif ready and facts.starts_now.value:
+        yield _conflict(f"Starts right away, you can start in {_month(ready)}", facts.starts_now)
+    elif ready and facts.starts_now.status is Status.UNCLEAR:
+        yield _check(f"They want somebody soon, you can start in {_month(ready)}", facts.starts_now)
+
+
+def _permit_flags(facts: Facts) -> Iterator[Flag]:
+    """For everybody who is not a citizen or permanent resident."""
+    permission = facts.work_authorization
+    if permission.value is WorkAuthorization.CITIZEN_OR_RESIDENT:
+        yield _conflict("Only for citizens or permanent residents", permission)
+    elif permission.value is WorkAuthorization.SUBSIDY:
+        yield _conflict("Paid by a program for citizens and permanent residents", permission)
+    elif permission.value is WorkAuthorization.EXPORT_CONTROL:
+        yield _check("Export rules can exclude some nationalities", permission)
+    elif permission.value is WorkAuthorization.NO_SPONSORSHIP:
+        yield _check("No sponsorship, so your own work permit must cover this job", permission)
+    elif permission.status is Status.UNCLEAR:
+        yield _check("Says something about citizenship that this app cannot judge", permission)
+    if facts.clearance.value:
+        yield _check("Needs a security clearance, so ask if your status allows it", facts.clearance)
+
+
+def _conflict(message: str, fact: Fact[Any]) -> Flag:
+    return Flag(Level.CONFLICT, message, fact.quotes)
+
+
+def _check(message: str, fact: Fact[Any]) -> Flag:
+    return Flag(Level.CHECK, message, fact.quotes)
 
 
 _RANK = {Degree.BACHELOR: 1, Degree.MASTER: 2, Degree.PHD: 3}

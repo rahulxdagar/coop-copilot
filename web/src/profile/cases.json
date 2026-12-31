@@ -13,7 +13,13 @@
     "minimum": 4,
     "maximum": 8
    },
-   "citizen_or_permanent_resident": false
+   "citizen_or_permanent_resident": false,
+   "available_from": {
+    "year": 2027,
+    "month": 5
+   },
+   "speaks_french": false,
+   "in_coop_program": true
   },
   {
    "degree": "bachelor",
@@ -27,7 +33,10 @@
     "minimum": 4,
     "maximum": 4
    },
-   "citizen_or_permanent_resident": true
+   "citizen_or_permanent_resident": true,
+   "available_from": null,
+   "speaks_french": true,
+   "in_coop_program": true
   },
   {
    "degree": "phd",
@@ -41,7 +50,10 @@
     "minimum": 6,
     "maximum": 16
    },
-   "citizen_or_permanent_resident": false
+   "citizen_or_permanent_resident": false,
+   "available_from": null,
+   "speaks_french": false,
+   "in_coop_program": true
   },
   {
    "degree": "master",
@@ -55,7 +67,33 @@
     "minimum": 1,
     "maximum": 3
    },
-   "citizen_or_permanent_resident": false
+   "citizen_or_permanent_resident": false,
+   "available_from": {
+    "year": 2026,
+    "month": 11
+   },
+   "speaks_french": false,
+   "in_coop_program": false
+  },
+  {
+   "degree": "master",
+   "graduation": {
+    "year": 2028,
+    "month": 4
+   },
+   "school": "",
+   "years_of_experience": 1,
+   "wanted_months": {
+    "minimum": 4,
+    "maximum": 12
+   },
+   "citizen_or_permanent_resident": false,
+   "available_from": {
+    "year": 2027,
+    "month": 9
+   },
+   "speaks_french": false,
+   "in_coop_program": false
   }
  ],
  "postings": [
@@ -128,6 +166,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -169,6 +242,15 @@
       "message": "You must return to school after it, but it ends in September 2027 or later",
       "quotes": [
        "Returning to school for at least one term after the co-op."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in May 2027, you can start in September 2027",
+      "quotes": [
+       "4 months, starting in May 2027"
       ]
      }
     ]
@@ -251,6 +333,41 @@
      "quotes": [
       "Application deadline: January 31, 2027"
      ]
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -308,6 +425,22 @@
       "message": "Lasts 8 months, you want 1 to 3 months",
       "quotes": [
        "Length\n8 months, May 2027 to December 2027"
+      ]
+     },
+     {
+      "level": "check",
+      "message": "No sponsorship, so your own work permit must cover this job",
+      "quotes": [
+       "We are unable to provide visa sponsorship for this position."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in May 2027, you can start in September 2027",
+      "quotes": [
+       "8 months, May 2027 to December 2027"
       ]
      },
      {
@@ -377,6 +510,43 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
+     ]
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -390,13 +560,35 @@
      },
      {
       "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "Summer 2027, 16 weeks"
+      ]
+     },
+     {
+      "level": "check",
       "message": "Export rules can exclude some nationalities",
+      "quotes": [
+       "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "Needs a security clearance, so ask if your status allows it",
       "quotes": [
        "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
       ]
      }
     ],
-    [],
+    [
+     {
+      "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "Summer 2027, 16 weeks"
+      ]
+     }
+    ],
     [
      {
       "level": "conflict",
@@ -407,7 +599,21 @@
      },
      {
       "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "Summer 2027, 16 weeks"
+      ]
+     },
+     {
+      "level": "check",
       "message": "Export rules can exclude some nationalities",
+      "quotes": [
+       "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "Needs a security clearance, so ask if your status allows it",
       "quotes": [
        "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
       ]
@@ -423,7 +629,51 @@
      },
      {
       "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "Summer 2027, 16 weeks"
+      ]
+     },
+     {
+      "level": "check",
       "message": "Export rules can exclude some nationalities",
+      "quotes": [
+       "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "Needs a security clearance, so ask if your status allows it",
+      "quotes": [
+       "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for bachelor's students, you are a master's student",
+      "quotes": [
+       "Working toward a Bachelor's degree in Computer, Electrical or Software Engineering."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "Summer 2027, 16 weeks"
+      ]
+     },
+     {
+      "level": "check",
+      "message": "Export rules can exclude some nationalities",
+      "quotes": [
+       "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "Needs a security clearance, so ask if your status allows it",
       "quotes": [
        "Because this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality."
       ]
@@ -496,6 +746,41 @@
      "status": "found",
      "value": "2027-01-12",
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -522,6 +807,15 @@
      {
       "level": "conflict",
       "message": "Lasts 8 months, you want 1 to 3 months",
+      "quotes": [
+       "This is an 8 month position from May 2027 to December 2027."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in May 2027, you can start in September 2027",
       "quotes": [
        "This is an 8 month position from May 2027 to December 2027."
       ]
@@ -609,6 +903,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -659,7 +988,8 @@
        "Length: 4 months"
       ]
      }
-    ]
+    ],
+    []
    ]
   },
   {
@@ -727,6 +1057,41 @@
      ]
     },
     "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
      "status": "unknown",
      "value": null,
      "quotes": []
@@ -809,6 +1174,29 @@
        "Candidates must be Canadian citizens or permanent residents."
       ]
      }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for bachelor's students, you are a master's student",
+      "quotes": [
+       "You must be currently enrolled in a Bachelor's degree and returning to school in the fall of 2027."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Starts in summer 2027, you can start in September 2027",
+      "quotes": [
+       "Software Developer Intern, Summer 2027"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Only for citizens or permanent residents",
+      "quotes": [
+       "Candidates must be Canadian citizens or permanent residents."
+      ]
+     }
     ]
    ]
   },
@@ -881,6 +1269,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -908,6 +1331,15 @@
       "message": "Lasts 8 to 12 months, you want 1 to 3 months",
       "quotes": [
        "Duration\n8 or 12 months, starting in May 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in May 2027, you can start in September 2027",
+      "quotes": [
+       "8 or 12 months, starting in May 2027"
       ]
      }
     ]
@@ -980,6 +1412,43 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
+     ]
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -987,6 +1456,13 @@
      {
       "level": "conflict",
       "message": "Only for citizens or permanent residents",
+      "quotes": [
+       "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "Needs a security clearance, so ask if your status allows it",
       "quotes": [
        "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
       ]
@@ -1015,6 +1491,13 @@
       "quotes": [
        "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
       ]
+     },
+     {
+      "level": "check",
+      "message": "Needs a security clearance, so ask if your status allows it",
+      "quotes": [
+       "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
+      ]
      }
     ],
     [
@@ -1028,6 +1511,29 @@
      {
       "level": "conflict",
       "message": "Only for citizens or permanent residents",
+      "quotes": [
+       "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "Needs a security clearance, so ask if your status allows it",
+      "quotes": [
+       "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Only for citizens or permanent residents",
+      "quotes": [
+       "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "Needs a security clearance, so ask if your status allows it",
       "quotes": [
        "You must be a Canadian citizen or permanent resident, because the work needs a security clearance."
       ]
@@ -1083,13 +1589,89 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
-    [],
-    [],
-    [],
-    []
+    [
+     {
+      "level": "check",
+      "message": "The start is not clear",
+      "quotes": [
+       "We take interns in summer 2027 or fall 2027."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The start is not clear",
+      "quotes": [
+       "We take interns in summer 2027 or fall 2027."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The start is not clear",
+      "quotes": [
+       "We take interns in summer 2027 or fall 2027."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The start is not clear",
+      "quotes": [
+       "We take interns in summer 2027 or fall 2027."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The start is not clear",
+      "quotes": [
+       "We take interns in summer 2027 or fall 2027."
+      ]
+     }
+    ]
    ]
   },
   {
@@ -1160,6 +1742,41 @@
      "quotes": [
       "Applications close on January 5, 2027."
      ]
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -1170,6 +1787,15 @@
      {
       "level": "conflict",
       "message": "Lasts 4 to 8 months, you want 1 to 3 months",
+      "quotes": [
+       "The internship lasts 4 to 8 months and can start in May 2027."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in May 2027, you can start in September 2027",
       "quotes": [
        "The internship lasts 4 to 8 months and can start in May 2027."
       ]
@@ -1243,6 +1869,43 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "At least one paper at a machine learning or robotics conference."
+     ]
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -1252,6 +1915,13 @@
       "message": "Asks for PhD students, you are a master's student",
       "quotes": [
        "Currently pursuing a PhD in Computer Science, Robotics or a related field."
+      ]
+     },
+     {
+      "level": "check",
+      "message": "Asks for research papers that you have published",
+      "quotes": [
+       "At least one paper at a machine learning or robotics conference."
       ]
      }
     ],
@@ -1269,9 +1939,24 @@
       "quotes": [
        "Length\n6 months, starting in May 2027"
       ]
+     },
+     {
+      "level": "check",
+      "message": "Asks for research papers that you have published",
+      "quotes": [
+       "At least one paper at a machine learning or robotics conference."
+      ]
      }
     ],
-    [],
+    [
+     {
+      "level": "check",
+      "message": "Asks for research papers that you have published",
+      "quotes": [
+       "At least one paper at a machine learning or robotics conference."
+      ]
+     }
+    ],
     [
      {
       "level": "conflict",
@@ -1285,6 +1970,36 @@
       "message": "Lasts 6 months, you want 1 to 3 months",
       "quotes": [
        "Length\n6 months, starting in May 2027"
+      ]
+     },
+     {
+      "level": "check",
+      "message": "Asks for research papers that you have published",
+      "quotes": [
+       "At least one paper at a machine learning or robotics conference."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for PhD students, you are a master's student",
+      "quotes": [
+       "Currently pursuing a PhD in Computer Science, Robotics or a related field."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Starts in May 2027, you can start in September 2027",
+      "quotes": [
+       "6 months, starting in May 2027"
+      ]
+     },
+     {
+      "level": "check",
+      "message": "Asks for research papers that you have published",
+      "quotes": [
+       "At least one paper at a machine learning or robotics conference."
       ]
      }
     ]
@@ -1349,6 +2064,43 @@
      "quotes": [
       "Please apply by December 20."
      ]
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "You are registered in a co-op program at a Canadian university or college."
+     ]
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -1358,6 +2110,13 @@
       "message": "The deadline was December 20, 2026",
       "quotes": [
        "Please apply by December 20."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Starts in January 2027, you can start in May 2027",
+      "quotes": [
+       "January 2027 to April 2027"
       ]
      }
     ],
@@ -1399,6 +2158,36 @@
       "message": "Lasts 4 months, you want 1 to 3 months",
       "quotes": [
        "January 2027 to April 2027"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Only for students in a co-op program",
+      "quotes": [
+       "You are registered in a co-op program at a Canadian university or college."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "The deadline was December 20, 2026",
+      "quotes": [
+       "Please apply by December 20."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Starts in January 2027, you can start in September 2027",
+      "quotes": [
+       "January 2027 to April 2027"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Only for students in a co-op program",
+      "quotes": [
+       "You are registered in a co-op program at a Canadian university or college."
       ]
      }
     ]
@@ -1473,6 +2262,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -1508,6 +2332,15 @@
       "message": "Lasts 8 months, you want 1 to 3 months",
       "quotes": [
        "Duration: 8 months"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in May 2027, you can start in September 2027",
+      "quotes": [
+       "Start: May 2027"
       ]
      }
     ]
@@ -1589,6 +2422,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -1636,6 +2504,15 @@
      {
       "level": "conflict",
       "message": "Lasts 4 months, you want 1 to 3 months",
+      "quotes": [
+       "May 2027 to August 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in May 2027, you can start in September 2027",
       "quotes": [
        "May 2027 to August 2027"
       ]
@@ -1696,6 +2573,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -1733,6 +2645,15 @@
        "The program runs for 4 months."
       ]
      },
+     {
+      "level": "check",
+      "message": "No sponsorship, so your own work permit must cover this job",
+      "quotes": [
+       "We do not offer immigration sponsorship."
+      ]
+     }
+    ],
+    [
      {
       "level": "check",
       "message": "No sponsorship, so your own work permit must cover this job",
@@ -1802,6 +2723,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -1836,6 +2792,15 @@
      {
       "level": "conflict",
       "message": "Asks for at least 5 years of experience, you have 4",
+      "quotes": [
+       "At least 5 years of experience with Linux, at home or at work."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for at least 5 years of experience, you have 1",
       "quotes": [
        "At least 5 years of experience with Linux, at home or at work."
       ]
@@ -1911,10 +2876,52 @@
      "quotes": [
       "Application deadline: January 15, 2026"
      ]
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
     [
+     {
+      "level": "check",
+      "message": "The deadline is not clear",
+      "quotes": [
+       "Application deadline: January 15, 2026"
+      ]
+     },
      {
       "level": "conflict",
       "message": "Only for students of Lakeshore University",
@@ -1923,8 +2930,23 @@
       ]
      }
     ],
-    [],
     [
+     {
+      "level": "check",
+      "message": "The deadline is not clear",
+      "quotes": [
+       "Application deadline: January 15, 2026"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The deadline is not clear",
+      "quotes": [
+       "Application deadline: January 15, 2026"
+      ]
+     },
      {
       "level": "conflict",
       "message": "Only for students of Lakeshore University",
@@ -1942,6 +2964,13 @@
     ],
     [
      {
+      "level": "check",
+      "message": "The deadline is not clear",
+      "quotes": [
+       "Application deadline: January 15, 2026"
+      ]
+     },
+     {
       "level": "conflict",
       "message": "Only for students of Lakeshore University",
       "quotes": [
@@ -1953,6 +2982,29 @@
       "message": "Lasts 4 months, you want 1 to 3 months",
       "quotes": [
        "Length: 4 months"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The deadline is not clear",
+      "quotes": [
+       "Application deadline: January 15, 2026"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Only for students of Lakeshore University",
+      "quotes": [
+       "This position is only open to students of Lakeshore University who are in the co-op program."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Starts in May 2027, you can start in September 2027",
+      "quotes": [
+       "Start date: May 2027"
       ]
      }
     ]
@@ -2015,13 +3067,433 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
+    [
+     {
+      "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "The internship lasts 4 months, with the option to extend to 8 months."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "The internship lasts 4 months, with the option to extend to 8 months."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "The internship lasts 4 months, with the option to extend to 8 months."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "The internship lasts 4 months, with the option to extend to 8 months."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "The internship lasts 4 months, with the option to extend to 8 months."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 4,
+      "maximum": 4
+     },
+     "quotes": [
+      "Length: 4 months"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 5,
+      "season": null
+     },
+     "quotes": [
+      "Start date: May 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "bachelor",
+       "master"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "Currently pursuing a Bachelor's or Master's degree in Statistics, Computer Science or a related field."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "found",
+     "value": "paid by a program for citizens and permanent residents",
+     "quotes": [
+      "This position is funded by the Student Work Placement Program, so you must be eligible for it."
+     ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Paid by a program for citizens and permanent residents",
+      "quotes": [
+       "This position is funded by the Student Work Placement Program, so you must be eligible for it."
+      ]
+     }
+    ],
     [],
-    [],
-    [],
-    []
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for bachelor's or master's students, you are a PhD student",
+      "quotes": [
+       "Currently pursuing a Bachelor's or Master's degree in Statistics, Computer Science or a related field."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months, you want 6 to 16 months",
+      "quotes": [
+       "Length: 4 months"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Paid by a program for citizens and permanent residents",
+      "quotes": [
+       "This position is funded by the Student Work Placement Program, so you must be eligible for it."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 4 months, you want 1 to 3 months",
+      "quotes": [
+       "Length: 4 months"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Paid by a program for citizens and permanent residents",
+      "quotes": [
+       "This position is funded by the Student Work Placement Program, so you must be eligible for it."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in May 2027, you can start in September 2027",
+      "quotes": [
+       "Start date: May 2027"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Paid by a program for citizens and permanent residents",
+      "quotes": [
+       "This position is funded by the Student Work Placement Program, so you must be eligible for it."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 4,
+      "maximum": 8
+     },
+     "quotes": [
+      "Duration\n4 to 8 months, starting in May 2027"
+     ]
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": 5,
+      "season": null
+     },
+     "quotes": [
+      "4 to 8 months, starting in May 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "found",
+     "value": {
+      "levels": [
+       "master"
+      ],
+      "enrolled": true
+     },
+     "quotes": [
+      "Currently enrolled in a Master's degree in Data Science, Computer Science or a similar field."
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "Fluent in French and English, because our shops work in both."
+     ]
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for French",
+      "quotes": [
+       "Fluent in French and English, because our shops work in both."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for master's students, you are a bachelor's student",
+      "quotes": [
+       "Currently enrolled in a Master's degree in Data Science, Computer Science or a similar field."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for master's students, you are a PhD student",
+      "quotes": [
+       "Currently enrolled in a Master's degree in Data Science, Computer Science or a similar field."
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Asks for French",
+      "quotes": [
+       "Fluent in French and English, because our shops work in both."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 4 to 8 months, you want 1 to 3 months",
+      "quotes": [
+       "Duration\n4 to 8 months, starting in May 2027"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Asks for French",
+      "quotes": [
+       "Fluent in French and English, because our shops work in both."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in May 2027, you can start in September 2027",
+      "quotes": [
+       "4 to 8 months, starting in May 2027"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "Asks for French",
+      "quotes": [
+       "Fluent in French and English, because our shops work in both."
+      ]
+     }
+    ]
    ]
   },
   {
@@ -2077,6 +3549,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -2099,6 +3606,15 @@
      }
     ],
     [],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for a PhD degree",
+      "quotes": [
+       "PhD degree in Physics"
+      ]
+     }
+    ],
     [
      {
       "level": "conflict",
@@ -2163,9 +3679,45 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
+    [],
     [],
     [],
     [],
@@ -2226,6 +3778,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -2256,7 +3843,16 @@
       ]
      }
     ],
-    []
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Wants graduation by May 2027, yours is April 2028",
+      "quotes": [
+       "Graduating no later than May 2027"
+      ]
+     }
+    ]
    ]
   },
   {
@@ -2307,9 +3903,53 @@
      "quotes": [
       "Apply by December 28, 2026"
      ]
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "The deadline was December 28, 2026",
+      "quotes": [
+       "Apply by December 28, 2026"
+      ]
+     }
+    ],
     [
      {
       "level": "conflict",
@@ -2396,9 +4036,45 @@
      "quotes": [
       "Apply by December 29, 2026"
      ]
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
+    [],
     [],
     [],
     [],
@@ -2456,6 +4132,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -2486,7 +4197,16 @@
       ]
      }
     ],
-    []
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 1 month, you want 4 to 12 months",
+      "quotes": [
+       "Duration: 1 month"
+      ]
+     }
+    ]
    ]
   },
   {
@@ -2540,6 +4260,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -2566,6 +4321,15 @@
      {
       "level": "conflict",
       "message": "Lasts 16 months or longer, you want 1 to 3 months",
+      "quotes": [
+       "Duration: 16 months or more"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 16 months or longer, you want 4 to 12 months",
       "quotes": [
        "Duration: 16 months or more"
       ]
@@ -2624,6 +4388,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -2637,6 +4436,7 @@
       ]
      }
     ],
+    [],
     [],
     []
    ]
@@ -2692,6 +4492,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -2722,7 +4557,8 @@
        "Maximum 1 year of experience"
       ]
      }
-    ]
+    ],
+    []
    ]
   },
   {
@@ -2777,9 +4613,53 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Started already (September 2026)",
+      "quotes": [
+       "Starting in September 2026"
+      ]
+     }
+    ],
     [
      {
       "level": "conflict",
@@ -2870,13 +4750,65 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in December 2026, you can start in May 2027",
+      "quotes": [
+       "Starting in December 2026"
+      ]
+     }
+    ],
     [],
     [],
     [],
-    []
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in December 2026, you can start in September 2027",
+      "quotes": [
+       "Starting in December 2026"
+      ]
+     }
+    ]
    ]
   },
   {
@@ -2931,13 +4863,65 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in winter 2027, you can start in May 2027",
+      "quotes": [
+       "Internship in winter 2027"
+      ]
+     }
+    ],
     [],
     [],
     [],
-    []
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in winter 2027, you can start in September 2027",
+      "quotes": [
+       "Internship in winter 2027"
+      ]
+     }
+    ]
    ]
   },
   {
@@ -2992,6 +4976,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -3028,6 +5047,2545 @@
       "message": "Started already (winter 2026)",
       "quotes": [
        "Internship in winter 2026"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Started already (winter 2026)",
+      "quotes": [
+       "Internship in winter 2026"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 3,
+      "maximum": 3
+     },
+     "quotes": [
+      "Duration: 3 months"
+     ]
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "Lasts 3 months, you want 4 to 8 months. Ask if your school accepts it",
+      "quotes": [
+       "Duration: 3 months"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Lasts 3 months, you want 4 months. Ask if your school accepts it",
+      "quotes": [
+       "Duration: 3 months"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 3 months, you want 6 to 16 months",
+      "quotes": [
+       "Duration: 3 months"
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "check",
+      "message": "Lasts 3 months, you want 4 to 12 months. Ask if your school accepts it",
+      "quotes": [
+       "Duration: 3 months"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
+      "Duration: 4 months",
+      "Duration: 8 months"
+     ]
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "Duration: 4 months",
+       "Duration: 8 months"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "Duration: 4 months",
+       "Duration: 8 months"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "Duration: 4 months",
+       "Duration: 8 months"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "Duration: 4 months",
+       "Duration: 8 months"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The length is not clear",
+      "quotes": [
+       "Duration: 4 months",
+       "Duration: 8 months"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
+      "Apply by February 30, 2027"
+     ]
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "The deadline is not clear",
+      "quotes": [
+       "Apply by February 30, 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The deadline is not clear",
+      "quotes": [
+       "Apply by February 30, 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The deadline is not clear",
+      "quotes": [
+       "Apply by February 30, 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The deadline is not clear",
+      "quotes": [
+       "Apply by February 30, 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The deadline is not clear",
+      "quotes": [
+       "Apply by February 30, 2027"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "found",
+     "value": {
+      "minimum": 8,
+      "maximum": 8
+     },
+     "quotes": [
+      "Spring/Summer 2027 co-op, 8 months, flexible start February 2027"
+     ]
+    },
+    "start": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
+      "Spring/Summer 2027 co-op, 8 months, flexible start February 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "The start is not clear",
+      "quotes": [
+       "Spring/Summer 2027 co-op, 8 months, flexible start February 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 8 months, you want 4 months",
+      "quotes": [
+       "Spring/Summer 2027 co-op, 8 months, flexible start February 2027"
+      ]
+     },
+     {
+      "level": "check",
+      "message": "The start is not clear",
+      "quotes": [
+       "Spring/Summer 2027 co-op, 8 months, flexible start February 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The start is not clear",
+      "quotes": [
+       "Spring/Summer 2027 co-op, 8 months, flexible start February 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Lasts 8 months, you want 1 to 3 months",
+      "quotes": [
+       "Spring/Summer 2027 co-op, 8 months, flexible start February 2027"
+      ]
+     },
+     {
+      "level": "check",
+      "message": "The start is not clear",
+      "quotes": [
+       "Spring/Summer 2027 co-op, 8 months, flexible start February 2027"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "The start is not clear",
+      "quotes": [
+       "Spring/Summer 2027 co-op, 8 months, flexible start February 2027"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": null,
+      "season": "spring"
+     },
+     "quotes": [
+      "Internship in spring 2027"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "Spring can mean January, and you can start in May 2027",
+      "quotes": [
+       "Internship in spring 2027"
+      ]
+     }
+    ],
+    [],
+    [],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in spring 2027, you can start in September 2027",
+      "quotes": [
+       "Internship in spring 2027"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "found",
+     "value": {
+      "year": 2027,
+      "month": null,
+      "season": "spring"
+     },
+     "quotes": [
+      "Spring 2027 internship"
+     ]
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "Start immediately"
+     ]
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "Spring can mean January, and you can start in May 2027",
+      "quotes": [
+       "Spring 2027 internship"
+      ]
+     }
+    ],
+    [],
+    [],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in spring 2027, you can start in September 2027",
+      "quotes": [
+       "Spring 2027 internship"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "Start immediately"
+     ]
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Starts right away, you can start in May 2027",
+      "quotes": [
+       "Start immediately"
+      ]
+     }
+    ],
+    [],
+    [],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Starts right away, you can start in September 2027",
+      "quotes": [
+       "Start immediately"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
+      "Immediate opening"
+     ]
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "They want somebody soon, you can start in May 2027",
+      "quotes": [
+       "Immediate opening"
+      ]
+     }
+    ],
+    [],
+    [],
+    [],
+    [
+     {
+      "level": "check",
+      "message": "They want somebody soon, you can start in September 2027",
+      "quotes": [
+       "Immediate opening"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
+      "Students in their penultimate year of study"
+     ]
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "Only for students in a certain year, so compare it with yours",
+      "quotes": [
+       "Students in their penultimate year of study"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Only for students in a certain year, so compare it with yours",
+      "quotes": [
+       "Students in their penultimate year of study"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Only for students in a certain year, so compare it with yours",
+      "quotes": [
+       "Students in their penultimate year of study"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Only for students in a certain year, so compare it with yours",
+      "quotes": [
+       "Students in their penultimate year of study"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Only for students in a certain year, so compare it with yours",
+      "quotes": [
+       "Students in their penultimate year of study"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
+      "At least 1 previous internship"
+     ]
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "Asks for experience that this app cannot compare with yours",
+      "quotes": [
+       "At least 1 previous internship"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Asks for experience that this app cannot compare with yours",
+      "quotes": [
+       "At least 1 previous internship"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Asks for experience that this app cannot compare with yours",
+      "quotes": [
+       "At least 1 previous internship"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Asks for experience that this app cannot compare with yours",
+      "quotes": [
+       "At least 1 previous internship"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Asks for experience that this app cannot compare with yours",
+      "quotes": [
+       "At least 1 previous internship"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
+      "PhD degree preferred"
+     ]
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "Says something about degrees that this app cannot judge",
+      "quotes": [
+       "PhD degree preferred"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Says something about degrees that this app cannot judge",
+      "quotes": [
+       "PhD degree preferred"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Says something about degrees that this app cannot judge",
+      "quotes": [
+       "PhD degree preferred"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Says something about degrees that this app cannot judge",
+      "quotes": [
+       "PhD degree preferred"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Says something about degrees that this app cannot judge",
+      "quotes": [
+       "PhD degree preferred"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "Fluent in French and English"
+     ]
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for French",
+      "quotes": [
+       "Fluent in French and English"
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for French",
+      "quotes": [
+       "Fluent in French and English"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for French",
+      "quotes": [
+       "Fluent in French and English"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for French",
+      "quotes": [
+       "Fluent in French and English"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
+      "Vous allez écrire des programmes avec nous."
+     ]
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "You may need French",
+      "quotes": [
+       "Vous allez écrire des programmes avec nous."
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "check",
+      "message": "You may need French",
+      "quotes": [
+       "Vous allez écrire des programmes avec nous."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "You may need French",
+      "quotes": [
+       "Vous allez écrire des programmes avec nous."
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "You may need French",
+      "quotes": [
+       "Vous allez écrire des programmes avec nous."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "found",
+     "value": "Mandarin",
+     "quotes": [
+      "Fluent in Mandarin"
+     ]
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "Asks for Mandarin",
+      "quotes": [
+       "Fluent in Mandarin"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Asks for Mandarin",
+      "quotes": [
+       "Fluent in Mandarin"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Asks for Mandarin",
+      "quotes": [
+       "Fluent in Mandarin"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Asks for Mandarin",
+      "quotes": [
+       "Fluent in Mandarin"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Asks for Mandarin",
+      "quotes": [
+       "Fluent in Mandarin"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "You must be enrolled in a co-op program"
+     ]
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [],
+    [],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Only for students in a co-op program",
+      "quotes": [
+       "You must be enrolled in a co-op program"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Only for students in a co-op program",
+      "quotes": [
+       "You must be enrolled in a co-op program"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "Must be able to obtain a Secret clearance"
+     ]
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "Needs a security clearance, so ask if your status allows it",
+      "quotes": [
+       "Must be able to obtain a Secret clearance"
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "check",
+      "message": "Needs a security clearance, so ask if your status allows it",
+      "quotes": [
+       "Must be able to obtain a Secret clearance"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Needs a security clearance, so ask if your status allows it",
+      "quotes": [
+       "Must be able to obtain a Secret clearance"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Needs a security clearance, so ask if your status allows it",
+      "quotes": [
+       "Must be able to obtain a Secret clearance"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
+      "Citizenship may be considered"
+     ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "Says something about citizenship that this app cannot judge",
+      "quotes": [
+       "Citizenship may be considered"
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "check",
+      "message": "Says something about citizenship that this app cannot judge",
+      "quotes": [
+       "Citizenship may be considered"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Says something about citizenship that this app cannot judge",
+      "quotes": [
+       "Citizenship may be considered"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Says something about citizenship that this app cannot judge",
+      "quotes": [
+       "Citizenship may be considered"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "First-author publications at NeurIPS or ICML are required"
+     ]
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "Asks for research papers that you have published",
+      "quotes": [
+       "First-author publications at NeurIPS or ICML are required"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Asks for research papers that you have published",
+      "quotes": [
+       "First-author publications at NeurIPS or ICML are required"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Asks for research papers that you have published",
+      "quotes": [
+       "First-author publications at NeurIPS or ICML are required"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Asks for research papers that you have published",
+      "quotes": [
+       "First-author publications at NeurIPS or ICML are required"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Asks for research papers that you have published",
+      "quotes": [
+       "First-author publications at NeurIPS or ICML are required"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "found",
+     "value": true,
+     "quotes": [
+      "This is a talent pool for future openings"
+     ]
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "There is no job yet, only a list for later",
+      "quotes": [
+       "This is a talent pool for future openings"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "There is no job yet, only a list for later",
+      "quotes": [
+       "This is a talent pool for future openings"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "There is no job yet, only a list for later",
+      "quotes": [
+       "This is a talent pool for future openings"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "There is no job yet, only a list for later",
+      "quotes": [
+       "This is a talent pool for future openings"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "There is no job yet, only a list for later",
+      "quotes": [
+       "This is a talent pool for future openings"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "found",
+     "value": "paid by a program for citizens and permanent residents",
+     "quotes": [
+      "This position is funded by the Student Work Placement Program"
+     ]
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "conflict",
+      "message": "Paid by a program for citizens and permanent residents",
+      "quotes": [
+       "This position is funded by the Student Work Placement Program"
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Paid by a program for citizens and permanent residents",
+      "quotes": [
+       "This position is funded by the Student Work Placement Program"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Paid by a program for citizens and permanent residents",
+      "quotes": [
+       "This position is funded by the Student Work Placement Program"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Paid by a program for citizens and permanent residents",
+      "quotes": [
+       "This position is funded by the Student Work Placement Program"
       ]
      }
     ]
@@ -3092,6 +7650,41 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
@@ -3151,6 +7744,22 @@
        "Must return to school after the internship"
       ]
      }
+    ],
+    [
+     {
+      "level": "conflict",
+      "message": "Starts in May 2027, you can start in September 2027",
+      "quotes": [
+       "Starting in May 2027"
+      ]
+     },
+     {
+      "level": "conflict",
+      "message": "You must return to school after it, but it ends in May 2028 or later",
+      "quotes": [
+       "Must return to school after the internship"
+      ]
+     }
     ]
    ]
   },
@@ -3200,9 +7809,45 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
    "flags": [
+    [],
     [],
     [],
     [],

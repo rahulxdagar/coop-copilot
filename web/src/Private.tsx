@@ -113,7 +113,7 @@ function Front({ login, note }: { login: Login; note: string | null }) {
             {problem}
           </p>
           <p>
-            This copy is for one person. It has real jobs from 40 companies, and a tracker that is
+            This copy is for one person. It has real jobs from 90 companies, and a tracker that is
             the same on every device. The demo looks the same with made-up companies, and is open to
             everybody.
           </p>

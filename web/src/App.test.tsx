@@ -75,6 +75,23 @@ describe("the job feed", () => {
     expect(row(/Two Rivers AI/).textContent).toContain("yours is March 2028");
   });
 
+  it("asks when you can start, about French and about a co-op program", async () => {
+    const user = await open();
+    expect(row(/Sugar Shack/).textContent).not.toContain("Only for students in a co-op program");
+    await user.selectOptions(screen.getByLabelText("In a co-op program"), "am not");
+    expect(screen.getByLabelText("When you can start")).toHaveProperty(
+      "selectedOptions.0.text",
+      "in May 2027",
+    );
+    await user.selectOptions(screen.getByLabelText("When you can start"), "in Sep 2027");
+    expect(row(/Snowbank Payments/).textContent).toContain("you can start in September 2027");
+    await user.selectOptions(screen.getByLabelText("When you can start"), "right away");
+    expect(row(/Snowbank Payments/).textContent).not.toContain("you can start in");
+    expect(row(/Maison Tuque/).textContent).toContain("Asks for French");
+    await user.selectOptions(screen.getByLabelText("French"), "speak");
+    expect(row(/Maison Tuque/).textContent).not.toContain("Asks for French");
+  });
+
   it("remembers your answers and your saved jobs in this browser", async () => {
     const user = await open();
     await user.click(screen.getByRole("button", { name: "experience: more" }));

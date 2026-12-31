@@ -22,7 +22,7 @@ Duration
 4 months, starting in May 2027
 Working here
 Three days a week in our Toronto office, near Union Station.
-You must be legally authorized to work in Canada. A co-op work permit is fine."""
+You must be legally authorized to work in Canada. A study permit is fine."""
 
 [[posting]]
 id = "ml"
@@ -221,7 +221,7 @@ You will
 Build screens in Swift or Kotlin with one other developer.
 Visit the museum, watch people use the app, and fix what confuses them.
 You have
-A place in a co-op program at a Canadian university or college.
+You are registered in a co-op program at a Canadian university or college.
 Something you made that runs on a phone.
 Dates
 January 2027 to April 2027
@@ -330,3 +330,38 @@ A Bachelor's degree completed or in progress in Computer Science or similar.
 Curiosity about what a cloud bill is made of.
 The internship lasts 4 months, with the option to extend to 8 months.
 You must be authorized to work in Canada."""
+
+[[posting]]
+id = "analyst"
+company = "Accordion Analytics"
+title = "Data Analyst Co-op"
+locations = ["St. John's, NL"]
+published = "2026-12-16"
+text = """
+We count fish, ferries and visitors, and tell the province what changed.
+You will
+Clean the numbers that arrive on paper, and build the SQL and Python that make the paper unnecessary.
+Draw one chart a week that a minister can read in ten seconds.
+You have
+Currently pursuing a Bachelor's or Master's degree in Statistics, Computer Science or a related field.
+Length: 4 months
+Start date: May 2027
+Good to know
+This position is funded by the Student Work Placement Program, so you must be eligible for it."""
+
+[[posting]]
+id = "search"
+company = "Maison Tuque"
+title = "Data Science Intern"
+locations = ["Montréal, QC"]
+published = "2026-12-22"
+text = """
+Maison Tuque sells winter clothes in 40 shops and one very busy website.
+The internship
+Find out why people search for mittens in July, and make the search better at it.
+Test every idea on a small group before everybody gets it.
+Requirements
+Currently enrolled in a Master's degree in Data Science, Computer Science or a similar field.
+Fluent in French and English, because our shops work in both.
+Duration
+4 to 8 months, starting in May 2027"""

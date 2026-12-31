@@ -26,12 +26,17 @@ CASES_FILE = WEB / "src" / "profile" / "cases.json"
 TODAY = date(2026, 12, 29)
 """The demo always looks as it did on this day, so its jobs never go out of date."""
 
-VISITOR = Profile(Degree.MASTER, YearMonth(2028, 4), "Example University", 2, Months(4, 8), False)
+VISITOR = Profile(
+    Degree.MASTER, YearMonth(2028, 4), "Example University", 2, Months(4, 8), False, YearMonth(2027, 5)
+)
 PROFILES = (
     VISITOR,
-    Profile(Degree.BACHELOR, YearMonth(2027, 12), "University of Lakeshore", 0, Months(4, 4), True),
+    Profile(
+        Degree.BACHELOR, YearMonth(2027, 12), "University of Lakeshore", 0, Months(4, 4), True, None, True
+    ),
     Profile(Degree.PHD, YearMonth(2027, 8), "Example University", 6, Months(6, 16), False),
-    Profile(Degree.MASTER, YearMonth(2027, 4), "", 4, Months(1, 3), False),
+    Profile(Degree.MASTER, YearMonth(2027, 4), "", 4, Months(1, 3), False, YearMonth(2026, 11), False, False),
+    Profile(Degree.MASTER, YearMonth(2028, 4), "", 1, Months(4, 12), False, YearMonth(2027, 9), False, False),
 )
 
 # Wording that the sample postings do not have.
@@ -49,6 +54,26 @@ EXTRA_TEXTS = (
     "Starting in December 2026",
     "Internship in winter 2027",
     "Internship in winter 2026",
+    "Duration: 3 months",
+    "Duration: 4 months\nDuration: 8 months",
+    "Apply by February 30, 2027",
+    "Spring/Summer 2027 co-op, 8 months, flexible start February 2027",
+    "Internship in spring 2027",
+    "Spring 2027 internship\nStart immediately",
+    "Start immediately",
+    "Immediate opening",
+    "Students in their penultimate year of study",
+    "At least 1 previous internship",
+    "PhD degree preferred",
+    "Fluent in French and English",
+    "Nous cherchons une personne pour notre équipe à Montréal. Vous allez écrire des programmes avec nous.",
+    "Fluent in Mandarin",
+    "You must be enrolled in a co-op program",
+    "Must be able to obtain a Secret clearance",
+    "Citizenship may be considered",
+    "First-author publications at NeurIPS or ICML are required",
+    "This is a talent pool for future openings",
+    "This position is funded by the Student Work Placement Program",
     "Duration: 12 months\nStarting in May 2027\nMust return to school after the internship",
     "",
 )

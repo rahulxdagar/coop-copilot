@@ -212,8 +212,8 @@ function Foot({ sample, onLogOut }: { sample: boolean; onLogOut?: (() => void) |
           </p>
           <p>
             {sample
-              ? "The companies on this page are made up. The real app reads the public job boards of 40 companies that hire students in Canada."
-              : "Jobs come from the public job boards of 40 companies that hire students in Canada."}
+              ? "The companies on this page are made up. The real app reads the public job boards of 90 companies that hire students in Canada."
+              : "Jobs come from the public job boards of 90 companies that hire students in Canada."}
           </p>
         </div>
         <p>

@@ -20,7 +20,6 @@ interface Props {
 const MARKS: Record<Row["state"], [sign: string, meaning: string]> = {
   fits: ["✓", "fits you"],
   check: ["?", "check this"],
-  unclear: ["?", "unclear"],
   conflict: ["×", "rules you out"],
   info: ["", ""],
 };

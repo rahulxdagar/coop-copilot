@@ -56,6 +56,10 @@ def test_the_cases_cover_every_kind_of_flag() -> None:
     starts = (
         "Only for students of", "Asks for PhD students", "Asks for a PhD degree", "Asks for at most",
         "Asks for at least", "The deadline was", "Wants graduation", "Lasts", "Started already", "You must return to school",
-        "Only for citizens", "Export rules", "No sponsorship",
+        "Only for citizens", "Export rules", "No sponsorship", "Paid by a program", "Says something about degrees",
+        "Asks for experience that", "Only for students in a certain year", "Starts in", "Spring can mean", "Starts right away",
+        "They want somebody soon", "Asks for French", "You may need French", "Asks for Mandarin",
+        "Only for students in a co-op program", "Asks for research papers", "There is no job yet", "Needs a security clearance",
+        "Says something about citizenship", "The deadline is not clear", "The length is not clear", "The start is not clear",
     )  # fmt: skip
     assert [start for start in starts if not any(message.startswith(start) for message in messages)] == []
