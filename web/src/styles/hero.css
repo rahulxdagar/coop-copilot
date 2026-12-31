@@ -330,9 +330,19 @@
 }
 
 @media (max-width: 559px) {
-  .top .label,
+  .pages .label,
   .keys-button {
     display: none;
+  }
+
+  /* On its own line, because a demo has to say that it is one. */
+  .top {
+    flex-wrap: wrap;
+  }
+
+  .source {
+    order: 1;
+    flex-basis: 100%;
   }
 
   .brand {

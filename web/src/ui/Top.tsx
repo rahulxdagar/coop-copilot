@@ -26,7 +26,7 @@ export function Top({ page, source, count, onGo, actions }: Props) {
       <a className="brand poster" href="./">
         <Logo /> Co-op Copilot
       </a>
-      <span className="label">{source}</span>
+      <span className="label source">{source}</span>
       <Shortcuts actions={{ ...actions, t: () => onGo(page === "tracker" ? "jobs" : "tracker") }} />
       <nav className="pages" aria-label="Pages">
         <a {...link("jobs", "./")}>Jobs</a>
