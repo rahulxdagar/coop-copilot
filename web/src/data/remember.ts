@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 type Change<T> = T | ((now: T) => T);
 
@@ -29,8 +29,9 @@ export function useRemembered<T extends object>(
     [key],
   );
 
-  // Another tab changed it. Without this, the next change here would undo the change there.
-  useEffect(() => {
+  // Another tab changed it. Without this, the next change here would undo the change there. A layout effect
+  // listens from the moment the page is there, a normal effect starts a little later.
+  useLayoutEffect(() => {
     function onStorage(event: StorageEvent) {
       if (event.key !== key) return;
       const next = read(key, isValid);
