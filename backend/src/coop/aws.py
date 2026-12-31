@@ -1,11 +1,12 @@
-"""The three functions that run on AWS, and the parts that talk to its services.
+"""The three functions that run every hour on AWS, and the parts that talk to its services.
 
     Scheduler, every hour        -> dispatch -> queue, one message per board -> work -> bucket
-    Scheduler, 20 minutes later  -> digest   -> email
+    Scheduler, 20 minutes later  -> digest   -> email, and one file with all jobs for the web app
 
 Lambda has boto3 built in, so nothing needs to be packaged with this code.
 """
 
+import gzip
 import json
 import os
 import time
@@ -24,11 +25,12 @@ from botocore.exceptions import ClientError
 from coop.collect import check_board, file_name, open_jobs
 from coop.companies import load_boards
 from coop.digest import Email, NotSent, send_new
+from coop.export import export
 from coop.http import FetchError
 from coop.matches import is_software, match_all
 from coop.models import Board, Source
+from coop.people import OWNER, People, key
 from coop.polling import PAUSE_SECONDS
-from coop.profile import Profile, load_profile
 from coop.tracking import Snapshot, from_json, to_json
 
 if TYPE_CHECKING:
@@ -42,8 +44,8 @@ BATCH = 10
 """The most messages that one call to the queue can take."""
 RETRY_SECONDS = 30
 LONGEST_RETRY_SECONDS = 15 * 60
-OWNER = "USER#owner"
-"""The only user until there is a login."""
+JOBS_KEY = "jobs.json.gz"
+"""Every open job with what it asks. The web app shows this file."""
 
 
 def dispatch(event: Event, _context: object) -> None:
@@ -53,7 +55,7 @@ def dispatch(event: Event, _context: object) -> None:
     service only ever sees one request at a time. The time of the run is part of the message, because the
     queue drops a message that it has just seen: if the schedule fires twice, the boards are checked once.
     """
-    queue = _client("sqs")
+    queue = client("sqs")
     for boards in batched(load_boards(), BATCH, strict=False):
         answer = queue.send_message_batch(
             QueueUrl=os.environ["QUEUE_URL"],
@@ -81,17 +83,17 @@ def work(event: Event, _context: object) -> Event:
     message = json.loads(record["body"])
     board = Board(Source(message["source"]), message["token"], message["company"])
     try:
-        changes, is_same = check_board(board, BucketStore(_client("s3")), datetime.now(UTC))
+        changes, is_same = check_board(board, BucketStore(client("s3")), datetime.now(UTC))
     except FetchError as error:
-        _log(board=board.company, error=str(error))
+        log(board=board.company, error=str(error))
         wait = RETRY_SECONDS if error.retry_after is None else error.retry_after
-        _client("sqs").change_message_visibility(
+        client("sqs").change_message_visibility(
             QueueUrl=os.environ["QUEUE_URL"],
             ReceiptHandle=record["receiptHandle"],
             VisibilityTimeout=min(wait, LONGEST_RETRY_SECONDS),
         )
         return {"batchItemFailures": [{"itemIdentifier": record["messageId"]}]}
-    _log(
+    log(
         board=board.company,
         same=is_same,
         new=len(changes.new),
@@ -103,19 +105,24 @@ def work(event: Event, _context: object) -> Event:
 
 
 def digest(_event: Event, _context: object) -> None:
-    """Sends one email with the jobs that were in none before."""
+    """Sends one email with the jobs that were in none before.
+
+    The file for the web app comes first, so that a problem with the email never makes the web app old.
+    """
     now = datetime.now(UTC)
-    store = BucketStore(_client("s3"))
-    postings = [job.posting for job in open_jobs(load_boards(), store)]
+    store = BucketStore(client("s3"))
+    jobs = open_jobs(load_boards(), store)
+    store.save_jobs(export(jobs, None, now))
+    postings = [job.posting for job in jobs]
     software = [posting for posting in postings if is_software(posting)]
     today = now.astimezone(ZoneInfo(os.environ["TIME_ZONE"])).date()
     count = send_new(
-        match_all(software, store.profile(), today),
-        TableSentLog(boto3.resource("dynamodb").Table(os.environ["TABLE"])),
-        SesMailer(_client("sesv2"), os.environ["EMAIL"]),
+        match_all(software, People(table()).profile(OWNER), today),
+        TableSentLog(table()),
+        SesMailer(client("sesv2"), os.environ["EMAIL"]),
         now,
     )
-    _log(open=len(postings), software=len(software), sent=count)
+    log(open=len(postings), software=len(software), sent=count)
 
 
 class BucketStore:
@@ -135,9 +142,14 @@ class BucketStore:
             ContentType="application/json",
         )
 
-    def profile(self) -> Profile | None:
-        text = self._read("profile.json")
-        return load_profile(text) if text else None
+    def save_jobs(self, content: str) -> None:
+        self._client.put_object(
+            Bucket=self._bucket,
+            Key=JOBS_KEY,
+            Body=gzip.compress(content.encode()),
+            ContentType="application/json",
+            ContentEncoding="gzip",
+        )
 
     def _read(self, key: str) -> str | None:
         try:
@@ -175,7 +187,7 @@ class TableSentLog:
             self._table.delete_item(Key=self._key(job))
 
     def _key(self, job: str) -> dict[str, str]:
-        return {"pk": OWNER, "sk": f"SENT#{job}"}
+        return {"pk": key(OWNER), "sk": f"SENT#{job}"}
 
 
 class SesMailer:
@@ -208,12 +220,16 @@ class SesMailer:
 
 
 @cache
-def _client(name: Any) -> Any:
+def client(name: Any) -> Any:
     """Kept between runs, because connecting takes longer than the work."""
     # Trying again after a lost answer could send the same email twice.
     attempts = 1 if name == "sesv2" else 4
     return boto3.client(name, config=Config(retries={"total_max_attempts": attempts, "mode": "standard"}))
 
 
-def _log(**values: object) -> None:
+def table() -> Table:
+    return boto3.resource("dynamodb").Table(os.environ["TABLE"])
+
+
+def log(**values: object) -> None:
     print(json.dumps(values, ensure_ascii=False))

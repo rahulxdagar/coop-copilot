@@ -1,15 +1,14 @@
 """Runs the three functions against moto, which imitates the AWS services in memory."""
 
+import gzip
 import json
 import os
-from collections.abc import Iterator
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 from typing import Any, Final
 
 import boto3
 import pytest
-from moto import mock_aws
 from moto.ses.models import ses_backends
 
 from coop import aws, collect
@@ -17,6 +16,7 @@ from coop.boards import BoardResult, parse_board
 from coop.digest import NotSent
 from coop.http import FetchError
 from coop.models import Board, Source
+from coop.people import OWNER, People
 
 SAMPLE = Path(__file__).parent / "samples" / "greenhouse.json"
 REGION: Final = "ca-central-1"
@@ -24,42 +24,7 @@ EMAIL = "me@example.com"
 BOARD = Board(Source.GREENHOUSE, "example inc", "Example")
 RUN = {"run": "2026-12-29T15:00:00Z"}
 
-
-@pytest.fixture(autouse=True)
-def cloud(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
-    for name in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"):
-        monkeypatch.setenv(name, "testing")
-    monkeypatch.setenv("AWS_DEFAULT_REGION", REGION)
-    monkeypatch.setattr("time.sleep", lambda _: None)
-    aws._client.cache_clear()
-    with mock_aws():
-        bucket, table = "coop-test", "coop-test"
-        boto3.client("s3").create_bucket(
-            Bucket=bucket, CreateBucketConfiguration={"LocationConstraint": REGION}
-        )
-        boto3.client("dynamodb").create_table(
-            TableName=table,
-            KeySchema=[
-                {"AttributeName": "pk", "KeyType": "HASH"},
-                {"AttributeName": "sk", "KeyType": "RANGE"},
-            ],
-            AttributeDefinitions=[
-                {"AttributeName": "pk", "AttributeType": "S"},
-                {"AttributeName": "sk", "AttributeType": "S"},
-            ],
-            BillingMode="PAY_PER_REQUEST",
-        )
-        queue = boto3.client("sqs").create_queue(
-            QueueName="boards.fifo",
-            Attributes={"FifoQueue": "true", "ContentBasedDeduplication": "true"},
-        )
-        monkeypatch.setenv("BUCKET", bucket)
-        monkeypatch.setenv("TABLE", table)
-        monkeypatch.setenv("QUEUE_URL", queue["QueueUrl"])
-        monkeypatch.setenv("EMAIL", EMAIL)
-        monkeypatch.setenv("TIME_ZONE", "America/Toronto")
-        yield
-    aws._client.cache_clear()
+pytestmark = pytest.mark.usefixtures("services")
 
 
 @pytest.fixture
@@ -95,8 +60,12 @@ def receive() -> dict[str, Any]:
     }
 
 
+def bucket_file(name: str) -> bytes:
+    return boto3.client("s3").get_object(Bucket="coop-test", Key=name)["Body"].read()
+
+
 def saved(name: str) -> str:
-    return boto3.client("s3").get_object(Bucket="coop-test", Key=name)["Body"].read().decode()
+    return bucket_file(name).decode()
 
 
 def test_every_board_gets_one_message_and_each_service_is_a_group() -> None:
@@ -163,7 +132,7 @@ def test_a_board_that_fails_goes_back_to_the_queue(
     event = receive()
 
     delays: list[int] = []
-    queue = aws._client("sqs")
+    queue = aws.client("sqs")
     monkeypatch.setattr(
         queue, "change_message_visibility", lambda **call: delays.append(call["VisibilityTimeout"])
     )
@@ -188,11 +157,38 @@ def test_an_email_that_was_refused_is_sent_later_and_the_log_stays_private(
     assert len(sent()) == 1
 
 
-@pytest.mark.usefixtures("board")
-def test_the_profile_in_the_bucket_is_used() -> None:
+def test_the_email_uses_the_profile_and_the_web_app_gets_every_job(monkeypatch: pytest.MonkeyPatch) -> None:
+    words = "Candidates must be Canadian citizens or permanent residents."
+    postings = tuple(replace(one, text=words) for one in parse_board(BOARD, SAMPLE.read_bytes()))
+    monkeypatch.setattr(collect, "fetch_board", lambda *_: BoardResult(postings=postings, etag=None))
+    monkeypatch.setattr(aws, "load_boards", lambda: (BOARD,))
     verify_address()
-    example = json.loads((Path(__file__).parents[1] / "profile.example.json").read_text())
-    boto3.client("s3").put_object(Bucket="coop-test", Key="profile.json", Body=json.dumps(example))
-    profile = aws.BucketStore(boto3.client("s3")).profile()
-    assert profile
-    assert profile.school == example["school"]
+    profile = {
+        "degree": "master",
+        "graduation": {"year": 2028, "month": 4},
+        "school": "Example University",
+        "years_of_experience": 2,
+        "wanted_months": {"minimum": 4, "maximum": 8},
+        "citizen_or_permanent_resident": False,
+    }
+    People(aws.table()).save_profile(OWNER, profile)
+    aws.dispatch(RUN, None)
+    aws.work(receive(), None)
+    aws.digest({}, None)
+    (email,) = sent()
+    assert "1 with a conflict" in email.subject
+
+    file = json.loads(gzip.decompress(bucket_file(aws.JOBS_KEY)))
+    (job,) = file["jobs"]
+    assert job["facts"]["work_authorization"]["quotes"] == [words]
+    assert file["profile"] is None
+    assert not file["sample"]
+
+
+@pytest.mark.usefixtures("board")
+def test_a_problem_with_the_email_does_not_make_the_web_app_old() -> None:
+    aws.dispatch(RUN, None)
+    aws.work(receive(), None)
+    with pytest.raises(NotSent):
+        aws.digest({}, None)  # The address is not verified yet.
+    assert json.loads(gzip.decompress(bucket_file(aws.JOBS_KEY)))["jobs"]

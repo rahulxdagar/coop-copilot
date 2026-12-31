@@ -11,7 +11,7 @@ coop = "coop.cli:main"
 [dependency-groups]
 dev = [
     "boto3[crt]>=1.45.10",
-    "moto[cloudformation,dynamodb,s3,ses,sqs,sts]>=5.2.7",
+    "moto[cloudformation,cognitoidp,dynamodb,s3,ses,sqs,sts]>=5.2.7",
     "mypy",
     "pytest",
     "ruff",

@@ -377,7 +377,7 @@ source = { editable = "." }
 [package.dev-dependencies]
 dev = [
     { name = "boto3", extra = ["crt"] },
-    { name = "moto", extra = ["cloudformation", "dynamodb", "s3"] },
+    { name = "moto", extra = ["cloudformation", "cognitoidp", "dynamodb", "s3"] },
     { name = "mypy" },
     { name = "pytest" },
     { name = "ruff" },
@@ -389,7 +389,7 @@ dev = [
 [package.metadata.requires-dev]
 dev = [
     { name = "boto3", extras = ["crt"], specifier = ">=1.45.10" },
-    { name = "moto", extras = ["cloudformation", "dynamodb", "s3", "ses", "sqs", "sts"], specifier = ">=5.2.7" },
+    { name = "moto", extras = ["cloudformation", "cognitoidp", "dynamodb", "s3", "ses", "sqs", "sts"], specifier = ">=5.2.7" },
     { name = "mypy" },
     { name = "pytest" },
     { name = "ruff" },
@@ -811,6 +811,9 @@ cloudformation = [
     { name = "py-partiql-parser" },
     { name = "pyparsing" },
     { name = "pyyaml" },
+]
+cognitoidp = [
+    { name = "joserfc" },
 ]
 dynamodb = [
     { name = "docker" },

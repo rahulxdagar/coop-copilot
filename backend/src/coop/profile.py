@@ -9,6 +9,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import date
 from enum import StrEnum
+from typing import Any
 
 from coop.dates import SEASON_MONTHS
 from coop.facts import (
@@ -59,6 +60,41 @@ def load_profile(text: str) -> Profile:
         years_of_experience=data["years_of_experience"],
         wanted_months=Months(shortest, longest),
         citizen_or_permanent_resident=data["citizen_or_permanent_resident"],
+    )
+
+
+def profile_from_json(data: Any) -> Profile:
+    """Reads the form that the web app uses. It comes from a browser, so everything in it is checked."""
+
+    def number(value: object, least: int, most: int, name: str) -> int:
+        if type(value) is not int or not least <= value <= most:
+            raise ValueError(f"{name} is not a number from {least} to {most}")
+        return value
+
+    def part(value: object, name: str) -> dict[str, Any]:
+        if not isinstance(value, dict):
+            raise ValueError(f"{name} is missing")
+        return value
+
+    data = part(data, "it")
+    if data.get("degree") not in ("bachelor", "master", "phd"):
+        raise ValueError("degree is unknown")
+    if not isinstance(school := data.get("school"), str) or len(school) > 200:
+        raise ValueError("school is not a short text")
+    if not isinstance(resident := data.get("citizen_or_permanent_resident"), bool):
+        raise ValueError("citizen_or_permanent_resident is not true or false")
+    graduation, months = part(data.get("graduation"), "graduation"), part(data.get("wanted_months"), "months")
+    shortest = number(months.get("minimum"), 1, 60, "the shortest term")
+    return Profile(
+        degree=Degree(data["degree"]),
+        graduation=YearMonth(
+            number(graduation.get("year"), 2000, 2100, "the year"),
+            number(graduation.get("month"), 1, 12, "the month"),
+        ),
+        school=school,
+        years_of_experience=number(data.get("years_of_experience"), 0, 80, "experience"),
+        wanted_months=Months(shortest, number(months.get("maximum"), shortest, 60, "the longest term")),
+        citizen_or_permanent_resident=resident,
     )
 
 
