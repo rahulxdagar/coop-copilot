@@ -1,7 +1,7 @@
 """Looks after what this app has on AWS. Sign in first, with `aws login`. See docs/deploy.md.
 
 profile  sends .local/profile.json, so that the emails and the web app know what to look for
-start    checks every board now, without waiting for the next hour
+start    checks the boards now, without waiting for the next hour (Freehire only if the UTC hour divides by 3)
 site     builds the web app and puts it online
 login    makes your login for the web app: cloud.py login you@example.com
 copy     saves everything to a folder on this computer
@@ -75,7 +75,7 @@ def start(now: datetime) -> None:
     answer = _client("lambda").invoke(FunctionName=name, Payload=event.encode())
     if "FunctionError" in answer:
         raise SystemExit(f"The function crashed: {answer['Payload'].read().decode()}")
-    print("Every board is on the queue. The email with new jobs comes at 27 minutes past the hour.")
+    print("The boards are on the queue. The email with new jobs comes at 27 minutes past the hour.")
 
 
 def send_site(folder: Path) -> None:

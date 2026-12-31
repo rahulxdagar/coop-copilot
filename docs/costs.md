@@ -15,7 +15,7 @@ day and saves 100 changes a day.
 | S3, storage | under 0.1 GB | | $0.025 per GB | $0.00 |
 | SES | about 100 emails | | $0.10 per 1,000 | $0.01 |
 | SQS | about 855,000 requests, mostly Lambda asking for messages | 1,000,000 | $0.50 per million | $0 |
-| Lambda, time | under 100,000 GB-seconds (a check that downloads all 90 boards takes 80, a normal one 33; estimated: the email 20 and Freehire 60) | 400,000 | $0.0000133 each | $0 |
+| Lambda, time | under 80,000 GB-seconds (a check that downloads everything takes 68, a normal one 33, Freehire 39, the email 18) | 400,000 | $0.0000133 each | $0 |
 | Lambda, calls | about 75,000 | 1,000,000 | $0.20 per million | $0 |
 | DynamoDB | 15 reads and 10 writes a second, under 1 GB | 25 and 25, 25 GB | | $0 |
 | Scheduler | 1,488 | 14,000,000 | $1.10 per million | $0 |
@@ -27,7 +27,7 @@ day and saves 100 changes a day.
 | SNS | an email when something breaks | 1,000 | $2.00 per 100,000 | $0 |
 | Budgets, CloudFormation, IAM | | all | | $0 |
 
-The lists were added on 31 December 2026 and are not on AWS yet, so their numbers are estimates. Freehire is free for one
+The lists run on AWS since 31 December 2026, and the times above were measured on that day. Freehire is free for one
 person's own job search, see [boards.md](boards.md).
 
 ## What could make it expensive

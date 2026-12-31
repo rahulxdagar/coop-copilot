@@ -120,8 +120,8 @@ that login before a fourth function answers. Your profile and your tracker are i
 profile.
 
 It is written in AWS CDK, in one Canadian region, for [about $0.45 a month](docs/costs.md) (calculated, not measured yet).
-The first check of the 90 boards on AWS took 71 seconds, and the functions used at most 163 of their 512 MB. The lists
-are not on AWS yet.
+The first check of all boards and lists on AWS took 81 seconds, and reading the 2,900 jobs takes the email function 18
+seconds.
 
 - [How to deploy it, and how to take it down again](docs/deploy.md)
 - [The full design, data model and risks](docs/plan.md)
