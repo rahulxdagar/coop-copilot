@@ -14,9 +14,13 @@ experience". Co-op Copilot checks the pages every hour and points at that line.
 
 ## What works today
 
-**It finds software, data and AI jobs.** On 31 December 2026 it checked [90 company boards](docs/boards.md) in 30 seconds
-and read about 6,900 postings. 146 were open student jobs in Canada, and 105 of those were about software, data or AI.
-Only these are shown.
+**It finds software, data and AI jobs.** It reads [90 company boards and three lists](docs/boards.md). On 31 December 2026
+they had 2,930 open student jobs in Canada, and 839 different ones were about software, data or AI. Only these are shown.
+A job that is in several places is shown once.
+
+**It puts the jobs that fit you first.** It compares the skills that a posting names with yours, and tells you which of your
+resumes to send. In a test with 233 jobs that a language model had judged before, 75 of the 78 "strong fits" were judged
+strong or good. [How the fit works](docs/fit.md).
 
 **It reads the requirements and shows what speaks against you**, with the words from the posting:
 
@@ -37,9 +41,9 @@ email goes out. If something breaks in between, a job can be missed, and the log
 twice. A job that is posted under two ids counts as one.
 
 **It shows the jobs in a web app.** Your profile is one sentence with blanks. Change an answer, and every job is
-checked again on the spot: tiles on the wall flip, and jobs move between "nothing against you" and "the wording rules
-you out". Open a job to see each requirement, and press one to jump to the marked words in the posting. It fits a
-phone screen, and works with only a keyboard.
+checked again on the spot: tiles on the wall flip, and jobs move between "strong fit" and "the wording rules you out".
+Open a job to see each requirement, and press one to jump to the marked words in the posting. Press a skill that a
+posting names to add it to yours. It fits a phone screen, and works with only a keyboard.
 
 **It keeps track of your applications.** Star a job and it goes to a board with five stages: saved, applied, interview,
 offer and closed. The page starts with what to do today: a deadline, a follow-up, an interview. Drag a job to its next
@@ -75,7 +79,7 @@ You also need [uv](https://docs.astral.sh/uv/), which installs the right Python 
 cd backend
 uv run coop poll                                             # check every board
 mkdir -p .local && cp profile.example.json .local/profile.json   # then edit it
-uv run coop jobs                                             # software jobs, conflicts last
+uv run coop jobs                                             # best fit first, conflicts last
 uv run coop jobs --all                                       # every student job
 uv run coop digest                                           # write the email with new software jobs
 uv run coop export                                           # one file with all jobs, for the web app
@@ -98,8 +102,9 @@ made-up jobs.
 
 - **Unknown is an answer.** Every extracted requirement carries the exact words it came from. If those words are not
   in the posting, the app shows "unknown", not a guess.
-- **Public job board APIs only.** Greenhouse, Lever, Ashby, Recruitee and Workable publish APIs for this. No scraping of
-  LinkedIn or Indeed, and no pages behind a login.
+- **Public addresses only.** Greenhouse, Lever, Ashby, Recruitee and Workable publish APIs for this. So does Freehire, which
+  is free only for your own job search. Two more lists are files on GitHub. No scraping of LinkedIn or Indeed, and no
+  pages behind a login.
 - **Polite polling.** One request at a time per service, and unchanged boards are not downloaded again.
 - **An outage is not a closed job.** A job counts as closed only after it is missing twice in a row.
 - **No auto-apply.**
@@ -115,7 +120,8 @@ that login before a fourth function answers. Your profile and your tracker are i
 profile.
 
 It is written in AWS CDK, in one Canadian region, for [about $0.45 a month](docs/costs.md) (calculated, not measured yet).
-The first check of all 90 boards on AWS took 71 seconds, and the functions used at most 163 of their 512 MB.
+The first check of the 90 boards on AWS took 71 seconds, and the functions used at most 163 of their 512 MB. The lists
+are not on AWS yet.
 
 - [How to deploy it, and how to take it down again](docs/deploy.md)
 - [The full design, data model and risks](docs/plan.md)

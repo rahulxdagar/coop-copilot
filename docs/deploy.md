@@ -73,8 +73,8 @@ uv run python scripts/cloud.py profile
 uv run python scripts/cloud.py start
 ```
 
-At 27 minutes past the hour, an email with all open software jobs should arrive. After that there is one only when there
-are new jobs.
+At 27 minutes past the hour, an email with the 40 open jobs that fit best should arrive, and the number of the others. After
+that there is one only when there are new jobs.
 
 **Look in the spam folder.** The email says it is from you, but Amazon sent it, and mail services distrust that. In Gmail,
 make a filter for the subject `co-op` from your own address, with "Never send it to Spam".

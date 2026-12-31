@@ -1,6 +1,7 @@
-# How the 90 company boards were chosen
+# Where the jobs come from
 
-No board name is a guess. Every one comes from a link that somebody posted, and was then called to see if it works.
+90 company boards, and three lists that also know companies without such a board. No board name is a guess. Every one
+comes from a link that somebody posted, and was then called to see if it works.
 
 ## The first 40, on 29 December 2026
 
@@ -35,9 +36,41 @@ in any season, so older lists, and a list from an earlier project, were read as 
    in tech, and boards that never had a student job on any of the lists.
 
 Not possible: **SmartRecruiters** tells programs to stay away in its `robots.txt`. **Workday** and **BambooHR** have no
-public address that they document. That leaves out most banks and telecom companies.
+public address that they document. That leaves out most banks and telecom companies, so the lists below fill that gap.
 
-## Measured on 31 December 2026
+## Three lists, on 31 December 2026
+
+| List | What it has | How it is read |
+| --- | --- | --- |
+| [Freehire](https://freehire.me) | Student jobs from many career sites, with the full text | Its public API, every three hours, about 35 pages. Jobs that it has from LinkedIn and Indeed are left out |
+| [SimplifyJobs](https://github.com/SimplifyJobs/Summer2027-Internships) | Title, company, city, season and degree | One file on GitHub, every hour |
+| [vanshb03](https://github.com/vanshb03/Summer2027-Internships) | Title, company, city and season | One file on GitHub, every hour |
+
+**Freehire is free only for your own job search**, or for a tool that you run for yourself. That is what this app is. Before
+anybody else gets a login, Freehire has to come out, or needs a paid plan. The public demo has only made-up jobs, and
+nothing from the lists.
+
+**Most jobs are in several places, and the app shows each one once.** The company's own board is the best copy, then
+Freehire, then the lists on GitHub. Two copies are the same job if they have the same number in their link, or the same
+company, title, length and city, or the same title, length, city and beginning of the text. A company can look for two
+people with one title, so jobs on one company's own board are never merged that way.
+
+**From GitHub, only the title is known.** Such a job always says "Only the title was read, so open the posting", and is
+never "clear" or a strong fit. The season and the degrees come from the list. In a check of 79 jobs that were also there
+with a full text, the degrees agreed in 76.
+
+On that day the boards and lists had 2,930 open student jobs in Canada, and 839 different ones about software, data or AI:
+
+| Best copy | Jobs |
+| --- | ---: |
+| Company board | 105 |
+| Freehire, with the full text | 454 |
+| GitHub, title only | 280 |
+
+304 of the 839 were found in more than one place. Some doubles remain, when the company or the title is written in two
+ways.
+
+## The company boards, measured on 31 December 2026
 
 "Student job" means an internship or co-op, by title or by the type the company gave it. Of the open ones, 105 are about
 software, data or AI, and the app shows only those.
@@ -139,9 +172,11 @@ software, data or AI, and the app shows only those.
 ## Things to know
 
 - **Late December is between hiring seasons.** The survey should be repeated in the new year.
-- **Huawei Canada has about half of the software jobs.** It says "immediate opening" in nearly every posting, all year.
-- **Many large employers in Canada use other systems**, such as Workday, so this list adds to a normal job search and
-  does not replace it.
+- **Huawei Canada has about half of the software jobs on the company boards.** It says "immediate opening" in
+  nearly every posting, all year.
+- **Many large employers in Canada use other systems**, such as Workday. The lists know many of their jobs, but not all, so
+  this adds to a normal job search and does not replace it.
+- **The two lists on GitHub are for one summer.** Their names have the year, so they need new names for 2028.
 - **Some boards last one season.** Astera Labs puts the year in the name (`asteraearlycareer2027`), so it will need a
   new name for 2028.
 

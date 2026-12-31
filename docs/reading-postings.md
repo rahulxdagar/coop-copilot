@@ -55,6 +55,8 @@ A job has to show that it is about one of these. The title counts first, so "Bus
 "Mechanical Engineering Intern" are out. When a title such as "Research Intern" does not say it, the text must name at
 least three tools or subjects, such as Python, SQL and machine learning.
 
+Which of these jobs fit you best is a separate question: see [fit.md](fit.md).
+
 ## Measured on 29 December 2026
 
 The rules were written against the 70 open jobs on the 40 boards. Then they were run on 95 student postings from 36
@@ -79,10 +81,18 @@ That was with the first nine facts. The rules have changed a lot since, so the 8
   requirements in every job with "nothing against you". The mistakes that this showed are fixed. There is no new accuracy
   number, because the same postings were used to improve the rules.
 
+The same day the app got 839 jobs instead of 105, see [boards.md](boards.md). The jobs that were ruled out, and the
+warnings, were read again next to their sentences. That showed more mistakes, such as "international" read as "intern", or
+the age of the company read as years of experience. Each one was fixed, with a test made from the real sentence.
+
 A set of postings labelled by hand, with precision and recall, is planned for Phase 3.
 
 ## Known limits
 
 - A requirement in unusual words is missed, and then shows as "unknown". Always read the posting before applying.
 - "Final year" and "penultimate year" only give a "check". "3rd or 4th year students" and minimum grades are not read.
+- **Some jobs have no text**, only a title from a list. Then everything except the season and the degree is "unknown", and the
+  first thing to check is the posting itself.
+- A range of experience such as "1 to 2 years" is only a "check" if you have more. A plain limit, such as "at most 2 years",
+  is a conflict.
 - When a job offers two sets of dates, the start is "unclear" and only the first length is used.

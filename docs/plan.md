@@ -27,8 +27,8 @@ EventBridge Scheduler (every hour at :07)
                                  3. compare, and write back only if something changed
                             -> after 3 failures: dead-letter queue -> alarm
 EventBridge Scheduler (every hour at :27)
-  -> Digest function -> reads all companies from S3, writes one file with all jobs for the web app
-                     -> reads the profile from DynamoDB, applies the rules
+  -> Digest function -> reads all companies from S3, merges doubles, writes one file with all jobs for the web app
+                     -> reads the profile from DynamoDB, applies the rules, puts the best fit first
                      -> claims each new job in DynamoDB -> SES email
 CloudWatch alarms -> SNS email. The budget is a stack of its own, deployed first.
 ```
@@ -48,7 +48,8 @@ Phases 3 and 4: Titan embeddings -> S3 Vectors; Nova Lite writes answers from re
 
 - **Jobs live in S3, one small file per company, and not in DynamoDB.** The first plan had a `jobs` table. Then the first
   real run found 70 open jobs, which the email function reads in under a second. A table with an index would add cost and
-  code and answer no question that the files cannot. It comes back when there are thousands of jobs or many users.
+  code and answer no question that the files cannot. With the lists there are about 2,900 open jobs, and reading them takes
+  3 seconds on a laptop, so the files still do. A table comes back when there are many users.
 - **One queue message per company, one group per job service.** The queue gives out one message per group at a time, so
   each service gets one request at a time, as promised. The price: a board that fails holds up the others of its service
   for up to three tries.
@@ -120,7 +121,8 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
 | Risk | Plan |
 | --- | --- |
 | New accounts are sometimes refused Bedrock access (forum reports, not AWS docs) | Rules work without AI. Test Nova on day one, then open a free account support case |
-| Few Canadian internships on these boards. A 5-board probe found 2,119 postings, 60 intern/co-op by title, 4 in Canada | Choose the boards by measured Canadian intern postings, 90 so far. Many large employers use other systems, so this adds to other searches and does not replace them |
+| Few Canadian internships on these boards. A 5-board probe found 2,119 postings, 60 intern/co-op by title, 4 in Canada | Choose the boards by measured Canadian intern postings, 90 so far, and add three lists that also know the large employers, see [boards.md](boards.md). It still adds to other searches and does not replace them |
+| Freehire has more than half of the jobs, and is free for one's own search only | The company boards work without it. Take it out, or pay for a plan, before a second person gets a login |
 | Free plan service list: AWS publishes one for the "new" sign-up only. It does not name S3 Vectors separately | Confirm each service on the first small deployment |
 | Account closes after six months | Local demo mode, data export and teardown are built in Phase 1 |
 | SES sandbox: verified addresses only, 200 emails a day. Mail may land in spam | One digest per run, and a mail filter |
@@ -141,6 +143,9 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
    made-up jobs. ~~Export~~ Done, AWS writes the same file every hour
 7. ~~CDK stacks and tests, CI, copy and teardown command~~ Done, see [deploy.md](deploy.md)
 8. ~~Account setup, budget alerts, then the first deployment after approval~~ Done on 2026-12-30
+
+On 2026-12-31 the app got three more lists of jobs and an order by skills, see [fit.md](fit.md). It is the simple start of
+Phase 3: names of skills, no resume text and no model.
 
 The job feed and the application tracker of Phase 2 were built early, on 2026-12-29. They double as the demo mode.
 
@@ -164,7 +169,8 @@ Bold poster headlines, flat colour bands, square corners and thick lines, inspir
 - **Three colours carry meaning.** Blue: nothing speaks against you. Yellow: look here, the words of the posting or a
   date that is close. Red: the words
   rule you out. Red also always comes with a strike, a sign or a sentence, for people who cannot tell the colours apart.
-- **One job is one square tile**, on the wall and in the list.
+- **One job is one square tile**, on the wall and in the list. The wall has the best 60, and a phone shows 35 of them.
+- **The list starts with 20 jobs in each group.** All of them at once made every change of an answer slow.
 - **Motion shows what changed**: a tile flips when its verdict changes, and a job slides to its new group. People who ask
   their device for less motion get none.
 - **Checked on 2026-12-29** with axe-core 4: no violations on the feed, an open posting, a filtered feed, the keyboard
