@@ -13,6 +13,9 @@ class Source(StrEnum):
     ASHBY = "ashby"
     RECRUITEE = "recruitee"
     WORKABLE = "workable"
+    # These two list the jobs of many companies.
+    FREEHIRE = "freehire"
+    GITHUB = "github"
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,6 +43,12 @@ class Posting:
     published_at: datetime | None = None
     deadline: date | None = None
     """The last day to apply, if the board has a field for it. Most boards do not."""
+    terms: tuple[str, ...] = ()
+    """When it starts, such as "Summer 2027", if a list of jobs has a field for it."""
+    degrees: tuple[str, ...] = ()
+    """For whom it is, such as "Master's", if a list has a field for it."""
+    origin: str | None = None
+    """What a list says about where it found the job. Only used to notice the same job in two places."""
 
     @property
     def key(self) -> str:
@@ -62,10 +71,12 @@ class Posting:
         ]
         if self.deadline:
             content.append(self.deadline.isoformat())
+        content += [*self.terms, *self.degrees]
         return hashlib.sha256(json.dumps(content, ensure_ascii=False).encode()).hexdigest()
 
     @property
     def fingerprint(self) -> str:
         """The same for one job posted twice under different ids, for example once per city."""
-        content = [self.company, self.title.casefold(), self.text]
+        # Without a text, two jobs with the same title can only be told apart by their links.
+        content = [self.company, self.title.casefold(), self.text or self.url]
         return hashlib.sha256(json.dumps(content, ensure_ascii=False).encode()).hexdigest()

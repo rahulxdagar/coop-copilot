@@ -1,13 +1,14 @@
 """The samples are real answers from the end of December 2026, cut to two short postings each."""
 
 import json
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
 
-from coop.boards import board_url, parse_board
-from coop.http import FetchError
+from coop import http
+from coop.boards import board_url, fetch_board, parse_board
+from coop.http import FetchError, Response
 from coop.models import Board, Posting, Source
 
 SAMPLES = Path(__file__).parent / "samples"
@@ -85,6 +86,67 @@ def test_workable_posting() -> None:
     assert canada.published_at is not None
     assert canada.published_at.date() == date(2026, 11, 4)
     assert usa.locations == ("Mountain View, California, United States",)
+
+
+def test_freehire_posting() -> None:
+    first, second = parse(Source.FREEHIRE)
+    assert first.key == "JOB#freehire#ca#software-developer-intern-devops-may-2027-12-months-soti-2s6yk2mr"
+    assert (first.company, second.company) == ("SOTI", "soti")  # From "soti.wd3.myworkdayjobs.com/...".
+    assert first.locations == ("Mississauga, Canada – Meadowvale Office (HQ)",)
+    assert first.url.startswith("https://freehire.me/api/v1/go/")
+    assert first.employment_type is None
+    assert first.origin is not None
+    assert first.origin.endswith("_R10826-1")
+    lines = first.text.split("\n")
+    assert "Start Date: May 2027" in lines  # It was "*Start Date: May 2027*".
+    assert "* Basic knowledge of Software Development Life Cycle concepts" in lines
+    assert not any(line.startswith("---") for line in lines)
+
+
+def test_freehire_reads_every_page_and_a_job_on_two_pages_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    [first, second] = json.loads((SAMPLES / "freehire.json").read_text())["data"]
+    pages = [[first] * 100, [first, second]]
+    asked: list[str] = []
+
+    def get(url: str) -> Response:
+        asked.append(url)
+        body = {"data": pages[len(asked) - 1], "meta": {"total": 102}}
+        return Response(json.dumps(body).encode(), None)
+
+    monkeypatch.setattr(http, "get", get)
+    monkeypatch.setattr("time.sleep", lambda _: None)
+    result = fetch_board(Board(Source.FREEHIRE, "seniority=intern", "Freehire"))
+    assert result.postings is not None
+    assert len(result.postings) == 2
+    assert [url.split("&", 2)[-1] for url in asked] == [
+        "seniority=intern&limit=100&offset=0",
+        "seniority=intern&limit=100&offset=100",
+    ]
+
+
+def github(
+    *jobs: dict[str, object], name: str = "SimplifyJobs/Summer2027-Internships"
+) -> tuple[Posting, ...]:
+    return parse_board(Board(Source.GITHUB, name, "SimplifyJobs"), json.dumps(jobs).encode())
+
+
+def test_github_lists() -> None:
+    simplify, vansh = github(*json.loads((SAMPLES / "github.json").read_text()))
+    assert (simplify.company, simplify.title) == ("NVIDIA", "Software Engineering Intern")
+    assert simplify.locations == ("Canada", "Santa Clara, CA")
+    assert simplify.terms == ("Summer 2027",)
+    assert simplify.degrees == ("Bachelor's", "Master's", "PhD")
+    assert (simplify.text, simplify.employment_type) == ("", "internship")
+    assert vansh.terms == ("Summer 2027",)  # It only says "Summer". The year is in the name of the list.
+    assert vansh.degrees == ()
+
+
+def test_closed_and_forgotten_jobs_of_a_list_are_left_out() -> None:
+    job = json.loads((SAMPLES / "github.json").read_text())[0]
+    forgotten = datetime(2025, 8, 19, tzinfo=UTC).timestamp()
+    assert (
+        github(job | {"active": False}, job | {"is_visible": False}, job | {"date_posted": forgotten}) == ()
+    )
 
 
 def test_unlisted_ashby_posting_is_left_out() -> None:

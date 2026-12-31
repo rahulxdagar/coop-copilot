@@ -1,8 +1,12 @@
-"""Reads the public job board APIs of Greenhouse, Lever, Ashby, Recruitee and Workable."""
+"""Reads the public job board APIs of Greenhouse, Lever, Ashby, Recruitee and Workable.
+
+And two kinds of lists with the jobs of many companies: Freehire, and lists that students keep on GitHub.
+"""
 
 import html
 import json
 import re
+import time
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
@@ -23,9 +27,18 @@ _URLS = {
     Source.ASHBY: "https://api.ashbyhq.com/posting-api/job-board/{}",
     Source.RECRUITEE: "https://{}.recruitee.com/api/offers/",
     Source.WORKABLE: "https://www.workable.com/api/accounts/{}?details=true",
+    Source.FREEHIRE: "https://freehire.me/api/v1/agent/jobs/search?countries=ca&description_format=text&{}",
+    Source.GITHUB: "https://raw.githubusercontent.com/{}/dev/.github/scripts/listings.json",
 }
-# Under which name each service lists the jobs. Lever sends the list alone.
-_LISTS = {Source.RECRUITEE: "offers"}
+# Under which name each service lists the jobs. Some send the list alone.
+_LISTS = {Source.RECRUITEE: "offers", Source.FREEHIRE: "data"}
+_ONLY_A_LIST = (Source.LEVER, Source.GITHUB)
+
+_PAGE = 100
+"""The most jobs that Freehire sends at once."""
+_MOST_PAGES = 60
+_PAGE_PAUSE = 0.6
+"""Freehire allows two pages a second."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,14 +49,32 @@ class BoardResult:
 
 
 def board_url(board: Board) -> str:
-    return _URLS[board.source].format(quote(board.token, safe=""))
+    # The tokens of these two are part of an address already. They come from companies.json, not from outside.
+    safe = {Source.FREEHIRE: "=&,", Source.GITHUB: "/"}.get(board.source, "")
+    return _URLS[board.source].format(quote(board.token, safe=safe))
 
 
 def fetch_board(board: Board, etag: str | None = None) -> BoardResult:
+    if board.source is Source.FREEHIRE:
+        return BoardResult(postings=_all_pages(board), etag=None)
     response = http.get(board_url(board), etag)
     if response.body is None:
         return BoardResult(postings=None, etag=response.etag)
     return BoardResult(postings=parse_board(board, response.body), etag=response.etag)
+
+
+def _all_pages(board: Board) -> tuple[Posting, ...]:
+    """If one page fails, the whole check fails. Otherwise its jobs would look closed."""
+    found: dict[str, Posting] = {}
+    for page in range(_MOST_PAGES):
+        if page:
+            time.sleep(_PAGE_PAUSE)
+        body = http.get(f"{board_url(board)}&limit={_PAGE}&offset={page * _PAGE}").body or b""
+        # A new job moves the others down, so a job can be on two pages.
+        found |= {posting.id: posting for posting in parse_board(board, body)}
+        if (page + 1) * _PAGE >= json.loads(body)["meta"]["total"]:
+            return tuple(found.values())
+    raise FetchError(f"{board.source} has more than {_MOST_PAGES} pages for {board.token}")
 
 
 def parse_board(board: Board, body: bytes) -> tuple[Posting, ...]:
@@ -53,10 +84,19 @@ def parse_board(board: Board, body: bytes) -> tuple[Posting, ...]:
     """
     try:
         data = json.loads(body)
-        jobs = data if board.source is Source.LEVER else data[_LISTS.get(board.source, "jobs")]
-        return tuple(_PARSERS[board.source](board, job) for job in jobs if job.get("isListed", True))
+        jobs = data if board.source in _ONLY_A_LIST else data[_LISTS.get(board.source, "jobs")]
+        return tuple(_PARSERS[board.source](board, job) for job in jobs if _is_open(board, job))
     except (ValueError, KeyError, TypeError, AttributeError) as error:
         raise FetchError(f"{board.source}/{board.token} sent an unexpected answer: {error!r}") from error
+
+
+def _is_open(board: Board, job: Json) -> bool:
+    """Ashby has isListed, the lists on GitHub have the other fields."""
+    if board.source is Source.GITHUB:
+        # Nobody looks for the summer of 2027 before 2026, so such a job was forgotten in the list.
+        last_year = datetime.fromtimestamp(job["date_posted"], UTC).year < _list_year(board) - 1
+        return bool(job["active"] and job.get("is_visible", True) and not last_year)
+    return bool(job.get("isListed", True))
 
 
 def _greenhouse(board: Board, job: Json) -> Posting:
@@ -157,6 +197,71 @@ def _workable(board: Board, job: Json) -> Posting:
     )
 
 
+# "*Duration:* 4 months". The star of a list has a space after it.
+_BOLD = re.compile(r"\*(?=\S)([^*\n]+)(?<=\S)\*")
+
+
+def _freehire(board: Board, job: Json) -> Posting:
+    """Its label "internship" is left out, because many normal jobs have it too. The title has to say it."""
+    slug = job["public_slug"]
+    only_canada = job.get("countries") == ["ca"]
+    text = _BOLD.sub(r"\1", (job.get("description") or "").replace("**", ""))
+    lines = (_clean(line) for line in text.split("\n"))
+    deadline = job.get("application_deadline")
+    return Posting(
+        source=board.source,
+        # Not the token: several searches can find one job, and it must keep its key.
+        board="ca",
+        id=slug,
+        company=_company_name(_clean(job["company"])),
+        title=_clean(job["title"]),
+        locations=_with_country(_unique([job.get("location") or ""]), "Canada" if only_canada else ""),
+        # Freehire asks to use its own link, which leads to the company.
+        url=job.get("apply_url") or f"https://freehire.me/jobs/{slug}",
+        # Some lines are only dashes, to draw a line.
+        text="\n".join(line for line in lines if re.search(r"\w", line)),
+        department=job.get("category"),
+        published_at=_iso_date(job.get("posted_at")),
+        deadline=date.fromisoformat(deadline[:10]) if deadline else None,
+        origin=f"{job.get('source')}:{job.get('external_id')}",
+    )
+
+
+def _company_name(name: str) -> str:
+    """Some companies are only known by an address: "soti.wd3.myworkdayjobs" or "careers.tdsynnex.com"."""
+    if not re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+){2,}(/.*)?", name):
+        return name
+    first, second, *_ = name.split("/")[0].split(".")
+    return second if first in ("careers", "career", "jobs", "www") else first
+
+
+def _github(board: Board, job: Json) -> Posting:
+    """These lists have no descriptions, only a link. The year is in the name, such as "Summer2027"."""
+    posted = datetime.fromtimestamp(job["date_posted"], UTC)
+    terms = [term for term in job.get("terms") or [] if term != "N/A"]
+    if (season := job.get("season")) in ("Winter", "Spring", "Summer"):
+        terms.append(f"{season} {_list_year(board)}")
+    return Posting(
+        source=board.source,
+        board=board.token,
+        id=job["id"],
+        company=_clean(job["company_name"]),
+        title=_clean(job["title"]),
+        locations=_unique(job.get("locations") or []),
+        url=re.sub(r"^http://", "https://", job["url"]),
+        text="",
+        employment_type="internship",
+        published_at=posted,
+        terms=tuple(terms),
+        degrees=tuple(job.get("degrees") or []),
+    )
+
+
+def _list_year(board: Board) -> int:
+    match = re.search(r"20\d\d", board.token)
+    return int(match[0]) if match else 0
+
+
 def _place(place: Json, *names: str) -> str:
     """Such as "Markham, Ontario, Canada"."""
     parts = (_clean(place.get(name) or "") for name in (*names, "country"))
@@ -169,6 +274,8 @@ _PARSERS: dict[Source, Callable[[Board, Json], Posting]] = {
     Source.ASHBY: _ashby,
     Source.RECRUITEE: _recruitee,
     Source.WORKABLE: _workable,
+    Source.FREEHIRE: _freehire,
+    Source.GITHUB: _github,
 }
 
 

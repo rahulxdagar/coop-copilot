@@ -30,6 +30,8 @@ class Tracked:
     posting: Posting
     first_seen: datetime
     misses: int = 0
+    also: tuple[str, ...] = ()
+    """The keys of the same job in other places, see merge.py. Not saved."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -111,8 +113,10 @@ def _tracked(job: dict[str, Any]) -> Tracked:
                 "source": Source(posting["source"]),
                 "locations": tuple(posting["locations"]),
                 "published_at": datetime.fromisoformat(published) if published else None,
-                # Files from before 2026-12-30 do not have it.
+                # Files from before 2026-12-30 do not have a deadline, and from before 2027 not the last two.
                 "deadline": date.fromisoformat(deadline) if (deadline := posting.get("deadline")) else None,
+                "terms": tuple(posting.get("terms", ())),
+                "degrees": tuple(posting.get("degrees", ())),
             }
         ),
         first_seen=datetime.fromisoformat(job["first_seen"]),
