@@ -1,7 +1,7 @@
 # Putting it on AWS
 
-> **Not done yet.** The code is checked, and the functions ran in Amazon's own Lambda container against imitated
-> services. Nobody has followed this page with a real account so far. Expect to correct it.
+> Followed with a new account on 2026-12-30, up to and including step 5. Step 6 and the removal are tested only against
+> imitated services so far.
 
 You need [Node 24](https://nodejs.org) and [uv](https://docs.astral.sh/uv/). The Free plan lasts six months from the day
 you sign up and cannot be extended, so sign up when you want to start. What it costs: [costs.md](costs.md).
@@ -10,6 +10,8 @@ you sign up and cannot be extended, so sign up when you want to start. What it c
 
 In the browser. AWS asks for an email address, a phone number, an address and a payment card. The Free plan
 [does not charge the card](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html).
+
+AWS checks the card with a hold of $1, which disappears after 3 to 5 days.
 
 1. Open [the sign-up page](https://signin.aws.amazon.com/signup?request_type=register). Its heading must be **Sign up for
    AWS (advanced)**. Ignore its link to "Sign up for AWS (new)", and never run `aws signup`. Both put the account in an
@@ -25,11 +27,11 @@ Never join an AWS organization or turn on Control Tower. Both
 
 The email address you signed up with is the root user, which can do everything. Use it for these steps and then not again.
 
-1. Top right, **Security credentials**: add a passkey or an authenticator app. Make no access keys.
+1. Top right, **Security credentials**, **Assign MFA device**: add a passkey or an authenticator app. Make no access keys.
 2. Top right, **Account**, **IAM user and role access to Billing information**, **Edit**: activate it. Only the root user
    can do this, and without it the new user cannot see the bill.
 3. Open **IAM**, **Users**, **Create user**. Give it access to the console, and attach the policies
-   `AdministratorAccess` and `SignInLocalDevelopmentAccess`.
+   `AdministratorAccess` and `SignInLocalDevelopmentAccess`. Save the sign-in address that the last page shows.
 4. Sign out, sign in as the new user, and add a passkey or an authenticator app to it as well.
 
 ## 3. Sign in on your computer

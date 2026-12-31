@@ -4,10 +4,12 @@ Finding a co-op in Canada as an international student means checking dozens of c
 posting for the one line that rules you out: a graduation date, a work authorization rule, "maximum 3 years of
 experience". Co-op Copilot checks the pages every hour and points at that line.
 
+**[Try the demo](https://rahulxdagar.github.io/coop-copilot/)**, with made-up companies. Nothing to install.
+
 ![The job feed: a profile sentence, a wall of job tiles, and a posting with the words that rule you out](docs/images/feed.png)
 
-> **Status: early.** Everything runs on a laptop. Nothing is deployed yet, so the email is saved to a file and not
-> sent. The companies in the picture are made up.
+> **Status: early.** The hourly check and the email run on AWS since 30 December 2026. The web app with real jobs still
+> runs on a laptop. The companies in the pictures and in the demo are made up.
 
 ## What works today
 
@@ -49,9 +51,10 @@ The check is written twice, in Python for the email and in TypeScript for the br
 to [one shared set of cases](web/src/profile/cases.json). In a one-time comparison on 8,059 real postings with 5
 profiles, they never differed.
 
-## Try the demo
+## Run the demo yourself
 
-You need [Node 24](https://nodejs.org) or later. The demo uses made-up companies, and needs no account and no AWS.
+It is also [online](https://rahulxdagar.github.io/coop-copilot/). To run it on your computer you need
+[Node 24](https://nodejs.org) or later, but no account and no AWS.
 
 ```sh
 cd web
@@ -96,15 +99,15 @@ made-up jobs.
 - **An outage is not a closed job.** A job counts as closed only after it is missing twice in a row.
 - **No auto-apply.**
 
-## How it will run
+## How it runs
 
 Every hour, a schedule starts a Lambda function that puts one message per company on an SQS queue. A second function
 takes them, one at a time for each job service, asks the company's board, and saves what changed to S3. Twenty minutes
 later a third function reads everything and emails the new jobs. DynamoDB makes sure that no job is sent twice.
 
 It is written in AWS CDK, in one Canadian region, for [about $0.20 a month](docs/costs.md) (calculated, not measured yet).
-The functions have run in Amazon's Lambda container against imitated services: two hourly runs, 40 of 40 boards each, one
-email with 44 jobs after the first and none after the second.
+The first check on AWS read all 40 boards in about 25 seconds and sent one email with 44 jobs. The functions used at most
+153 of their 512 MB.
 
 - [How to deploy it, and how to take it down again](docs/deploy.md)
 - [The full design, data model and risks](docs/plan.md)

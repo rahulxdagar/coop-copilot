@@ -16,7 +16,7 @@ for input and 12 times more for output than Nova Lite).
 
 ## Architecture
 
-Phase 1, written and tested, not deployed:
+Phase 1, running since 2026-12-30:
 
 ```
 EventBridge Scheduler (every hour at :07)
@@ -117,7 +117,7 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
 6. ~~Email digest (one entry when a job is posted twice)~~ Done. ~~Local demo mode~~ Done, it is the web app with
    made-up jobs. ~~Export~~ Done for local data. The same file will be filled from AWS once that exists
 7. ~~CDK stacks and tests, CI, copy and teardown command~~ Done, see [deploy.md](deploy.md)
-8. Account setup, budget alerts, then the first deployment after approval
+8. ~~Account setup, budget alerts, then the first deployment after approval~~ Done on 2026-12-30
 
 The job feed and the application tracker of Phase 2 were built early, on 2026-12-29. They double as the demo mode, and
 they need no AWS account, so the six months of the Free plan have not started yet.
