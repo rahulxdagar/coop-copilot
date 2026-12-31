@@ -126,3 +126,5 @@ class Facts:
     """Asks for research papers that you have published already."""
     waiting_list: Fact[bool]
     """There is no job yet. The company collects names for later."""
+    unread: Fact[bool]
+    """The job comes from a list without descriptions, so everything else is from its title."""

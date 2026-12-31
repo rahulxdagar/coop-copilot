@@ -239,6 +239,13 @@
   gap: 6px;
 }
 
+/* Five rows on a phone. */
+@media (max-width: 559px) {
+  .wall-tile:nth-child(n + 36) {
+    display: none;
+  }
+}
+
 .wall-tile {
   padding: 0;
   border: 0;

@@ -49,6 +49,8 @@ export function findFlags(facts: Facts, me: Profile, today: Day): Flag[] {
   const check = (fact: FactName, message: string) => add("check", fact, message);
   const isUnclear = (fact: FactName) => facts[fact]?.status === "unclear";
 
+  if (facts.unread?.value) check("unread", "Only the title was read, so open the posting");
+
   const deadline = facts.deadline.value;
   if (deadline && deadline < today) {
     conflict("deadline", `The deadline was ${describeDay(deadline)}`);
@@ -69,7 +71,12 @@ export function findFlags(facts: Facts, me: Profile, today: Day): Flag[] {
 
   const experience = facts.experience.value && experienceProblem(facts.experience.value, me);
   if (experience) conflict("experience", experience);
-  else if (isUnclear("experience")) {
+  else if (facts.experience.value && isAbove(facts.experience.value, me)) {
+    // "1 to 2 years" says what is enough, and seldom shuts the door for more.
+    const { minimum, maximum } = facts.experience.value;
+    const asked = `${minimum} to ${describeYears(maximum ?? 0)}`;
+    check("experience", `Asks for ${asked} of experience, you have ${me.years_of_experience}`);
+  } else if (isUnclear("experience")) {
     check("experience", "Asks for experience that this app cannot compare with yours");
   }
 
@@ -195,9 +202,13 @@ function educationProblem({ levels, enrolled }: Education, me: Profile): string 
   }
 }
 
+function isAbove({ maximum }: Experience, me: Profile): boolean {
+  return maximum !== null && me.years_of_experience > maximum;
+}
+
 function experienceProblem({ minimum, maximum }: Experience, me: Profile): string | undefined {
   const mine = me.years_of_experience;
-  if (maximum !== null && mine > maximum) {
+  if (minimum === null && maximum !== null && mine > maximum) {
     return `Asks for at most ${describeYears(maximum)} of experience, you have ${mine}`;
   }
   if (minimum !== null && mine < minimum) {

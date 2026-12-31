@@ -24,6 +24,16 @@ const CITIES = [
   "St. John's",
   "Fredericton",
   "Moncton",
+  "Brampton",
+  "Guelph",
+  "Laval",
+  "Longueuil",
+  "Oakville",
+  "Richmond Hill",
+  "Richmond",
+  "Scarborough",
+  "Surrey",
+  "Vaughan",
 ];
 const IN_CANADA =
   /\b(canada|ontario|qu[eé]bec|british columbia|alberta|manitoba|saskatchewan|nova scotia|new brunswick)\b/i;

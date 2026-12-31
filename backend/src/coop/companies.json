@@ -88,5 +88,9 @@
   {"company": "Xsolla", "source": "lever", "token": "xsolla"},
   {"company": "Yotta Labs", "source": "ashby", "token": "yotta"},
   {"company": "Zaber Technologies", "source": "workable", "token": "zaber"},
-  {"company": "Zip", "source": "ashby", "token": "zip"}
+  {"company": "Zip", "source": "ashby", "token": "zip"},
+  {"company": "Freehire, internships", "source": "freehire", "token": "employment_type=internship&is_tech_exclude=non_tech&source_exclude=linkedin,indeed"},
+  {"company": "Freehire, interns", "source": "freehire", "token": "seniority=intern&employment_type_exclude=internship&is_tech_exclude=non_tech&source_exclude=linkedin,indeed"},
+  {"company": "SimplifyJobs", "source": "github", "token": "SimplifyJobs/Summer2027-Internships"},
+  {"company": "vanshb03", "source": "github", "token": "vanshb03/Summer2027-Internships"}
 ]

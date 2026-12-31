@@ -14,6 +14,7 @@ What you will do
 Build and test services in Python and PostgreSQL that settle payments every night.
 Find out why a payment is late, fix it, and write down what you learned.
 Pair with a senior developer for the first month, then own a small service yourself.
+Our tools: Git, Docker, REST APIs, automated tests and GitHub Actions.
 What we ask for
 Currently pursuing a Bachelor's or Master's degree in Computer Science or a related field.
 You have written Python that other people had to read.
@@ -38,6 +39,7 @@ You will work with two scientists and a nurse, who will tell you when a good sco
 Requirements
 Currently pursuing a Master's degree or PhD in Computer Science, Statistics or a similar field.
 Hands-on work with PyTorch and scikit-learn.
+Good Python, some SQL, and care for data quality.
 Graduating in December 2027 or later.
 Nice to have
 Two or more years of experience with health data.
@@ -78,6 +80,7 @@ In this role you will
 Add features to our web map in TypeScript and React.
 Make map tiles load faster on old phones.
 Answer one support email a week, so you know who uses it.
+Our tools: Git, JavaScript tests, REST APIs, PostgreSQL and Docker.
 What you bring
 Enrolled in a Master's or Bachelor's program in Computer Science.
 One finished project that you can show us.
@@ -133,6 +136,7 @@ Move weather data from nine sources into one place, on time, every hour.
 Write checks that notice a broken sensor before a customer does.
 You have
 Strong SQL and Python.
+It helps if you know Spark, Airflow, Docker or Power BI.
 At least 1 year of experience with data pipelines, from work or a previous co-op.
 Current enrolment in a post-secondary program in Canada.
 Duration
@@ -254,10 +258,12 @@ text = """
 Two Rivers reads contracts for people who do not enjoy reading contracts.
 The job
 Build and measure systems that find a clause and show where it is written.
+Machine learning is a part of it, and so are SQL, Docker and a small React app.
 You will spend as much time on the evaluation set as on the model. That is the job.
 You are a good fit if
 You are pursuing a Master's degree or higher in Computer Science or a related field.
 You have shipped something with a language model and can say when it fails.
+You write Python that others can read, and know LangChain or another way to build agents.
 You will graduate between April 2028 and December 2028.
 Term
 May 2027 to August 2027"""

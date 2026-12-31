@@ -7,6 +7,7 @@ import { placeLabel } from "../feed/places.ts";
 import type { Verdict } from "../profile/flags.ts";
 import { type Application, isUntouched, STAGE_NAMES } from "../tracker/tracker.ts";
 import { Star } from "../ui/icons.tsx";
+import { FitPart } from "./FitPart.tsx";
 import { Requirements } from "./Requirements.tsx";
 
 interface Props {
@@ -17,6 +18,7 @@ interface Props {
   application: Application | undefined;
   onSave: () => void;
   onApplied: () => void;
+  onSkill: (name: string) => void;
   /** Only on a phone, where the posting takes the whole screen. */
   onBack?: (() => void) | undefined;
 }
@@ -29,7 +31,7 @@ const STAMPS: Record<Verdict, string> = {
 
 export function Reader(props: Props) {
   const { judged, profile, today, application, onSave, onApplied, onBack } = props;
-  const { job, flags, verdict } = judged;
+  const { job, flags, verdict, fit } = judged;
   const heading = useRef<HTMLHeadingElement>(null);
   const url = safeUrl(job.url);
   const posted = job.published?.slice(0, 10);
@@ -91,6 +93,17 @@ export function Reader(props: Props) {
           )}
         </div>
       </header>
+      {fit && (
+        <FitPart
+          fit={fit}
+          skills={job.skills ?? []}
+          isUnread={Boolean(job.facts.unread?.value)}
+          isRuledOut={verdict === "conflict"}
+          profile={profile}
+          onSkill={props.onSkill}
+          heading={onBack ? "h2" : "h3"}
+        />
+      )}
       <Requirements
         job={job}
         flags={flags}

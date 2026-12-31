@@ -1,6 +1,7 @@
 import { type MouseEvent, useCallback, useSyncExternalStore } from "react";
 import type { Filters } from "../feed/filter.ts";
 import type { Verdict } from "../profile/flags.ts";
+import type { JobKind } from "./types.ts";
 
 export type Page = "jobs" | "tracker";
 
@@ -23,6 +24,7 @@ export function readView(query: string): View {
       search: params.get("q") ?? "",
       places: params.getAll("in"),
       terms: params.getAll("term"),
+      kinds: params.getAll("kind").filter(isKind),
       verdicts,
     },
     job: params.get("job"),
@@ -34,10 +36,15 @@ export function writeView({ page, filters, job }: View): string {
   if (filters.search) params.set("q", filters.search);
   for (const place of filters.places) params.append("in", place);
   for (const term of filters.terms) params.append("term", term);
+  for (const kind of filters.kinds) params.append("kind", kind);
   for (const verdict of filters.verdicts) params.append("show", verdict);
   if (page === "tracker") params.set("view", page);
   if (job) params.set("job", job);
   return params.size ? `?${params}` : "";
+}
+
+function isKind(value: string): value is JobKind {
+  return value === "software" || value === "data" || value === "ai";
 }
 
 function isVerdict(value: string): value is Verdict {

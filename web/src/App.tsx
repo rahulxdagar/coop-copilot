@@ -1,4 +1,5 @@
 import {
+  Fragment,
   type ReactNode,
   useCallback,
   useEffect,
@@ -15,9 +16,11 @@ import { useRemembered } from "./data/remember.ts";
 import { useToday } from "./data/today.ts";
 import type { Job, JobFile } from "./data/types.ts";
 import { Feed } from "./feed/Feed.tsx";
+import { judge } from "./feed/filter.ts";
+import { resumeFor } from "./profile/fit.ts";
 import { DEFAULT_PROFILE } from "./profile/profile.ts";
 import { TrackerPage } from "./tracker/TrackerPage.tsx";
-import { isUntouched, move, track } from "./tracker/tracker.ts";
+import { followed, isUntouched, move, track } from "./tracker/tracker.ts";
 import { useTracker } from "./tracker/useTracker.ts";
 import type { Key } from "./ui/Shortcuts.tsx";
 import { Toast } from "./ui/Toast.tsx";
@@ -71,7 +74,7 @@ export function Ready({ file, memory }: { file: JobFile; memory: Memory }) {
   const { page } = view;
 
   const { applications } = tracker;
-  const tracked = useMemo(() => new Map(applications.map((one) => [one.id, one])), [applications]);
+  const tracked = useMemo(() => followed(applications, file.jobs), [applications, file.jobs]);
 
   const goTo = useCallback(
     (next: Page, job: string | null = null) => {
@@ -100,7 +103,11 @@ export function Ready({ file, memory }: { file: JobFile; memory: Memory }) {
 
   function applied(job: Job) {
     const next = move(tracked.get(job.id) ?? track(job, today), "applied", today);
-    tracker.put(next, `Applied. Follow up ${describeDue(next.next_day ?? today, today)}.`);
+    const resume = next.resume || resumeFor(judge(job, profile, today).fit, profile) || "";
+    tracker.put(
+      { ...next, resume },
+      `Applied. Follow up ${describeDue(next.next_day ?? today, today)}.`,
+    );
   }
 
   const top = (actions: Partial<Record<Key, () => void>>) => (
@@ -200,6 +207,12 @@ export function Failed({ reason, onRetry, children }: FailedProps) {
   );
 }
 
+const LISTS = [
+  ["Freehire", "https://freehire.me"],
+  ["SimplifyJobs", "https://github.com/SimplifyJobs/Summer2027-Internships"],
+  ["vanshb03", "https://github.com/vanshb03/Summer2027-Internships"],
+] as const;
+
 function Foot({ sample, onLogOut }: { sample: boolean; onLogOut?: (() => void) | undefined }) {
   return (
     <footer className="foot on-ink">
@@ -212,8 +225,16 @@ function Foot({ sample, onLogOut }: { sample: boolean; onLogOut?: (() => void) |
           </p>
           <p>
             {sample
-              ? "The companies on this page are made up. The real app reads the public job boards of 90 companies that hire students in Canada."
-              : "Jobs come from the public job boards of 90 companies that hire students in Canada."}
+              ? "The companies on this page are made up. The real app reads the job boards of 90 companies that hire students in Canada, and three lists of jobs."
+              : "Jobs come from the job boards of 90 companies that hire students in Canada, and from three lists:"}
+            {!sample &&
+              LISTS.map(([name, address], index) => (
+                <Fragment key={name}>
+                  {index ? ", " : " "}
+                  <a href={address}>{name}</a>
+                </Fragment>
+              ))}
+            {!sample && "."}
           </p>
         </div>
         <p>

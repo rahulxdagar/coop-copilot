@@ -19,7 +19,38 @@
     "month": 5
    },
    "speaks_french": false,
-   "in_coop_program": true
+   "in_coop_program": true,
+   "skills": [
+    "Python",
+    "Git",
+    "Linux",
+    "Algorithms",
+    "Software development",
+    "Front end",
+    "Back end",
+    "TypeScript",
+    "JavaScript",
+    "React",
+    "HTML and CSS",
+    "REST APIs",
+    "Docker",
+    "CI/CD",
+    "Software testing",
+    "SQL",
+    "PostgreSQL",
+    "Databases",
+    "Data analysis",
+    "pandas",
+    "Statistics",
+    "Machine learning",
+    "PyTorch",
+    "LLMs"
+   ],
+   "resumes": {
+    "software": "Software",
+    "data": "Data",
+    "ai": "AI"
+   }
   },
   {
    "degree": "bachelor",
@@ -36,7 +67,16 @@
    "citizen_or_permanent_resident": true,
    "available_from": null,
    "speaks_french": true,
-   "in_coop_program": true
+   "in_coop_program": true,
+   "skills": [
+    "Java",
+    "C++",
+    "Embedded systems",
+    "Excel"
+   ],
+   "resumes": {
+    "software": "Main"
+   }
   },
   {
    "degree": "phd",
@@ -53,7 +93,9 @@
    "citizen_or_permanent_resident": false,
    "available_from": null,
    "speaks_french": false,
-   "in_coop_program": true
+   "in_coop_program": true,
+   "skills": [],
+   "resumes": {}
   },
   {
    "degree": "master",
@@ -73,7 +115,9 @@
     "month": 11
    },
    "speaks_french": false,
-   "in_coop_program": false
+   "in_coop_program": false,
+   "skills": [],
+   "resumes": {}
   },
   {
    "degree": "master",
@@ -93,8 +137,122 @@
     "month": 9
    },
    "speaks_french": false,
-   "in_coop_program": false
+   "in_coop_program": false,
+   "skills": [],
+   "resumes": {}
   }
+ ],
+ "orders": [
+  [
+   "JOB#lever#sample#backend",
+   "JOB#lever#sample#frontend",
+   "JOB#lever#sample#ml",
+   "JOB#lever#sample#fullstack",
+   "JOB#lever#sample#qa",
+   "JOB#lever#sample#ai",
+   "JOB#lever#sample#platform",
+   "JOB#lever#sample#data",
+   "JOB#lever#sample#cloud",
+   "JOB#lever#sample#program",
+   "JOB#lever#sample#games",
+   "JOB#lever#sample#analyst",
+   "JOB#lever#sample#bank",
+   "JOB#lever#sample#mobile",
+   "JOB#lever#sample#search",
+   "JOB#lever#sample#security",
+   "JOB#lever#sample#research",
+   "JOB#lever#sample#campus",
+   "JOB#lever#sample#sre",
+   "JOB#lever#sample#embedded"
+  ],
+  [
+   "JOB#lever#sample#embedded",
+   "JOB#lever#sample#bank",
+   "JOB#lever#sample#platform",
+   "JOB#lever#sample#frontend",
+   "JOB#lever#sample#analyst",
+   "JOB#lever#sample#backend",
+   "JOB#lever#sample#campus",
+   "JOB#lever#sample#program",
+   "JOB#lever#sample#cloud",
+   "JOB#lever#sample#games",
+   "JOB#lever#sample#security",
+   "JOB#lever#sample#mobile",
+   "JOB#lever#sample#search",
+   "JOB#lever#sample#qa",
+   "JOB#lever#sample#research",
+   "JOB#lever#sample#ai",
+   "JOB#lever#sample#data",
+   "JOB#lever#sample#ml",
+   "JOB#lever#sample#fullstack",
+   "JOB#lever#sample#sre"
+  ],
+  [
+   "JOB#lever#sample#frontend",
+   "JOB#lever#sample#data",
+   "JOB#lever#sample#cloud",
+   "JOB#lever#sample#games",
+   "JOB#lever#sample#research",
+   "JOB#lever#sample#ai",
+   "JOB#lever#sample#platform",
+   "JOB#lever#sample#search",
+   "JOB#lever#sample#fullstack",
+   "JOB#lever#sample#backend",
+   "JOB#lever#sample#sre",
+   "JOB#lever#sample#analyst",
+   "JOB#lever#sample#qa",
+   "JOB#lever#sample#ml",
+   "JOB#lever#sample#campus",
+   "JOB#lever#sample#program",
+   "JOB#lever#sample#bank",
+   "JOB#lever#sample#embedded",
+   "JOB#lever#sample#security",
+   "JOB#lever#sample#mobile"
+  ],
+  [
+   "JOB#lever#sample#cloud",
+   "JOB#lever#sample#games",
+   "JOB#lever#sample#ai",
+   "JOB#lever#sample#platform",
+   "JOB#lever#sample#search",
+   "JOB#lever#sample#frontend",
+   "JOB#lever#sample#fullstack",
+   "JOB#lever#sample#backend",
+   "JOB#lever#sample#sre",
+   "JOB#lever#sample#analyst",
+   "JOB#lever#sample#data",
+   "JOB#lever#sample#qa",
+   "JOB#lever#sample#ml",
+   "JOB#lever#sample#campus",
+   "JOB#lever#sample#program",
+   "JOB#lever#sample#bank",
+   "JOB#lever#sample#embedded",
+   "JOB#lever#sample#research",
+   "JOB#lever#sample#security",
+   "JOB#lever#sample#mobile"
+  ],
+  [
+   "JOB#lever#sample#platform",
+   "JOB#lever#sample#cloud",
+   "JOB#lever#sample#program",
+   "JOB#lever#sample#games",
+   "JOB#lever#sample#ai",
+   "JOB#lever#sample#search",
+   "JOB#lever#sample#frontend",
+   "JOB#lever#sample#fullstack",
+   "JOB#lever#sample#backend",
+   "JOB#lever#sample#sre",
+   "JOB#lever#sample#analyst",
+   "JOB#lever#sample#data",
+   "JOB#lever#sample#qa",
+   "JOB#lever#sample#ml",
+   "JOB#lever#sample#campus",
+   "JOB#lever#sample#bank",
+   "JOB#lever#sample#embedded",
+   "JOB#lever#sample#research",
+   "JOB#lever#sample#security",
+   "JOB#lever#sample#mobile"
+  ]
  ],
  "postings": [
   {
@@ -201,8 +359,63 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Back end",
+     "kind": "software",
+     "in_title": true,
+     "words": "Backend"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    },
+    {
+     "name": "PostgreSQL",
+     "kind": "data",
+     "in_title": false,
+     "words": "PostgreSQL"
+    },
+    {
+     "name": "Git",
+     "kind": "any",
+     "in_title": false,
+     "words": "Git"
+    },
+    {
+     "name": "Docker",
+     "kind": "software",
+     "in_title": false,
+     "words": "Docker"
+    },
+    {
+     "name": "REST APIs",
+     "kind": "software",
+     "in_title": false,
+     "words": "REST APIs"
+    },
+    {
+     "name": "Software testing",
+     "kind": "software",
+     "in_title": false,
+     "words": "automated tests"
+    },
+    {
+     "name": "CI/CD",
+     "kind": "software",
+     "in_title": false,
+     "words": "GitHub Actions"
+    }
+   ],
    "flags": [
     [],
     [],
@@ -254,6 +467,50 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "strong",
+     "points": 20,
+     "kind": "software",
+     "have": [
+      "Back end",
+      "Python",
+      "PostgreSQL",
+      "Git",
+      "Docker",
+      "REST APIs",
+      "Software testing",
+      "CI/CD"
+     ],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": -10,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Back end",
+      "Python",
+      "PostgreSQL",
+      "Git",
+      "Docker",
+      "REST APIs",
+      "Software testing",
+      "CI/CD"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -368,8 +625,57 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Machine learning",
+     "kind": "ai",
+     "in_title": true,
+     "words": "Machine Learning"
+    },
+    {
+     "name": "Statistics",
+     "kind": "data",
+     "in_title": false,
+     "words": "Statistics"
+    },
+    {
+     "name": "PyTorch",
+     "kind": "ai",
+     "in_title": false,
+     "words": "PyTorch"
+    },
+    {
+     "name": "scikit-learn",
+     "kind": "ai",
+     "in_title": false,
+     "words": "scikit-learn"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    },
+    {
+     "name": "SQL",
+     "kind": "data",
+     "in_title": false,
+     "words": "SQL"
+    },
+    {
+     "name": "Data quality",
+     "kind": "data",
+     "in_title": false,
+     "words": "data quality"
+    }
+   ],
    "flags": [
     [
      {
@@ -451,6 +757,49 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "strong",
+     "points": 12,
+     "kind": "ai",
+     "have": [
+      "Machine learning",
+      "Statistics",
+      "PyTorch",
+      "Python",
+      "SQL"
+     ],
+     "missing": [
+      "scikit-learn",
+      "Data quality"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -9,
+     "kind": "ai",
+     "have": [],
+     "missing": [
+      "Machine learning",
+      "Statistics",
+      "PyTorch",
+      "scikit-learn",
+      "Python",
+      "SQL",
+      "Data quality"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "AI",
+    null,
+    null,
+    null,
+    null
    ]
   },
   {
@@ -547,8 +896,33 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Embedded systems",
+     "kind": "other",
+     "in_title": true,
+     "words": "Embedded Software"
+    },
+    {
+     "name": "C++",
+     "kind": "software",
+     "in_title": false,
+     "words": "C++"
+    },
+    {
+     "name": "Software development",
+     "kind": "software",
+     "in_title": false,
+     "words": "Software Engineering"
+    }
+   ],
    "flags": [
     [
      {
@@ -679,6 +1053,42 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": -11,
+     "kind": "software",
+     "have": [
+      "Software development"
+     ],
+     "missing": [
+      "Embedded systems",
+      "C++"
+     ]
+    },
+    {
+     "level": "good",
+     "points": 7,
+     "kind": "software",
+     "have": [
+      "Embedded systems",
+      "C++"
+     ],
+     "missing": [
+      "Software development"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -781,8 +1191,63 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Full stack",
+     "kind": "software",
+     "in_title": true,
+     "words": "Full Stack"
+    },
+    {
+     "name": "TypeScript",
+     "kind": "software",
+     "in_title": false,
+     "words": "TypeScript"
+    },
+    {
+     "name": "React",
+     "kind": "software",
+     "in_title": false,
+     "words": "React"
+    },
+    {
+     "name": "Git",
+     "kind": "any",
+     "in_title": false,
+     "words": "Git"
+    },
+    {
+     "name": "JavaScript",
+     "kind": "software",
+     "in_title": false,
+     "words": "JavaScript"
+    },
+    {
+     "name": "REST APIs",
+     "kind": "software",
+     "in_title": false,
+     "words": "REST APIs"
+    },
+    {
+     "name": "PostgreSQL",
+     "kind": "data",
+     "in_title": false,
+     "words": "PostgreSQL"
+    },
+    {
+     "name": "Docker",
+     "kind": "software",
+     "in_title": false,
+     "words": "Docker"
+    }
+   ],
    "flags": [
     [],
     [
@@ -821,6 +1286,51 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "good",
+     "points": 11,
+     "kind": "software",
+     "have": [
+      "TypeScript",
+      "React",
+      "Git",
+      "JavaScript",
+      "REST APIs",
+      "PostgreSQL",
+      "Docker"
+     ],
+     "missing": [
+      "Full stack"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -10,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Full stack",
+      "TypeScript",
+      "React",
+      "Git",
+      "JavaScript",
+      "REST APIs",
+      "PostgreSQL",
+      "Docker"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -938,8 +1448,33 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Linux",
+     "kind": "any",
+     "in_title": false,
+     "words": "Linux"
+    },
+    {
+     "name": "Go",
+     "kind": "software",
+     "in_title": false,
+     "words": "Go"
+    },
+    {
+     "name": "Terraform",
+     "kind": "software",
+     "in_title": false,
+     "words": "Terraform"
+    }
+   ],
    "flags": [
     [],
     [],
@@ -990,6 +1525,41 @@
      }
     ],
     []
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [
+      "Linux"
+     ],
+     "missing": [
+      "Go",
+      "Terraform"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -3,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Linux",
+      "Go",
+      "Terraform"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -1095,8 +1665,33 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Software development",
+     "kind": "software",
+     "in_title": true,
+     "words": "Software Developer"
+    },
+    {
+     "name": "Java",
+     "kind": "software",
+     "in_title": false,
+     "words": "Java"
+    },
+    {
+     "name": "C#",
+     "kind": "software",
+     "in_title": false,
+     "words": "C#"
+    }
+   ],
    "flags": [
     [
      {
@@ -1198,6 +1793,42 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "good",
+     "points": 4,
+     "kind": "software",
+     "have": [
+      "Software development"
+     ],
+     "missing": [
+      "Java",
+      "C#"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -2,
+     "kind": "software",
+     "have": [
+      "Java"
+     ],
+     "missing": [
+      "Software development",
+      "C#"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -1304,8 +1935,57 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Data engineering",
+     "kind": "data",
+     "in_title": true,
+     "words": "Data Engineering"
+    },
+    {
+     "name": "SQL",
+     "kind": "data",
+     "in_title": false,
+     "words": "SQL"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    },
+    {
+     "name": "Spark",
+     "kind": "data",
+     "in_title": false,
+     "words": "Spark"
+    },
+    {
+     "name": "ETL",
+     "kind": "data",
+     "in_title": false,
+     "words": "Airflow"
+    },
+    {
+     "name": "Docker",
+     "kind": "software",
+     "in_title": false,
+     "words": "Docker"
+    },
+    {
+     "name": "Power BI",
+     "kind": "data",
+     "in_title": false,
+     "words": "Power BI"
+    }
+   ],
    "flags": [
     [],
     [
@@ -1343,6 +2023,49 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "data",
+     "have": [
+      "SQL",
+      "Python",
+      "Docker"
+     ],
+     "missing": [
+      "Data engineering",
+      "Spark",
+      "ETL",
+      "Power BI"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -9,
+     "kind": "data",
+     "have": [],
+     "missing": [
+      "Data engineering",
+      "SQL",
+      "Python",
+      "Spark",
+      "ETL",
+      "Docker",
+      "Power BI"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Data",
+    null,
+    null,
+    null,
+    null
    ]
   },
   {
@@ -1449,8 +2172,21 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Embedded systems",
+     "kind": "other",
+     "in_title": false,
+     "words": "firmware"
+    }
+   ],
    "flags": [
     [
      {
@@ -1539,6 +2275,36 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": -4,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Embedded systems"
+     ]
+    },
+    {
+     "level": "good",
+     "points": 2,
+     "kind": "software",
+     "have": [
+      "Embedded systems"
+     ],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -1624,8 +2390,27 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Game development",
+     "kind": "other",
+     "in_title": true,
+     "words": "Gameplay"
+    },
+    {
+     "name": "C#",
+     "kind": "software",
+     "in_title": false,
+     "words": "C#"
+    }
+   ],
    "flags": [
     [
      {
@@ -1672,6 +2457,38 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": -13,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Game development",
+      "C#"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -13,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Game development",
+      "C#"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -1777,8 +2594,39 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Front end",
+     "kind": "software",
+     "in_title": true,
+     "words": "Frontend"
+    },
+    {
+     "name": "HTML and CSS",
+     "kind": "software",
+     "in_title": false,
+     "words": "HTML"
+    },
+    {
+     "name": "TypeScript",
+     "kind": "software",
+     "in_title": false,
+     "words": "TypeScript"
+    },
+    {
+     "name": "React",
+     "kind": "software",
+     "in_title": false,
+     "words": "React"
+    }
+   ],
    "flags": [
     [],
     [],
@@ -1801,6 +2649,42 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "strong",
+     "points": 12,
+     "kind": "software",
+     "have": [
+      "Front end",
+      "HTML and CSS",
+      "TypeScript",
+      "React"
+     ],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": -6,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Front end",
+      "HTML and CSS",
+      "TypeScript",
+      "React"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -1906,8 +2790,33 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Computer vision",
+     "kind": "ai",
+     "in_title": true,
+     "words": "Computer Vision"
+    },
+    {
+     "name": "Robotics",
+     "kind": "other",
+     "in_title": false,
+     "words": "Robotics"
+    },
+    {
+     "name": "Machine learning",
+     "kind": "ai",
+     "in_title": false,
+     "words": "machine learning"
+    }
+   ],
    "flags": [
     [
      {
@@ -2003,6 +2912,41 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": -5,
+     "kind": "ai",
+     "have": [
+      "Machine learning"
+     ],
+     "missing": [
+      "Computer vision",
+      "Robotics"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -8,
+     "kind": "ai",
+     "have": [],
+     "missing": [
+      "Computer vision",
+      "Robotics",
+      "Machine learning"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "AI",
+    null,
+    null,
+    null,
+    null
    ]
   },
   {
@@ -2101,8 +3045,27 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Swift",
+     "kind": "software",
+     "in_title": false,
+     "words": "Swift"
+    },
+    {
+     "name": "Kotlin",
+     "kind": "software",
+     "in_title": false,
+     "words": "Kotlin"
+    }
+   ],
    "flags": [
     [
      {
@@ -2191,6 +3154,38 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": -2,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Swift",
+      "Kotlin"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -2,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Swift",
+      "Kotlin"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -2297,8 +3292,27 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Software testing",
+     "kind": "software",
+     "in_title": true,
+     "words": "QA"
+    },
+    {
+     "name": "Software development",
+     "kind": "software",
+     "in_title": false,
+     "words": "software development"
+    }
+   ],
    "flags": [
     [],
     [
@@ -2344,6 +3358,38 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "good",
+     "points": 8,
+     "kind": "software",
+     "have": [
+      "Software testing",
+      "Software development"
+     ],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": -4,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Software testing",
+      "Software development"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -2457,8 +3503,57 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "AI",
+     "kind": "ai",
+     "in_title": true,
+     "words": "Applied AI"
+    },
+    {
+     "name": "Machine learning",
+     "kind": "ai",
+     "in_title": false,
+     "words": "Machine learning"
+    },
+    {
+     "name": "SQL",
+     "kind": "data",
+     "in_title": false,
+     "words": "SQL"
+    },
+    {
+     "name": "Docker",
+     "kind": "software",
+     "in_title": false,
+     "words": "Docker"
+    },
+    {
+     "name": "React",
+     "kind": "software",
+     "in_title": false,
+     "words": "React"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    },
+    {
+     "name": "LangChain",
+     "kind": "ai",
+     "in_title": false,
+     "words": "LangChain"
+    }
+   ],
    "flags": [
     [],
     [
@@ -2518,6 +3613,49 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "good",
+     "points": 6,
+     "kind": "ai",
+     "have": [
+      "Machine learning",
+      "SQL",
+      "Docker",
+      "React",
+      "Python"
+     ],
+     "missing": [
+      "AI",
+      "LangChain"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -9,
+     "kind": "ai",
+     "have": [],
+     "missing": [
+      "AI",
+      "Machine learning",
+      "SQL",
+      "Docker",
+      "React",
+      "Python",
+      "LangChain"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "AI",
+    null,
+    null,
+    null,
+    null
    ]
   },
   {
@@ -2608,8 +3746,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -2662,6 +3806,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -2758,8 +3928,27 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "DevOps",
+     "kind": "software",
+     "in_title": true,
+     "words": "Site Reliability"
+    },
+    {
+     "name": "Linux",
+     "kind": "any",
+     "in_title": false,
+     "words": "Linux"
+    }
+   ],
    "flags": [
     [
      {
@@ -2806,6 +3995,39 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": -1,
+     "kind": "software",
+     "have": [
+      "Linux"
+     ],
+     "missing": [
+      "DevOps"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -4,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "DevOps",
+      "Linux"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -2911,8 +4133,33 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Robotics",
+     "kind": "other",
+     "in_title": true,
+     "words": "Robotics"
+    },
+    {
+     "name": "C++",
+     "kind": "software",
+     "in_title": false,
+     "words": "C++"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    }
+   ],
    "flags": [
     [
      {
@@ -3008,6 +4255,42 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": -11,
+     "kind": "software",
+     "have": [
+      "Python"
+     ],
+     "missing": [
+      "Robotics",
+      "C++"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -11,
+     "kind": "software",
+     "have": [
+      "C++"
+     ],
+     "missing": [
+      "Robotics",
+      "Python"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -3102,8 +4385,33 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Cloud",
+     "kind": "software",
+     "in_title": true,
+     "words": "Cloud"
+    },
+    {
+     "name": "TypeScript",
+     "kind": "software",
+     "in_title": false,
+     "words": "TypeScript"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    }
+   ],
    "flags": [
     [
      {
@@ -3150,6 +4458,41 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 1,
+     "kind": "software",
+     "have": [
+      "TypeScript",
+      "Python"
+     ],
+     "missing": [
+      "Cloud"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -5,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Cloud",
+      "TypeScript",
+      "Python"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -3254,8 +4597,39 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Data analysis",
+     "kind": "data",
+     "in_title": true,
+     "words": "Data Analyst"
+    },
+    {
+     "name": "SQL",
+     "kind": "data",
+     "in_title": false,
+     "words": "SQL"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    },
+    {
+     "name": "Statistics",
+     "kind": "data",
+     "in_title": false,
+     "words": "Statistics"
+    }
+   ],
    "flags": [
     [
      {
@@ -3322,6 +4696,42 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "strong",
+     "points": 12,
+     "kind": "data",
+     "have": [
+      "Data analysis",
+      "SQL",
+      "Python",
+      "Statistics"
+     ],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": -6,
+     "kind": "data",
+     "have": [],
+     "missing": [
+      "Data analysis",
+      "SQL",
+      "Python",
+      "Statistics"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Data",
+    null,
+    null,
+    null,
+    null
    ]
   },
   {
@@ -3425,8 +4835,21 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Data science",
+     "kind": "data",
+     "in_title": true,
+     "words": "Data Science"
+    }
+   ],
    "flags": [
     [
      {
@@ -3494,6 +4917,36 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": -3,
+     "kind": "data",
+     "have": [],
+     "missing": [
+      "Data science"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -3,
+     "kind": "data",
+     "have": [],
+     "missing": [
+      "Data science"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Data",
+    null,
+    null,
+    null,
+    null
    ]
   },
   {
@@ -3584,8 +5037,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -3624,6 +5083,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -3714,14 +5199,46 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [],
     [],
     [],
     [],
     []
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -3813,8 +5330,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -3853,6 +5376,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -3938,8 +5487,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -3986,6 +5541,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -4071,14 +5652,46 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [],
     [],
     [],
     [],
     []
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -4167,8 +5780,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -4207,6 +5826,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -4295,8 +5940,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -4335,6 +5986,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -4423,8 +6100,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [],
     [
@@ -4439,6 +6122,32 @@
     [],
     [],
     []
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -4527,8 +6236,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -4559,6 +6274,32 @@
      }
     ],
     []
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -4648,8 +6389,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -4696,6 +6443,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -4785,8 +6558,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -4809,6 +6588,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -4898,8 +6703,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -4922,6 +6733,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -5011,8 +6848,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -5059,6 +6902,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -5147,8 +7016,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -5187,6 +7062,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -5273,8 +7174,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -5326,6 +7233,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -5411,8 +7344,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -5459,6 +7398,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -5549,8 +7514,21 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Spring Boot",
+     "kind": "software",
+     "in_title": false,
+     "words": "Spring"
+    }
+   ],
    "flags": [
     [
      {
@@ -5611,6 +7589,36 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": -1,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Spring Boot"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -1,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Spring Boot"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -5700,8 +7708,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -5724,6 +7738,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -5815,8 +7855,21 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Spring Boot",
+     "kind": "software",
+     "in_title": false,
+     "words": "Spring"
+    }
+   ],
    "flags": [
     [
      {
@@ -5839,6 +7892,36 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": -1,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Spring Boot"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -1,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Spring Boot"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -5924,8 +8007,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -5948,6 +8037,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -6033,8 +8148,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -6057,6 +8178,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -6142,8 +8289,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -6190,6 +8343,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -6275,8 +8454,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -6323,6 +8508,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -6408,8 +8619,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -6456,6 +8673,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -6541,8 +8784,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -6581,6 +8830,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -6666,8 +8941,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -6706,6 +8987,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -6791,8 +9098,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -6831,6 +9144,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -6916,8 +9255,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -6964,6 +9309,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -7049,8 +9420,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [],
     [],
@@ -7073,6 +9450,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -7158,8 +9561,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -7198,6 +9607,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -7283,8 +9718,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -7323,6 +9764,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -7408,8 +9875,21 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Published research",
+     "kind": "other",
+     "in_title": false,
+     "words": "First-author"
+    }
+   ],
    "flags": [
     [
      {
@@ -7456,6 +9936,36 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": -4,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Published research"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -4,
+     "kind": "software",
+     "have": [],
+     "missing": [
+      "Published research"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -7541,8 +10051,14 @@
      "quotes": [
       "This is a talent pool for future openings"
      ]
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -7589,6 +10105,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -7674,8 +10216,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -7714,6 +10262,32 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -7810,8 +10384,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [],
    "flags": [
     [
      {
@@ -7886,6 +10466,184 @@
       ]
      }
     ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "found",
+     "value": {
+      "minimum": 1,
+      "maximum": 2
+     },
+     "quotes": [
+      "Typically between 1-2 years of relevant experience"
+     ]
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "skills": [],
+   "flags": [
+    [],
+    [
+     {
+      "level": "conflict",
+      "message": "Asks for at least 1 year of experience, you have 0",
+      "quotes": [
+       "Typically between 1-2 years of relevant experience"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Asks for 1 to 2 years of experience, you have 6",
+      "quotes": [
+       "Typically between 1-2 years of relevant experience"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Asks for 1 to 2 years of experience, you have 4",
+      "quotes": [
+       "Typically between 1-2 years of relevant experience"
+      ]
+     }
+    ],
+    []
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   },
   {
@@ -7969,14 +10727,227 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
    },
+   "skills": [
+    {
+     "name": "Chip design",
+     "kind": "other",
+     "in_title": false,
+     "words": "Verilog"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    },
+    {
+     "name": "PyTorch",
+     "kind": "ai",
+     "in_title": false,
+     "words": "PyTorch"
+    }
+   ],
    "flags": [
     [],
     [],
     [],
     [],
     []
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "ai",
+     "have": [
+      "Python",
+      "PyTorch"
+     ],
+     "missing": [
+      "Chip design"
+     ]
+    },
+    {
+     "level": "long shot",
+     "points": -6,
+     "kind": "ai",
+     "have": [],
+     "missing": [
+      "Chip design",
+      "Python",
+      "PyTorch"
+     ]
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "AI",
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "unread": {
+     "status": "found",
+     "value": true,
+     "quotes": []
+    }
+   },
+   "skills": [],
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "Only the title was read, so open the posting",
+      "quotes": []
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Only the title was read, so open the posting",
+      "quotes": []
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Only the title was read, so open the posting",
+      "quotes": []
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Only the title was read, so open the posting",
+      "quotes": []
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "Only the title was read, so open the posting",
+      "quotes": []
+     }
+    ]
+   ],
+   "fits": [
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    {
+     "level": "long shot",
+     "points": 0,
+     "kind": "software",
+     "have": [],
+     "missing": []
+    },
+    null,
+    null,
+    null
+   ],
+   "resumes": [
+    "Software",
+    "Main",
+    null,
+    null,
+    null
    ]
   }
  ]

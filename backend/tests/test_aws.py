@@ -4,6 +4,7 @@ import gzip
 import json
 import os
 from dataclasses import asdict, replace
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
@@ -69,8 +70,19 @@ def saved(name: str) -> str:
 
 
 def test_every_board_gets_one_message_and_each_service_is_a_group() -> None:
-    aws.dispatch(RUN, None)
-    aws.dispatch(RUN, None)  # The schedule may fire twice.
+    seen = queued(RUN)
+    assert len(seen) == len(set(seen)) == 94
+
+
+def test_freehire_is_only_asked_every_third_hour() -> None:
+    sources = [source for source, _ in queued({"run": "2026-12-29T16:00:00Z"})]
+    assert len(sources) == 92
+    assert Source.FREEHIRE not in sources
+
+
+def queued(run: dict[str, str]) -> list[tuple[str, str]]:
+    aws.dispatch(run, None)
+    aws.dispatch(run, None)  # The schedule may fire twice.
     client, url = boto3.client("sqs"), os.environ["QUEUE_URL"]
     seen: list[tuple[str, str]] = []
     while messages := client.receive_message(
@@ -81,7 +93,7 @@ def test_every_board_gets_one_message_and_each_service_is_a_group() -> None:
             assert message["Attributes"]["MessageGroupId"] == body["source"]
             seen.append((body["source"], body["token"]))
             client.delete_message(QueueUrl=url, ReceiptHandle=message["ReceiptHandle"])
-    assert len(seen) == len(set(seen)) == 90
+    return seen
 
 
 @pytest.mark.usefixtures("board")
@@ -104,6 +116,15 @@ def test_a_new_job_goes_from_the_board_to_one_email(capsys: pytest.CaptureFixtur
     log = capsys.readouterr().out
     assert [json.loads(line)["sent"] for line in log.splitlines()] == [1, 0]
     assert EMAIL not in log
+
+
+def test_the_sent_list_is_read_at_once_and_has_nothing_else() -> None:
+    log, now = aws.TableSentLog(aws.table()), datetime(2026, 12, 29, tzinfo=UTC)
+    names = {f"JOB#lever#x#{number}" for number in range(3)}
+    assert log.known() == set()
+    assert all([log.claim(name, now) for name in names])
+    People(aws.table()).save_application(OWNER, "JOB#lever#x#1", {"id": "JOB#lever#x#1"})
+    assert log.known() == names
 
 
 @pytest.mark.usefixtures("board")

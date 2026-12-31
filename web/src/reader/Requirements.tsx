@@ -28,7 +28,7 @@ const MARKS: Record<Row["state"], [sign: string, meaning: string]> = {
 export function Requirements({ job, flags, profile, today, headings: [Part, Small] }: Props) {
   const [marked, setMarked] = useState<FactName | null>(null);
   const words = useRef<HTMLElement>(null);
-  const lines = useMemo(() => highlight(job.text, job.facts), [job]);
+  const lines = useMemo(() => (job.text ? highlight(job.text, job.facts) : []), [job]);
   const { rows, missing } = readRows(job.facts, flags, profile, today);
   const levels = new Map(rows.map((row) => [row.fact, row.state]));
 
@@ -73,6 +73,9 @@ export function Requirements({ job, flags, profile, today, headings: [Part, Smal
         <Part className="poster reader-part" id="posting-title">
           The posting
         </Part>
+        {!job.text && (
+          <p>This job is from a list that only has its title. Open the posting to read the rest.</p>
+        )}
         {lines.map((line) => {
           const Block = line.heading ? Small : "p";
           return (

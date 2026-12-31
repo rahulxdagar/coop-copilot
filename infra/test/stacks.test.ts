@@ -141,6 +141,7 @@ describe("privacy", () => {
       "dynamodb:DeleteItem",
       "dynamodb:GetItem",
       "dynamodb:PutItem",
+      "dynamodb:Query",
       "dynamodb:UpdateItem",
     ]);
     expect(actions(site).sort()).toEqual([
@@ -234,7 +235,7 @@ describe("the queue", () => {
     alerts.hasResourceProperties("AWS::SQS::Queue", {
       FifoQueue: true,
       ContentBasedDeduplication: true,
-      VisibilityTimeout: 540,
+      VisibilityTimeout: 1080,
       RedrivePolicy: { maxReceiveCount: 3 },
     });
     alerts.hasResourceProperties("AWS::Lambda::EventSourceMapping", {

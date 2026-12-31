@@ -19,8 +19,8 @@ BROKEN = Board(Source.LEVER, "broken", "Broken Inc")
 
 def test_every_company_is_listed_once() -> None:
     boards = load_boards()
-    assert len(boards) == 90
-    assert len({(board.source, board.token) for board in boards}) == 90
+    assert len(boards) == 94
+    assert len({(board.source, board.token) for board in boards}) == 94
 
 
 def test_poll_reports_a_job_once_and_names_the_failed_board(
@@ -49,7 +49,7 @@ def test_poll_reports_a_job_once_and_names_the_failed_board(
     cli.show_jobs(tmp_path, date(2026, 12, 29))
     shown = capsys.readouterr().out
     assert "Copy profile.example.json" in shown
-    assert "1 open, 0 hidden" in shown
+    assert "1 open, 1 of them different jobs" in shown
     assert "=== 1 with no conflict found ===" in shown
 
 
@@ -80,7 +80,7 @@ def test_jobs_with_a_conflict_are_listed_last_with_the_words(
     (tmp_path / "profile.json").write_text(json.dumps(profile | {"years_of_experience": 4}))
     cli.show_jobs(tmp_path, now.date())
     out = capsys.readouterr().out
-    assert out.startswith("3 open, 1 hidden")
+    assert out.startswith("3 open, 2 of them different jobs in software, data or AI")
     assert out.index("B Software Intern") < out.index("1 with a conflict") < out.index("A Software Intern")
     assert "at most 3 years of experience, you have 4" in out
     assert '"Maximum 3 years of experience"' in out
@@ -92,5 +92,5 @@ def test_jobs_with_a_conflict_are_listed_last_with_the_words(
     assert len(list((tmp_path / "outbox").glob("*.html"))) == 1
 
     cli.write_export(tmp_path, now)
-    assert "3 jobs written to" in capsys.readouterr().out
-    assert len(json.loads((tmp_path / "web.json").read_text())["jobs"]) == 3
+    assert "2 jobs written to" in capsys.readouterr().out
+    assert len(json.loads((tmp_path / "web.json").read_text())["jobs"]) == 2

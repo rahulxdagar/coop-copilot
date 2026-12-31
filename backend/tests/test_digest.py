@@ -4,11 +4,12 @@ from pathlib import Path
 
 import pytest
 
-from coop.digest import Email, FileSentLog, NotSent, send_new, write_email
+from coop.digest import MOST_JOBS, Email, FileSentLog, NotSent, send_new, write_email
 from coop.facts import Degree, Months, YearMonth
-from coop.matches import Match, match_all
+from coop.matches import Match, match_all, read_all
 from coop.models import Posting, Source
 from coop.profile import Profile
+from coop.tracking import Tracked
 
 NOW = datetime(2026, 12, 29, 12, tzinfo=UTC)
 ME = Profile(Degree.MASTER, YearMonth(2028, 4), "Example University", 4, Months(4, 12), False)
@@ -18,8 +19,8 @@ JOB = Posting(
 OTHER = replace(JOB, id="2", title="Data Engineer Intern", url="https://example.com/2")
 
 
-def matches(*postings: Posting) -> list[Match]:
-    return match_all(postings, ME, NOW.date())
+def matches(*postings: Posting, me: Profile = ME) -> list[Match]:
+    return match_all(read_all(Tracked(posting, NOW) for posting in postings), me, NOW.date())
 
 
 class Outbox:
@@ -112,7 +113,7 @@ def test_a_job_that_rules_you_out_is_only_counted_until_it_fits(tmp_path: Path) 
     for body in (outbox.sent[0].text, outbox.sent[0].html):
         assert "Backend Intern" not in body
         assert "1 open job rules you out and is not in this email." in body
-    changed = match_all([strict, JOB], replace(ME, years_of_experience=3), NOW.date())
+    changed = matches(strict, JOB, me=replace(ME, years_of_experience=3))
     assert send_new(changed, log, outbox, NOW) == 1
     assert "Backend Intern" in outbox.sent[1].text
 
@@ -137,3 +138,47 @@ def test_posting_cannot_put_its_own_html_or_script_link_in_the_email() -> None:
 def test_quote_in_a_link_cannot_end_the_attribute() -> None:
     html = write_email(matches(replace(JOB, url='https://example.com/"onmouseover="x')), 0).html
     assert 'onmouseover="x' not in html
+
+
+SKILLED = replace(ME, skills=("Python", "React", "Java", "Docker", "SQL"), resumes=(("software", "SWE"),))
+STRONG = replace(
+    JOB, id="5", title="Python Developer Intern", text="Python, React, Java, Docker, SQL and Kafka"
+)
+
+
+def test_the_best_fit_comes_first_with_what_you_have_and_the_resume() -> None:
+    weak = replace(JOB, id="6", company="A first company", title="Software Intern", text="SAP and Kafka")
+    email = write_email(matches(weak, STRONG, me=SKILLED), 0)
+    assert email.subject == "2 new co-op jobs, 1 strong fit"
+    for body in (email.text, email.html):
+        assert body.index("Python Developer Intern") < body.index("A first company")
+        assert "You have: Python, React, Java, Docker, SQL" in body
+        assert "Not on your list:" in body
+        assert "Send: SWE resume" in body
+    assert "STRONG FIT (1)" in email.text
+    assert "LONG SHOTS (1)" in email.text
+
+
+def test_a_job_that_was_sent_from_a_list_is_not_sent_again_from_the_company(tmp_path: Path) -> None:
+    listed = replace(
+        STRONG,
+        source=Source.GITHUB,
+        id="g",
+        text="",
+        url="https://jobs.lever.co/x/5",
+        employment_type="internship",
+    )
+    own = replace(STRONG, url="https://jobs.lever.co/x/5")
+    log, outbox = FileSentLog(tmp_path / "sent.json"), Outbox()
+    assert send_new(matches(listed, me=SKILLED), log, outbox, NOW) == 1
+    assert send_new(matches(listed, own, me=SKILLED), log, outbox, NOW) == 0
+
+
+def test_a_very_long_email_ends_with_the_number_of_the_other_jobs() -> None:
+    many = [
+        replace(STRONG, id=str(n), title=f"Python Developer Intern, team {n}") for n in range(MOST_JOBS + 3)
+    ]
+    email = write_email(matches(*many, me=SKILLED), 0)
+    assert email.subject.startswith("43 new co-op jobs, 43 strong fits")
+    assert email.text.count("https://example.com/1") == MOST_JOBS
+    assert "The web app has 3 more new jobs, which fit less well." in email.text

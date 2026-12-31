@@ -20,6 +20,7 @@ export interface Row {
 }
 
 export const LABELS: Record<FactName, string> = {
+  unread: "What is known",
   deadline: "Deadline",
   start: "Start",
   term_length: "Length",
@@ -48,6 +49,7 @@ const RARE: FactName[] = [
   "clearance",
   "publications",
   "waiting_list",
+  "unread",
 ];
 const WEIGHT: Record<Row["state"], number> = {
   conflict: 0,
@@ -79,7 +81,9 @@ export function readRows(facts: Facts, flags: Flag[], me: Profile, today: Day) {
         rows.push({
           ...row,
           state: "fits",
-          message: "From the job board. The text doesn’t say it.",
+          message: facts.unread?.value
+            ? "From the list that has this job."
+            : "From the job board. The text doesn’t say it.",
         });
       } else rows.push({ ...row, state: isCompared(fact, facts, me) ? "fits" : "info" });
     }
@@ -139,6 +143,8 @@ function asks(facts: Facts, fact: FactName, today: Day): string {
       return "You need published ones";
     case "waiting_list":
       return "Not yet";
+    case "unread":
+      return "Only the title";
   }
 }
 

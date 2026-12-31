@@ -10,23 +10,24 @@ from datetime import date, datetime
 from typing import Any
 
 from coop.facts import Fact, Facts
-from coop.matches import is_software
+from coop.matches import Reading
 from coop.profile import Profile
-from coop.rules import extract
-from coop.tracking import Tracked
+from coop.skills import Skill
 
 
-def export(jobs: Iterable[Tracked], profile: Profile | None, now: datetime, *, sample: bool = False) -> str:
+def export(jobs: Iterable[Reading], profile: Profile | None, now: datetime, *, sample: bool = False) -> str:
     content = {
         "made_at": now.isoformat(timespec="seconds"),
         "sample": sample,
         "profile": profile_as_json(profile) if profile else None,
         "jobs": sorted(map(_job, jobs), key=lambda job: (job["company"].casefold(), job["title"], job["id"])),
     }
-    return json.dumps(content, ensure_ascii=False, indent=1) + "\n"
+    # The sample is in Git, where one line per value shows what changed. The real file has no use for that.
+    space: dict[str, Any] = {"indent": 1} if sample else {"separators": (",", ":")}
+    return json.dumps(content, ensure_ascii=False, **space) + "\n"
 
 
-def _job(job: Tracked) -> dict[str, Any]:
+def _job(job: Reading) -> dict[str, Any]:
     posting = job.posting
     return {
         "id": posting.key,
@@ -36,10 +37,15 @@ def _job(job: Tracked) -> dict[str, Any]:
         "url": posting.url,
         "published": posting.published_at.date().isoformat() if posting.published_at else None,
         "first_seen": job.first_seen.date().isoformat(),
-        "software": is_software(posting),
+        "also": job.also,
         "text": posting.text,
-        "facts": facts_as_json(extract(posting)),
+        "facts": facts_as_json(job.facts),
+        "skills": skills_as_json(job.skills),
     }
+
+
+def skills_as_json(skills: Iterable[Skill]) -> list[dict[str, Any]]:
+    return [{field.name: getattr(skill, field.name) for field in fields(Skill)} for skill in skills]
 
 
 def facts_as_json(facts: Facts) -> dict[str, Any]:
@@ -51,7 +57,9 @@ def _fact(fact: Fact[Any]) -> dict[str, Any]:
 
 
 def profile_as_json(profile: Profile) -> dict[str, Any]:
-    return {field.name: _plain(getattr(profile, field.name)) for field in fields(profile)}
+    return {field.name: _plain(getattr(profile, field.name)) for field in fields(profile)} | {
+        "resumes": dict(profile.resumes)
+    }
 
 
 def _plain(value: Any) -> Any:

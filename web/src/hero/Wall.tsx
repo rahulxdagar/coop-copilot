@@ -5,7 +5,7 @@ import { RollingNumber } from "../ui/RollingNumber.tsx";
 import { monogram, Tile } from "../ui/Tile.tsx";
 
 interface Props {
-  /** Always in the same order, so that a tile flips in its place. */
+  /** The best first. */
   jobs: JudgedJob[];
   /** The jobs that pass the filters. The others turn to their empty side. */
   visible: Set<string>;
@@ -20,34 +20,43 @@ export const VERDICT_NAMES: Record<Verdict, string> = {
   conflict: "Ruled out",
 };
 
-/** Every open job as a tile. */
+/** Six rows, so that the jobs below are near. A phone shows fewer (hero.css). */
+const MOST_TILES = 60;
+
+/** The best open jobs, one tile each. */
 export function Wall({ jobs, visible, verdicts, onVerdict, onOpen }: Props) {
   const [active, setActive] = useState(0);
   const [pointed, setPointed] = useState<string | null>(null);
   const grid = useRef<HTMLDivElement>(null);
   const count = (verdict: Verdict) => jobs.filter((job) => job.verdict === verdict).length;
   const possible = jobs.length - count("conflict");
-  const shown = jobs.find(({ job }) => job.id === pointed);
+  // The tiles stay the ones that were best at first, so that a tile flips in its place.
+  const [places] = useState(() => jobs.slice(0, MOST_TILES).map(({ job }) => job.id));
+  const byId = new Map(jobs.map((judged) => [judged.job.id, judged]));
+  const tiles = places.flatMap((id) => byId.get(id) ?? []);
+  const shown = pointed === null ? undefined : byId.get(pointed);
 
   /** One stop for the Tab key. The arrow keys move inside the wall. */
   function move(event: KeyboardEvent) {
-    const tiles = [...(grid.current?.querySelectorAll<HTMLElement>("button") ?? [])];
-    const first = tiles[0]?.offsetTop;
-    const columns = tiles.filter((tile) => tile.offsetTop === first).length || 1;
+    const buttons = [...(grid.current?.querySelectorAll<HTMLElement>("button") ?? [])].filter(
+      (button) => getComputedStyle(button).display !== "none",
+    );
+    const first = buttons[0]?.offsetTop;
+    const columns = buttons.filter((button) => button.offsetTop === first).length || 1;
     const steps: Record<string, number> = {
       ArrowLeft: -1,
       ArrowRight: 1,
       ArrowUp: -columns,
       ArrowDown: columns,
       Home: -active,
-      End: tiles.length - 1 - active,
+      End: buttons.length - 1 - active,
     };
     const step = steps[event.key];
     if (step === undefined) return;
     event.preventDefault();
-    const next = Math.min(Math.max(active + step, 0), tiles.length - 1);
+    const next = Math.min(Math.max(active + step, 0), buttons.length - 1);
     setActive(next);
-    tiles[next]?.focus();
+    buttons[next]?.focus();
   }
 
   return (
@@ -57,7 +66,7 @@ export function Wall({ jobs, visible, verdicts, onVerdict, onOpen }: Props) {
           <RollingNumber value={possible} />
         </span>
         <span>
-          of {jobs.length} open software jobs
+          of {jobs.length} open jobs
           <br />
           don’t rule you out
         </span>
@@ -68,18 +77,18 @@ export function Wall({ jobs, visible, verdicts, onVerdict, onOpen }: Props) {
       {/* biome-ignore lint/a11y/useSemanticElements: a fieldset is for form fields, and these open jobs */}
       <div
         ref={grid}
-        className={jobs.length > 30 ? "wall-grid many" : "wall-grid"}
+        className={tiles.length > 30 ? "wall-grid many" : "wall-grid"}
         role="group"
-        aria-label="All jobs. Use the arrow keys to move."
+        aria-label="Jobs, the best first. Use the arrow keys to move."
         onKeyDown={move}
         onPointerLeave={() => setPointed(null)}
       >
-        {jobs.map(({ job, verdict }, index) => (
+        {tiles.map(({ job, verdict }, index) => (
           <button
             key={job.id}
             type="button"
             className={visible.has(job.id) ? "wall-tile" : "wall-tile off"}
-            tabIndex={index === Math.min(active, jobs.length - 1) ? 0 : -1}
+            tabIndex={index === Math.min(active, tiles.length - 1) ? 0 : -1}
             aria-label={`${monogram(job.company)}, ${job.company}, ${job.title}: ${VERDICT_NAMES[verdict]}`}
             onClick={() => onOpen(job.id)}
             onFocus={() => {
@@ -99,7 +108,7 @@ export function Wall({ jobs, visible, verdicts, onVerdict, onOpen }: Props) {
             <b>{shown.job.company}</b> {shown.flags[0]?.message ?? shown.job.title}
           </>
         ) : (
-          "Each tile is a job. Pick one to read why."
+          "Each tile is a job, the best first. Pick one."
         )}
       </p>
       <div className="legend">

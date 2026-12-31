@@ -2,14 +2,25 @@ import { describe, expect, it } from "vitest";
 import file from "../../public/data/jobs.json";
 import { readView, writeView } from "../data/address.ts";
 import type { Job, Profile } from "../data/types.ts";
-import { findFlags, verdict } from "../profile/flags.ts";
-import { choices, type JudgedJob, matches, NO_FILTERS, order, termOf, waysOut } from "./filter.ts";
+import cases from "../profile/cases.json";
+import {
+  choices,
+  groupOf,
+  type JudgedJob,
+  judge,
+  matches,
+  NO_FILTERS,
+  order,
+  termOf,
+  waysOut,
+} from "./filter.ts";
 import { placeLabel, placesOf } from "./places.ts";
 
-const jobs: JudgedJob[] = (file.jobs as Job[]).map((job) => {
-  const flags = findFlags(job.facts, file.profile as Profile, "2026-12-29");
-  return { job, flags, verdict: verdict(flags) };
-});
+const TODAY = "2026-12-29";
+const me = file.profile as Profile;
+const judgeAll = (profile: Profile): JudgedJob[] =>
+  (file.jobs as Job[]).map((job) => judge(job, profile, TODAY));
+const jobs = judgeAll(me);
 const at = (...locations: string[]) => ({ locations });
 
 describe("places", () => {
@@ -81,14 +92,41 @@ describe("filters", () => {
     ]);
   });
 
-  it("puts the jobs that rule you out last", () => {
-    const verdicts = order(jobs).map((job) => job.verdict);
-    expect(verdicts).toEqual(
-      verdicts.toSorted((a, b) => {
-        const rank = ["clear", "check", "conflict"];
-        return rank.indexOf(a) - rank.indexOf(b);
-      }),
-    );
+  it("puts the best fit first and the jobs that rule you out last", () => {
+    const groups = [...new Set(order(jobs).map(groupOf))];
+    expect(groups).toEqual(["strong", "good", "long shot", "conflict"]);
+    const strong = order(jobs).filter((job) => groupOf(job) === "strong");
+    const named = strong.filter(({ job }) => job.facts.start.value);
+    expect(strong.slice(0, named.length)).toEqual(named);
+    const points = named.map(({ fit }) => fit?.points ?? 0);
+    expect(points).toEqual(points.toSorted((a, b) => b - a));
+  });
+
+  it.each(cases.orders.map((ids, index) => ({ ids, profile: cases.profiles[index] as Profile })))(
+    "has the same order as the emails",
+    ({ ids, profile }) => {
+      expect(order(judgeAll(profile)).map(({ job }) => job.id)).toEqual(ids);
+    },
+  );
+
+  it("goes by verdict for somebody without a list of skills", () => {
+    const { skills: _, ...before } = me;
+    for (const profile of [before, { ...me, skills: [] }]) {
+      const groups = [...new Set(order(judgeAll(profile)).map(groupOf))];
+      expect(groups).toEqual(["clear", "check", "conflict"]);
+    }
+  });
+
+  it("finds the jobs about data and AI", () => {
+    const some = find({ kinds: ["data", "ai"] });
+    expect(some.length).toBeGreaterThan(1);
+    expect(some.length + find({ kinds: ["software"] }).length).toBe(jobs.length);
+    expect(some.every(({ fit }) => fit?.kind !== "software")).toBe(true);
+    expect(choices(jobs, NO_FILTERS, "kinds").map(({ name }) => name)).toEqual([
+      "software",
+      "data",
+      "ai",
+    ]);
   });
 
   it("offers a way out of an empty result", () => {
@@ -108,11 +146,12 @@ it("a view survives the trip through the address", () => {
       search: "c++ & rust",
       places: ["Montréal", "Toronto"],
       terms: ["Doesn't say"],
+      kinds: ["ai" as const],
       verdicts: ["clear" as const],
     },
     job: "lever/a b/1",
   };
   expect(readView(writeView(view))).toEqual(view);
   expect(writeView({ page: "jobs", filters: NO_FILTERS, job: null })).toBe("");
-  expect(readView("?show=nonsense").filters.verdicts).toEqual([]);
+  expect(readView("?show=nonsense&kind=chips").filters).toEqual(NO_FILTERS);
 });

@@ -116,6 +116,16 @@ export function isUntouched({ stage, next_day, resume, notes, posting }: Applica
   );
 }
 
+/** The jobs you follow, by every id that the job has now. Lists can have it under other ids than you saved. */
+export function followed(applications: Application[], jobs: Job[]): Map<string, Application> {
+  const byId = new Map(applications.map((one) => [one.id, one]));
+  for (const { id, also = [] } of jobs) {
+    const mine = also.map((other) => byId.get(other)).find(Boolean);
+    if (mine && !byId.has(id)) byId.set(id, mine);
+  }
+  return byId;
+}
+
 export function put(applications: Application[], changed: Application): Application[] {
   return applications.some((one) => one.id === changed.id)
     ? applications.map((one) => (one.id === changed.id ? changed : one))

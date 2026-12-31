@@ -11,7 +11,13 @@ export const DEFAULT_PROFILE: Profile = {
   available_from: null,
   speaks_french: false,
   in_coop_program: true,
+  skills: [],
+  resumes: {},
 };
+
+function isTexts(value: unknown): boolean {
+  return Array.isArray(value) && value.every((text) => typeof text === "string");
+}
 
 export function isProfile(value: unknown): value is Profile {
   const profile = value as Profile | null;
@@ -30,6 +36,11 @@ export function isProfile(value: unknown): value is Profile {
       (Number.isInteger(profile.available_from.year) &&
         Number.isInteger(profile.available_from.month))) &&
     ["boolean", "undefined"].includes(typeof profile.speaks_french) &&
-    ["boolean", "undefined"].includes(typeof profile.in_coop_program)
+    ["boolean", "undefined"].includes(typeof profile.in_coop_program) &&
+    (profile.skills === undefined || isTexts(profile.skills)) &&
+    (profile.resumes === undefined ||
+      (typeof profile.resumes === "object" &&
+        profile.resumes !== null &&
+        isTexts(Object.values(profile.resumes))))
   );
 }

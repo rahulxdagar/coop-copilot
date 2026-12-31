@@ -27,7 +27,7 @@ from coop.companies import load_boards
 from coop.digest import Email, NotSent, send_new
 from coop.export import export
 from coop.http import FetchError
-from coop.matches import is_software, match_all
+from coop.matches import match_all, read_all
 from coop.models import Board, Source
 from coop.people import OWNER, People, key
 from coop.polling import PAUSE_SECONDS
@@ -42,6 +42,9 @@ type Event = dict[str, Any]
 
 BATCH = 10
 """The most messages that one call to the queue can take."""
+EVERY_HOURS = 3
+_RARELY = (Source.FREEHIRE,)
+"""It is a free service for people, and one check takes 35 requests."""
 RETRY_SECONDS = 30
 LONGEST_RETRY_SECONDS = 15 * 60
 JOBS_KEY = "jobs.json.gz"
@@ -56,7 +59,9 @@ def dispatch(event: Event, _context: object) -> None:
     queue drops a message that it has just seen: if the schedule fires twice, the boards are checked once.
     """
     queue = client("sqs")
-    for boards in batched(load_boards(), BATCH, strict=False):
+    hour = datetime.fromisoformat(event["run"]).hour
+    now = (board for board in load_boards() if board.source not in _RARELY or hour % EVERY_HOURS == 0)
+    for boards in batched(now, BATCH, strict=False):
         answer = queue.send_message_batch(
             QueueUrl=os.environ["QUEUE_URL"],
             Entries=[
@@ -112,17 +117,16 @@ def digest(_event: Event, _context: object) -> None:
     now = datetime.now(UTC)
     store = BucketStore(client("s3"))
     jobs = open_jobs(load_boards(), store)
-    store.save_jobs(export(jobs, None, now))
-    postings = [job.posting for job in jobs]
-    software = [posting for posting in postings if is_software(posting)]
+    readings = read_all(jobs)
+    store.save_jobs(export(readings, None, now))
     today = now.astimezone(ZoneInfo(os.environ["TIME_ZONE"])).date()
     count = send_new(
-        match_all(software, People(table()).profile(OWNER), today),
+        match_all(readings, People(table()).profile(OWNER), today),
         TableSentLog(table()),
         SesMailer(client("sesv2"), os.environ["EMAIL"]),
         now,
     )
-    log(open=len(postings), software=len(software), sent=count)
+    log(open=len(jobs), software=len(readings), sent=count)
 
 
 class BucketStore:
@@ -158,11 +162,28 @@ class BucketStore:
             return None
 
 
+_SENT = "SENT#"
+
+
 class TableSentLog:
     """The sent log in DynamoDB. The table refuses the second claim, even at the same moment."""
 
     def __init__(self, table: Table) -> None:
         self._table = table
+
+    def known(self) -> set[str]:
+        question: dict[str, Any] = {
+            "KeyConditionExpression": "pk = :pk AND begins_with(sk, :sk)",
+            "ExpressionAttributeValues": {":pk": key(OWNER), ":sk": _SENT},
+            "ProjectionExpression": "sk",
+        }
+        names: set[str] = set()
+        while True:
+            page = self._table.query(**question)
+            names |= {str(row["sk"]).removeprefix(_SENT) for row in page["Items"]}
+            if "LastEvaluatedKey" not in page:
+                return names
+            question["ExclusiveStartKey"] = page["LastEvaluatedKey"]
 
     def claim(self, job: str, now: datetime) -> bool:
         try:
@@ -187,7 +208,7 @@ class TableSentLog:
             self._table.delete_item(Key=self._key(job))
 
     def _key(self, job: str) -> dict[str, str]:
-        return {"pk": key(OWNER), "sk": f"SENT#{job}"}
+        return {"pk": key(OWNER), "sk": _SENT + job}
 
 
 class SesMailer:

@@ -7,5 +7,7 @@
   "citizen_or_permanent_resident": false,
   "available_from": "2027-05",
   "speaks_french": false,
-  "in_coop_program": true
+  "in_coop_program": true,
+  "skills": ["Python", "Git", "SQL", "React", "REST APIs", "Machine learning"],
+  "resumes": { "software": "Software", "data": "Data", "ai": "AI" }
 }

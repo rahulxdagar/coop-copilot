@@ -66,7 +66,7 @@ export function TrackerPage(props: Props) {
   const { applications } = tracker;
 
   const all = useMemo<Tracked[]>(() => {
-    const open = new Set(openJobs.map((job) => job.id));
+    const open = new Set(openJobs.flatMap(({ id, also = [] }) => [id, ...also]));
     return applications.map((one) => {
       if (!one.posting) return { one, flags: [], verdict: "own", isGone: false };
       // A deadline that passed after you applied is no longer against you.

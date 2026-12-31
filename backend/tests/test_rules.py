@@ -10,6 +10,7 @@ from coop.facts import (
     Degree,
     Education,
     Experience,
+    Fact,
     Facts,
     Graduation,
     Method,
@@ -79,6 +80,8 @@ def test_length_without_context_is_unclear() -> None:
         "We can adjust up to two weeks earlier for students returning to school before the program concludes.",
         "3 weeks paid vacation for full-time employees",  # made up
         "6 months of experience as an intern",  # made up
+        "Si vous détenez un permis d’étudiant international, les délais de vérification de sécurité peuvent prendre"
+        " jusqu’à 8 semaines.",
     ],
 )
 def test_other_months_and_weeks_are_not_the_term(text: str) -> None:
@@ -96,6 +99,16 @@ def test_other_months_and_weeks_are_not_the_term(text: str) -> None:
         ("Intern", "for 12 weeks beginning January, February, or March 2027", Start(2027, 1, None)),
         ("Intern", "It will run from mid-May through mid-November 2027", Start(2027, 5, None)),
         ("Intern", "for the Winter 2027 term, starting in January.", Start(2027, None, Season.WINTER)),
+        ("2027 Summer Student Opportunities, 4 months", "", Start(2027, None, Season.SUMMER)),
+        ("2027 CFO, Summer AI & Data Scientist Intern (12 Months)", "", Start(2027, None, Season.SUMMER)),
+        ("Summer Intern 2027 - Global Macro Research Analyst", "", Start(2027, None, Season.SUMMER)),
+        ("Java Developer Intern - Hiver/Winter 2027", "", Start(2027, None, Season.WINTER)),
+        ("Intern", "for 12 weeks, starting May/June 2027.", Start(2027, 5, None)),
+        (
+            "Intern",
+            "A co-op starting May 2027\nApplicants will hear back from a recruiter by January 2027.",
+            Start(2027, 5, None),
+        ),
     ],
 )
 def test_start(title: str, text: str, start: Start) -> None:
@@ -110,10 +123,20 @@ def test_title_and_text_that_disagree_are_unclear() -> None:
 
 @pytest.mark.parametrize(
     "title",
-    ["Software Engineer, Intern (Summer)", "AI/ML Engineer Intern (2027)", "Intern (Winter/Spring 2027)"],
+    [
+        "Software Engineer, Intern (Summer)",
+        "AI/ML Engineer Intern (2027)",
+        "Intern (Winter/Spring 2027)",
+        "Shell Assessed Internship Programme (January/May 2027)",
+    ],
 )
 def test_half_a_start_date_is_unclear(title: str) -> None:
     assert read(title=title).start.status is Status.UNCLEAR
+
+
+def test_a_period_that_can_move_is_unclear() -> None:
+    text = "Indicative internship period: [April–October 2027, other periods possible]."
+    assert read(text).start.status is Status.UNCLEAR
 
 
 @pytest.mark.parametrize(
@@ -137,6 +160,7 @@ def test_other_dates_are_not_the_start(text: str) -> None:
         ("Maximum 3 years of experience", Experience(None, 3)),  # made up
         ("At least one year of experience with Python", Experience(1, None)),  # made up
         ("3+ years of professional experience", Experience(3, None)),  # made up
+        ("Typically between 1- 2 years of relevant intern or project work experience", Experience(1, 2)),
     ],
 )
 def test_experience(text: str, years: Experience) -> None:
@@ -150,6 +174,9 @@ def test_experience(text: str, years: Experience) -> None:
         "in a related technical field, with 3+ years completed and returning to studies after the internship.",
         "We’ve built a reputation as the global market leader for geolocation compliance solutions for over 10 years.",
         "Our team has a combined 40 years of experience",  # made up
+        "With over 80 years of experience, SNCF Voyageurs operates under multiple commercial brands",
+        "As a full-time employee, we would require 5 - 7 years of experience, however we are looking for motivated"
+        " individuals with a strong desire to learn.",
         "Preferred:\n3 years of experience with Go",  # made up
     ],
 )
@@ -226,6 +253,18 @@ def test_graduation(text: str, first: tuple[int, int] | None, last: tuple[int, i
     assert read(text).graduation.value == expected
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "* If you are not returning back to school (i.e. are graduating in August 2027), you must require the full"
+        " 4-months work term as a mandatory component to in order to graduate successfully.",
+        "with an expected graduation date of April 2029 preferred",
+    ],
+)
+def test_a_graduation_date_that_nobody_needs(text: str) -> None:
+    assert read(text).graduation.status is Status.UNKNOWN
+
+
 def test_returning_to_school() -> None:
     assert read("Intent to return to the degree program after the internship/co-op.").returns_to_school.value
     assert read("have at least one semester of school remaining post internship").returns_to_school.value
@@ -271,6 +310,18 @@ def test_work_authorization(text: str, answer: WorkAuthorization) -> None:
 def test_equal_opportunity_text_is_not_a_work_rule() -> None:
     text = "considered regardless of race, religion, national origin, citizenship status or veteran status"
     assert read(text).work_authorization.status is Status.UNKNOWN
+    text = "SOTI is home to many faiths, cultures, and nationalities."
+    assert read(text).work_authorization.status is Status.UNKNOWN
+
+
+def test_citizens_who_only_come_first_are_unclear() -> None:
+    text = "preference may be given to Canadian citizens and permanent residents."
+    assert read(text).work_authorization.status is Status.UNCLEAR
+
+
+def test_a_work_permit_is_enough_next_to_citizenship() -> None:
+    text = "you are confirming you possess either a Canadian citizenship, permanent resident status or work permit."
+    assert read(text).work_authorization.value is WorkAuthorization.MUST_BE_AUTHORIZED
 
 
 def test_sentences_without_a_space_between_them_are_still_separate() -> None:
@@ -280,9 +331,36 @@ def test_sentences_without_a_space_between_them_are_still_separate() -> None:
     assert facts.graduation.quotes == ("graduating between Fall 2027 to Summer 2028.",)
 
 
-def test_an_empty_posting_is_all_unknown() -> None:
+def test_a_posting_without_a_text_is_marked_and_the_rest_is_unknown() -> None:
     facts = read()
-    assert {getattr(facts, name).status for name in Facts.__dataclass_fields__} == {Status.UNKNOWN}
+    assert facts.unread.value
+    others = [name for name in Facts.__dataclass_fields__ if name != "unread"]
+    assert {getattr(facts, name).status for name in others} == {Status.UNKNOWN}
+    assert read("Join us").unread.status is Status.UNKNOWN
+
+
+def listed(
+    title: str = "Intern", text: str = "", terms: tuple[str, ...] = (), degrees: tuple[str, ...] = ()
+) -> Facts:
+    return extract(
+        Posting(Source.GITHUB, "b", "1", "C", title, (), "", text, terms=terms, degrees=degrees)
+    )  # made up
+
+
+def test_the_term_of_a_list_counts_if_the_posting_does_not_say() -> None:
+    summer = Start(2027, None, Season.SUMMER)
+    assert listed(terms=("Summer 2027",)).start == Fact(summer, (), Status.FOUND, Method.FIELD)
+    assert listed(terms=("Summer 2027", "Fall 2027")).start.status is Status.UNCLEAR
+    assert listed("Intern, Winter 2027", terms=("Summer 2027",)).start.value == Start(
+        2027, None, Season.WINTER
+    )
+
+
+def test_the_degrees_of_a_list_count_only_without_a_text() -> None:
+    assert listed(degrees=("Bachelor's", "PhD")).education.value == Education((B, P), enrolled=True)
+    assert listed("PhD Intern", degrees=("Bachelor's",)).education.value == Education((P,), enrolled=True)
+    assert listed(degrees=("MBA",)).education.status is Status.UNCLEAR
+    assert listed(text="Join us", degrees=("Bachelor's",)).education.status is Status.UNKNOWN
 
 
 def test_every_quote_is_word_for_word_in_the_posting() -> None:
@@ -446,6 +524,7 @@ def test_french_is_asked(text: str) -> None:
         "You will work with the whole team in Montreal.\nLa maîtrise du français est un atout.",  # made up
         "Strong communication skills",
         "Preferred\nFluency in French",  # made up
+        "Desirable requirements: A working knowledge of a second language (Arabic, Chinese, French, or Spanish).",
     ],
 )
 def test_french_is_not_asked(text: str) -> None:
@@ -460,6 +539,9 @@ def test_french_is_not_asked(text: str) -> None:
         "Basic French is required",  # made up
         "Fluent English and beginner-level French",  # made up
         "Notions de français",  # made up
+        "Good communications skills in English and French (or willingness to learn)",
+        "Candidates considered for a Quebec position must be fluent in French.",
+        "Montreal posting additionally requires fluency in French.",
         "Ce stage vous permettra de mettre en pratique vos connaissances et de créer du contenu.",
     ],
 )
@@ -532,6 +614,8 @@ def test_waiting_list() -> None:
         "There is no immediate opening at this time, but candidates may be contacted."
     ).waiting_list.value
     assert not read("Building a talent pipeline that is inspiring to the team").waiting_list.value
+    assert not read("Join our Talent Community").waiting_list.value
+    assert not read("From our expansive client base to growing talent pool").waiting_list.value
 
 
 @pytest.mark.parametrize(

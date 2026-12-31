@@ -84,6 +84,52 @@
   }
 }
 
+.fit-words {
+  font-size: 1.0625rem;
+}
+
+.resume {
+  padding: 0.1em 0.35em;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.mix {
+  display: flex;
+  margin: 16px 0;
+  border: var(--line);
+}
+
+.mix li {
+  flex-basis: 0;
+  min-width: max-content;
+  padding: 6px 10px;
+  transition: flex-grow var(--settle);
+}
+
+.mix li + li {
+  border-left: var(--line);
+}
+
+.mix .software {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.mix .data {
+  background: repeating-linear-gradient(-45deg, transparent 0 5px, rgb(20 19 15 / 13%) 5px 7px);
+}
+
+.fit-words + .skills {
+  margin-top: 16px;
+}
+
+.fit-note {
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
 .asks {
   border-top: var(--line);
 }

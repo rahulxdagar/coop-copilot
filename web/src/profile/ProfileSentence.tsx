@@ -1,13 +1,16 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { Profile, YearMonth } from "../data/types.ts";
+import type { Job, Profile, YearMonth } from "../data/types.ts";
 import { addMonths, describeYears, fromMonthCount, monthCount, shortMonth } from "./describe.ts";
 import { isInCoop, laterThan } from "./flags.ts";
+import { SkillsDialog } from "./SkillsDialog.tsx";
 
 interface Props {
   profile: Profile;
   onChange: (profile: Profile) => void;
   /** The month the jobs were collected. Nobody here graduates before it. */
   today: YearMonth;
+  /** Their skills are the ones to pick from. */
+  jobs: Job[];
 }
 
 const MONTHS_AHEAD = 72;
@@ -16,7 +19,7 @@ const WAIT_MONTHS = 24;
 const LENGTHS = Array.from({ length: 16 }, (_, index) => index + 1);
 
 /** The profile as one sentence with blanks. Every change is applied right away. */
-export function ProfileSentence({ profile, onChange, today }: Props) {
+export function ProfileSentence({ profile, onChange, today, jobs }: Props) {
   const set = (change: Partial<Profile>) => onChange({ ...profile, ...change });
 
   const graduation = monthCount(profile.graduation);
@@ -149,7 +152,8 @@ export function ProfileSentence({ profile, onChange, today }: Props) {
         ]}
         onChange={(answer) => set({ citizen_or_permanent_resident: answer === "yes" })}
       />{" "}
-      a Canadian citizen or permanent resident.
+      a Canadian citizen or permanent resident, and I have{" "}
+      <SkillsDialog jobs={jobs} profile={profile} onChange={onChange} />.
     </div>
   );
 }

@@ -8,6 +8,7 @@ import {
   type Application,
   agenda,
   finish,
+  followed,
   inStage,
   isTracker,
   move,
@@ -28,6 +29,15 @@ describe("the tracker", () => {
     expect(saved).toMatchObject({ stage: "saved", next_day: "2027-01-05", place: "Montréal" });
     expect(saved.posting?.text).toContain("300 people order lunch");
     expect(track(job("Caribou Compute"), TODAY).next_day).toBeNull();
+  });
+
+  it("knows a job again when it comes from another place", () => {
+    const moved: Job = { ...job("Gravy Boat"), id: "JOB#lever#new", also: [saved.id] };
+    const mine = followed([saved], [moved, job("Caribou Compute")]);
+    expect(mine.get(moved.id)).toBe(saved);
+    expect(mine.get(job("Caribou Compute").id)).toBeUndefined();
+    const both = track(moved, TODAY);
+    expect(followed([saved, both], [moved]).get(moved.id)).toBe(both);
   });
 
   it("gives every stage its own date", () => {

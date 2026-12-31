@@ -46,14 +46,14 @@ export const JOBS_FILE = "jobs.json.gz";
 export function pythonFunction(
   scope: Construct,
   name: string,
-  props: Pick<FunctionProps, "description" | "handler" | "timeout" | "environment">,
+  props: Pick<FunctionProps, "description" | "handler" | "timeout" | "environment" | "memorySize">,
 ) {
   return new Lambda(scope, name, {
+    memorySize: 512,
     ...props,
     code: Code.fromAsset(CODE, { exclude: ["**/__pycache__"] }),
     runtime: Runtime.PYTHON_3_14,
     architecture: Architecture.ARM_64,
-    memorySize: 512,
     logGroup: new LogGroup(scope, `${name}Log`, {
       retention: RetentionDays.ONE_WEEK,
       removalPolicy: RemovalPolicy.DESTROY,
@@ -93,7 +93,8 @@ export class AlertsStack extends Stack {
       removalPolicy: RemovalPolicy.DESTROY,
     });
 
-    const checkTime = Duration.seconds(90);
+    // Freehire takes the longest: about 26 pages in a minute.
+    const checkTime = Duration.minutes(3);
     const failed = new Queue(this, "FailedBoards", {
       fifo: true,
       enforceSSL: true,
@@ -116,12 +117,14 @@ export class AlertsStack extends Stack {
       description: string,
       timeout: Duration,
       environment: Record<string, string>,
+      memorySize = 512,
     ) =>
       pythonFunction(this, name, {
         description,
         handler: `coop.aws.${name.toLowerCase()}`,
         timeout,
         environment,
+        memorySize,
       });
 
     const dispatch = lambda("Dispatch", "Puts every board on the queue", Duration.seconds(30), {
@@ -131,12 +134,14 @@ export class AlertsStack extends Stack {
       BUCKET: bucket.bucketName,
       QUEUE_URL: boards.queueUrl,
     });
-    const digest = lambda("Digest", "Emails the new jobs", Duration.minutes(2), {
-      BUCKET: bucket.bucketName,
-      TABLE: table.tableName,
-      EMAIL: email,
-      TIME_ZONE,
-    });
+    // It reads about 3,000 postings. With more memory Lambda also gives more processor, so it takes less time.
+    const digest = lambda(
+      "Digest",
+      "Emails the new jobs",
+      Duration.minutes(5),
+      { BUCKET: bucket.bucketName, TABLE: table.tableName, EMAIL: email, TIME_ZONE },
+      1024,
+    );
 
     // Each function may do only what it needs.
     boards.grantSendMessages(dispatch);
@@ -150,6 +155,7 @@ export class AlertsStack extends Stack {
     table.grant(
       digest,
       "dynamodb:GetItem",
+      "dynamodb:Query",
       "dynamodb:PutItem",
       "dynamodb:UpdateItem",
       "dynamodb:DeleteItem",

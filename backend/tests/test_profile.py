@@ -5,7 +5,7 @@ import pytest
 
 from coop.facts import Degree, Months, YearMonth
 from coop.models import Posting, Source
-from coop.profile import Level, Profile, flags, load_profile
+from coop.profile import Level, Profile, flags, load_profile, profile_from_json
 from coop.rules import extract
 from coop.topics import Topic, topic
 
@@ -87,7 +87,7 @@ def test_conflict(text: str, message: str) -> None:
         "This job is only open to students of Example University",
         "Must be legally authorized to work in Canada",
         "Duration: 8 months\nStarting in May 2027\nMust return to school after the internship",
-        "",
+        "Join us",
     ],
 )
 def test_no_conflict(text: str) -> None:
@@ -105,6 +105,7 @@ def test_no_conflict(text: str) -> None:
             "Our 12-week internship program",
             "Lasts 3 months, you want 4 to 12 months. Ask if your school accepts it",
         ),
+        ("1 to 2 years of experience", "Asks for 1 to 2 years of experience, you have 4"),
         ("Internship in spring 2027", "Spring can mean January, and you can start in May 2027"),
         ("We have an immediate internship opening", "They want somebody soon, you can start in May 2027"),
         ("We support a French-speaking work environment", "You may need French"),
@@ -142,6 +143,38 @@ def test_somebody_else_has_no_problem_with_it(text: str) -> None:
         ME, citizen_or_permanent_resident=True, available_from=None, speaks_french=True, in_coop_program=True
     )
     assert flags(extract(posting(text)), somebody, TODAY) == ()
+
+
+def test_a_job_without_a_text_has_to_be_opened() -> None:
+    [flag] = flags(extract(posting("")), ME, TODAY)
+    assert (flag.level, flag.message) == (Level.CHECK, "Only the title was read, so open the posting")
+
+
+def test_the_web_app_can_save_skills_and_resumes() -> None:
+    saved = {
+        "degree": "master",
+        "graduation": {"year": 2028, "month": 4},
+        "school": "",
+        "years_of_experience": 1,
+        "wanted_months": {"minimum": 4, "maximum": 8},
+        "citizen_or_permanent_resident": False,
+        "skills": ["Python", "SQL"],
+        "resumes": {"software": "SWE"},
+    }
+    me = profile_from_json(saved)
+    assert (me.skills, me.resumes) == (("Python", "SQL"), (("software", "SWE"),))
+    mistakes: tuple[dict[str, object], ...] = (
+        {"skills": "Python"},
+        {"skills": [1]},
+        {"skills": ["x" * 61]},
+        {"skills": ["x"] * 301},
+        {"resumes": {"chips": "A"}},
+        {"resumes": {"ai": ""}},
+        {"resumes": []},
+    )
+    for wrong in mistakes:
+        with pytest.raises(ValueError, match=r"skill|resume"):
+            profile_from_json(saved | wrong)
 
 
 def test_being_available_since_last_month_is_no_problem() -> None:

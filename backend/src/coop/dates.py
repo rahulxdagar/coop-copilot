@@ -86,11 +86,19 @@ DAY = re.compile(
     rf"(?:,?\s*(?P<year>{FULL_YEAR}))?",
     re.IGNORECASE,
 )
+_TWO_MONTHS = re.compile(rf"\b(?P<first>{MONTH})\s*/\s*(?P<second>{MONTH})\s*{FULL_YEAR}", re.IGNORECASE)
 YEAR_ALONE = re.compile(rf"\b(?P<year>{FULL_YEAR})")
 
 
 def month_number(name: str) -> int:
     return _MONTHS[name.rstrip(".").casefold()]
+
+
+def names_two_terms(text: str) -> bool:
+    """ "January/May 2027" are two terms, and "May/June 2027" is one."""
+    if match := _TWO_MONTHS.search(text):
+        return month_number(match["second"]) - month_number(match["first"]) > 1
+    return False
 
 
 def day_after(match: re.Match[str], earliest: date | None) -> date | None:

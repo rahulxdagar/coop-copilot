@@ -19,6 +19,7 @@ from coop.dates import (
     YEAR_ALONE,
     day_after,
     month_number,
+    names_two_terms,
     periods,
     season_named,
     year_number,
@@ -32,7 +33,9 @@ from coop.facts import (
     Graduation,
     Method,
     Months,
+    Season,
     Start,
+    Status,
     WorkAuthorization,
     found,
     unclear,
@@ -48,9 +51,9 @@ def extract(posting: Posting) -> Facts:
     parts = tuple(sentences(posting))
     return Facts(
         term_length=term_length(parts),
-        start=start(parts, posting.published_at),
+        start=start(parts, posting.published_at, posting.terms),
         experience=experience(parts),
-        education=education(parts),
+        education=education(parts) if posting.text else _listed_degrees(parts, posting.degrees),
         graduation=graduation(parts),
         returns_to_school=returns_to_school(parts),
         school=school(parts),
@@ -63,6 +66,7 @@ def extract(posting: Posting) -> Facts:
         clearance=_asks(_CLEARANCE, parts),
         publications=_asks(_PUBLICATIONS, parts, unless=_OR_OTHER_PROOF),
         waiting_list=_asks(_WAITING_LIST, parts),
+        unread=Fact() if posting.text else found(True, method=Method.FIELD),
     )
 
 
@@ -80,13 +84,13 @@ _DURATION = re.compile(
     re.IGNORECASE,
 )
 _ABOUT_THE_JOB = re.compile(
-    r"\b(intern|internships?|co-?op|stage|term|duration|length|assignment|placement|program|position|contract"
+    r"\b(interns?\b|internship|co-?op|stage|term|duration|length|assignment|placement|program|position|contract"
     r"|availab|commit|full[- ]time|durée)",
     re.IGNORECASE,
 )
 _NOT_THE_JOB = re.compile(
     r"\b(experience|vacation|holidays?|leave|time off|notice|probation|parental|within|every|first|past|last"
-    r"|ago|old|bonus|remotely|abroad|vest|coverage|earlier|later)\b",
+    r"|ago|old|bonus|remotely|abroad|vest|coverage|earlier|later|prendre|(can|may) take)\b",
     re.IGNORECASE,
 )
 _AT_LEAST = re.compile(r"\b(minimum|at least|min|au moins)\b(\W+\w+){0,3}\W*$", re.IGNORECASE)
@@ -162,15 +166,21 @@ def _digits(text: str) -> int:
 # --- When ---
 
 _OTHER_DATE = re.compile(
-    r"graduat|diplôm|fin d'études|deadline|apply (by|before)|applications? |interview|posted|recently|hired",
+    r"graduat|diplôm|fin d'études|deadline|apply (by|before)|applications? |interview|posted|recently|hired"
+    r"|job posting|hear back",
     re.IGNORECASE,
 )
 _START_BEFORE = re.compile(r"\b(start|begin|commenc|début|démarr|from\b|available)", re.IGNORECASE)
 _START_AFTER = re.compile(r"^\W*start\b", re.IGNORECASE)
-_TERM_WORD = re.compile(r"\b(term|intern|co-?op|stage|stagiaire|semester|session|program)", re.IGNORECASE)
+_TERM_WORD = re.compile(
+    r"\b(term|interns?\b|internship|co-?op|stage|stagiaire|semester|session|program)", re.IGNORECASE
+)
 _SEVERAL_SEASONS = re.compile(
     rf"\b{SEASON}\s*(?:{YEAR})?\s*(?:,|/|&|\b(?:or|and|et|ou)\b)+\s*(?:(?:or|and|&)\s*)?{SEASON}\s*{YEAR}",
     re.IGNORECASE,
+)
+_OTHER_DATES_TOO = re.compile(
+    r"\bother (periods?|dates?|terms?) (are )?(possible|available|considered)\b", re.IGNORECASE
 )
 _SEASON_TERM = re.compile(rf"\b{SEASON}\W*(?:co-?op|term|session|intern)", re.IGNORECASE)
 _SEASON_OR_YEAR = re.compile(rf"\b{SEASON}|{YEAR_ALONE.pattern}", re.IGNORECASE)
@@ -184,13 +194,32 @@ def _may_date_the_job(part: Sentence) -> bool:
     return part.in_title or not _OTHER_DATE.search(part.text)
 
 
-def start(parts: Sequence[Sentence], published_at: datetime | None = None) -> Fact[Start]:
+def start(
+    parts: Sequence[Sentence], published_at: datetime | None = None, terms: Sequence[str] = ()
+) -> Fact[Start]:
+    """What the posting says wins over the terms of a list."""
+    said = _start_said(parts, published_at)
+    if said.status is not Status.UNKNOWN:
+        return said
+    listed = [match for term in terms if (match := SEASON_YEAR.fullmatch(term))]
+    if len(listed) != 1:
+        return Fact(status=Status.UNCLEAR) if listed else said
+    (match,) = listed
+    value = Start(year_number(match["year"]), None, season_named(match["season"]))
+    return found(value, method=Method.FIELD)
+
+
+def _start_said(parts: Sequence[Sentence], published_at: datetime | None) -> Fact[Start]:
     months: list[tuple[Start, str]] = []
     seasons: list[tuple[Start, str]] = []
     vague: list[str] = []
     for part in filter(_may_date_the_job, parts):
         about_the_term = part.in_title or bool(_TERM_WORD.search(part.text))
-        if about_the_term and _SEVERAL_SEASONS.search(part.text):
+        several = _SEVERAL_SEASONS.search(part.text) if about_the_term else None
+        # "Hiver/Winter 2027" is one season in two languages.
+        if several and len(_seasons(several[0])) > 1:
+            return unclear(part.quote)
+        if _OTHER_DATES_TOO.search(part.text) or names_two_terms(part.text):
             return unclear(part.quote)
         if span := MONTH_RANGE.search(part.text):
             year = year_number(span["year"] or span["end_year"])
@@ -200,6 +229,8 @@ def start(parts: Sequence[Sentence], published_at: datetime | None = None) -> Fa
         elif about_the_term and (match := SEASON_YEAR.search(part.text)):
             value = Start(year_number(match["year"]), None, season_named(match["season"]))
             seasons.append((value, part.quote))
+        elif part.in_title and (named := _apart_in_title(part.text)):
+            seasons.append((named, part.quote))
         elif (_SEASON_OR_YEAR if part.in_title else _SEASON_TERM).search(part.text):
             vague.append(part.quote)
     # A posting can link to last year's projects. Years before it was published are not about this job.
@@ -210,6 +241,17 @@ def start(parts: Sequence[Sentence], published_at: datetime | None = None) -> Fa
     best, quote = options[0]
     clash = next((other for value, other in options if not _same_term(best, value)), None)
     return unclear(quote, clash) if clash else found(best, quote)
+
+
+def _apart_in_title(title: str) -> Start | None:
+    """ "2027 Summer Student" and "Summer Intern 2027": one season and one year, not next to each other."""
+    names = _seasons(title)
+    years = {match["year"] for match in YEAR_ALONE.finditer(title)}
+    return Start(year_number(*years), None, *names) if len(names) == len(years) == 1 else None
+
+
+def _seasons(text: str) -> set[Season]:
+    return {season_named(name) for name in re.findall(rf"\b{SEASON}", text, re.IGNORECASE)}
 
 
 def _start_month(part: Sentence) -> Start | None:
@@ -252,7 +294,12 @@ _EARLIER_TERMS = re.compile(
     r"(co-?ops?|internships?|work terms?)\b",
     re.IGNORECASE,
 )
-_COMPANY_AGE = re.compile(r"\b(our|combined|collective|we have|we've)\b.{0,30}$", re.IGNORECASE)
+# "As a full-time employee, we would require 5 years": this job does not.
+_NOT_YOURS = re.compile(
+    r"\b(our|combined|collective|we have|we've|would (require|need))\b.{0,30}$", re.IGNORECASE
+)
+_MOST_YEARS = 20
+"""More is the age of the company."""
 
 
 def experience(parts: Sequence[Sentence]) -> Fact[Experience]:
@@ -263,9 +310,9 @@ def experience(parts: Sequence[Sentence]) -> Fact[Experience]:
             work = _WORK.search(match["rest"])
             if not work or _SCHOOL.search(match["rest"][: work.start()]):
                 continue
-            if _COMPANY_AGE.search(part.text[: match.start()]):
-                continue
             low = _number(match["low"])
+            if low > _MOST_YEARS or _NOT_YOURS.search(part.text[: match.start()]):
+                continue
             if match["limit"]:
                 highs.append((low, part.quote))
             elif not part.is_optional(match):
@@ -303,7 +350,7 @@ _LEVELS = {
         r"|\bMaster (?:of|[12])\b|\bMScAC\b|\bBac ?\+ ?5\b"
         r"|\bM\.?S\.?(?:c\b\.?)?(?![\w.])(?! (?:Office|Excel|Word|Teams|Project|SQL))|\bM\.?(?:A\.?Sc|Eng)\b"
     ),
-    Degree.PHD: re.compile(r"\b(?i:ph\.?\s?d|doctora\w*)\b"),
+    Degree.PHD: re.compile(r"\b(?i:ph\.?\s?d|(?:post-?)?doctora\w*)\b"),
 }
 _STUDYING = re.compile(
     r"\b(pursu\w+|enrol\w*|working toward\w*|students?|candidates?|completing|completed|degree|program"
@@ -373,6 +420,20 @@ def education(parts: Sequence[Sentence]) -> Fact[Education]:
     return found(Education(named_levels, enrolled), *(part.quote for part in sources))
 
 
+_LISTED = {"Bachelor's": Degree.BACHELOR, "Master's": Degree.MASTER, "PhD": Degree.PHD}
+
+
+def _listed_degrees(parts: Sequence[Sentence], degrees: Sequence[str]) -> Fact[Education]:
+    """The title wins over the field of a list, and "MBA" is no answer for computer science."""
+    said = education(parts)
+    if said.status is not Status.UNKNOWN or not degrees:
+        return said
+    levels = tuple(level for name, level in _LISTED.items() if name in degrees)
+    if not levels:
+        return Fact(status=Status.UNCLEAR)
+    return found(Education(levels, enrolled=True), method=Method.FIELD)
+
+
 _GRADUATE = re.compile(r"\bgraduat(e|es|ing|ion)\b", re.IGNORECASE)
 # Which year that is depends on the school, so these are "unclear".
 _LAST_YEARS = re.compile(
@@ -381,15 +442,21 @@ _LAST_YEARS = re.compile(
     r"|\bend[- ]of[- ]stud(y|ies) internship|\bstage de fin d'études\b",
     re.IGNORECASE,
 )
+# "If you are not returning to school (you are graduating in August 2027), ..."
+_ONLY_SOME = re.compile(r"^\W*if you('re| are)\b", re.IGNORECASE)
 _LATER = re.compile(r"\b(or later|or after|onwards?|no earlier than|after)\b", re.IGNORECASE)
 _EARLIER = re.compile(r"\b(or earlier|no later than|before|by)\b", re.IGNORECASE)
 
 
 def graduation(parts: Sequence[Sentence]) -> Fact[Graduation]:
     for part in parts:
-        if "high school" in part.text.casefold():
+        if "high school" in part.text.casefold() or _ONLY_SOME.search(part.text):
             continue
-        after = [part.text[match.end() : match.end() + 90] for match in _GRADUATE.finditer(part.text)]
+        after = [
+            part.text[match.end() : match.end() + 90]
+            for match in _GRADUATE.finditer(part.text)
+            if not part.is_optional(match)
+        ]
         # "A graduate program ... with a graduation date of June 2028": use the mention that has a date.
         rest = next((text for text in after if periods(text)), None)
         if rest is None:
@@ -444,12 +511,13 @@ def school(parts: Sequence[Sentence]) -> Fact[str]:
 
 _EQUAL_OPPORTUNITY = re.compile(
     r"\b(regardless|discriminat\w*|race|religion|protected (by|class|characteristic)|veteran status"
-    r"|employment practice)\b",
+    r"|employment practice|faiths|cultures)\b",
     re.IGNORECASE,
 )
 _AUTHORIZED = re.compile(
     r"\b(authori[sz]ed|eligible|entitled|legally able|permitted|right|authori[sz]ation) (to|for) work\b"
-    r"|\b(valid|legal|have) [\w ]{0,20}work (rights|permit|authori[sz]ation)\b|\bpermis de travail\b",
+    r"|\b(valid|legal|have) [\w ]{0,20}work (rights|permit|authori[sz]ation)\b|\bpermis de travail\b"
+    r"|\bpermanent residen\w+( status)?,? or (a )?(valid )?work permit\b",
     re.IGNORECASE,
 )
 _CANADIANS_ONLY = re.compile(
@@ -488,7 +556,12 @@ def work_authorization(parts: Sequence[Sentence]) -> Fact[WorkAuthorization]:
             answers.setdefault(WorkAuthorization.CITIZEN_OR_RESIDENT, part.quote)
         elif _EXPORT.search(text) and _NATIONALITY.search(text):
             answers.setdefault(WorkAuthorization.EXPORT_CONTROL, part.quote)
-        elif _CANADIANS_ONLY.search(text) and not authorized and "work permit" not in text.casefold():
+        elif (
+            _CANADIANS_ONLY.search(text)
+            and not authorized
+            and "work permit" not in text.casefold()
+            and "preference" not in text.casefold()
+        ):
             answers.setdefault(WorkAuthorization.CITIZEN_OR_RESIDENT, part.quote)
         elif _SUBSIDY.search(text):
             answers.setdefault(WorkAuthorization.SUBSIDY, part.quote)
@@ -526,7 +599,7 @@ _PUBLICATIONS = re.compile(
 _OR_OTHER_PROOF = re.compile(r"\bopen-source\b|\bor (demonstrated|equivalent|substantial)\b", re.IGNORECASE)
 _WAITING_LIST = re.compile(
     r"\bno (immediate|current) opening|\bfuture opportunity posting\b|\bpool of qualified candidates\b"
-    r"|\btalent pool\b|\b(this posting|join)\b.{0,40}\btalent (pipeline|community)\b",
+    r"|(?<!growing )(?<!diverse )\btalent pool\b|\bthis posting\b.{0,40}\btalent (pipeline|community)\b",
     re.IGNORECASE,
 )
 
@@ -575,13 +648,18 @@ _ASKS_FRENCH = re.compile(
 _BASIC_FRENCH = re.compile(
     r"\b(basic|beginner|elementary|some)(-level)? ([\w-]+ ){0,3}french\b"
     r"|\bfrench \W?(basic|beginner|elementary)\b"
-    r"|\bnotions? (de |en )?français\b|\bfrançais (de base|débutant)\b",
+    r"|\bnotions? (de |en )?français\b|\bfrançais (de base|débutant)\b"
+    r"|\bfrench\b.{0,5}\bwilling\w* to learn\b",
     re.IGNORECASE,
 )
 _LANGUAGE_OPTIONAL = re.compile(
     r"\b(assets?|atouts?|advantages?|avantages?|a (big )?plus|un plus|prefer\w*|souhait\w*|nice to have"
-    r"|not required)\b",
+    r"|not required|desirable)\b",
     re.IGNORECASE,
+)
+# "Candidates considered for a Quebec position must be fluent in French": the job is in other places too.
+_ONLY_IN_QUEBEC = re.compile(
+    r"\b(québec|quebec|montreal|montréal) (position|posting|role|location)s?\b", re.IGNORECASE
 )
 # "We avoid asking for a language other than French": Quebec wants this said when English is asked.
 _FRENCH_WORKPLACE = re.compile(
@@ -605,7 +683,9 @@ def french(parts: Sequence[Sentence]) -> Fact[bool]:
     """Unclear means that a little French can be enough."""
     maybe: list[str] = []
     for part in parts:
-        if _FRENCH_WORKPLACE.search(part.text):
+        if _FRENCH_WORKPLACE.search(part.text) or (
+            _ONLY_IN_QUEBEC.search(part.text) and _ASKS_FRENCH.search(part.text)
+        ):
             maybe.append(part.quote)
         elif basic := _BASIC_FRENCH.search(part.text):
             if not (part.is_optional(basic) or _LANGUAGE_OPTIONAL.search(part.text)):

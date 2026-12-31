@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { memo, useLayoutEffect, useRef } from "react";
 import type { Verdict } from "../profile/flags.ts";
 import { prefersLessMotion } from "./motion.ts";
 
@@ -26,7 +26,7 @@ interface Props {
 }
 
 /** The square that stands for one job. It flips when the verdict changes. */
-export function Tile({ company, verdict, delay = 0, arrives = false }: Props) {
+export const Tile = memo(function Tile({ company, verdict, delay = 0, arrives = false }: Props) {
   const tile = useRef<HTMLSpanElement>(null);
   const shown = useRef<string | null>(null);
 
@@ -53,4 +53,4 @@ export function Tile({ company, verdict, delay = 0, arrives = false }: Props) {
       {monogram(company)}
     </span>
   );
-}
+});

@@ -15,10 +15,25 @@ export interface Job {
   url: string;
   published: string | null;
   first_seen: string;
-  /** Software, data or AI. The app shows only these. */
-  software: boolean;
+  /** Empty if only the title is known. */
   text: string;
   facts: Facts;
+  // Jobs that were put in the tracker before these two existed do not have them.
+  /** The ids of the same job in other places. */
+  also?: string[];
+  skills?: Skill[];
+}
+
+/** The three kinds of jobs here. Each can have a resume of its own. */
+export type JobKind = "software" | "data" | "ai";
+
+export interface Skill {
+  name: string;
+  /** "any" says nothing about the kind of job. "other" is the core of a different one, like chip design. */
+  kind: JobKind | "any" | "other";
+  in_title: boolean;
+  /** As the posting writes it. */
+  words: string;
 }
 
 export interface Profile {
@@ -28,12 +43,16 @@ export interface Profile {
   years_of_experience: number;
   wanted_months: { minimum: number; maximum: number };
   citizen_or_permanent_resident: boolean;
-  // Profiles that were saved before these three existed do not have them.
+  // Profiles that were saved before these existed do not have them.
   /** null means right away. */
   available_from?: YearMonth | null;
   /** Well enough to work in it. */
   speaks_french?: boolean;
   in_coop_program?: boolean;
+  /** Names from `backend/src/coop/skills.py`. Without them, jobs are not sorted by how well they fit. */
+  skills?: string[];
+  /** Which resume to send. */
+  resumes?: Partial<Record<JobKind, string>>;
 }
 
 export interface Fact<T> {
@@ -64,6 +83,8 @@ export interface Facts {
   clearance?: Fact<boolean>;
   publications?: Fact<boolean>;
   waiting_list?: Fact<boolean>;
+  /** Found if only the title and what a list says are known. */
+  unread?: Fact<boolean>;
 }
 
 export type FactName = keyof Facts;

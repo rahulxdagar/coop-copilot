@@ -2,19 +2,23 @@
 
 Writes two files:
 - the jobs of the demo site
-- cases that hold the Python and the TypeScript version of the profile check to the same answers
+- cases that hold the Python and the TypeScript version of the profile check, the fit and the order of the
+  jobs to the same answers
 """
 
 import json
 import tomllib
+from dataclasses import asdict
 from datetime import UTC, date, datetime, time
 from pathlib import Path
 
-from coop.export import export, facts_as_json, profile_as_json
+from coop.export import export, facts_as_json, profile_as_json, skills_as_json
 from coop.facts import Degree, Months, YearMonth
+from coop.matches import Reading, match_all, read_all
 from coop.models import Posting, Source
-from coop.profile import Profile, flags
+from coop.profile import Profile
 from coop.rules import extract
+from coop.skills import find_skills
 from coop.tracking import Tracked
 
 BACKEND = Path(__file__).parents[1]
@@ -27,12 +31,34 @@ TODAY = date(2026, 12, 29)
 """The demo always looks as it did on this day, so its jobs never go out of date."""
 
 VISITOR = Profile(
-    Degree.MASTER, YearMonth(2028, 4), "Example University", 2, Months(4, 8), False, YearMonth(2027, 5)
-)
+    Degree.MASTER,
+    YearMonth(2028, 4),
+    "Example University",
+    2,
+    Months(4, 8),
+    False,
+    YearMonth(2027, 5),
+    skills=(
+        "Python", "Git", "Linux", "Algorithms", "Software development", "Front end", "Back end", "TypeScript",
+        "JavaScript", "React", "HTML and CSS",
+        "REST APIs", "Docker", "CI/CD", "Software testing", "SQL", "PostgreSQL", "Databases", "Data analysis",
+        "pandas", "Statistics", "Machine learning", "PyTorch", "LLMs",
+    ),
+    resumes=(("software", "Software"), ("data", "Data"), ("ai", "AI")),
+)  # fmt: skip
 PROFILES = (
     VISITOR,
     Profile(
-        Degree.BACHELOR, YearMonth(2027, 12), "University of Lakeshore", 0, Months(4, 4), True, None, True
+        Degree.BACHELOR,
+        YearMonth(2027, 12),
+        "University of Lakeshore",
+        0,
+        Months(4, 4),
+        True,
+        None,
+        True,
+        skills=("Java", "C++", "Embedded systems", "Excel"),
+        resumes=(("software", "Main"),),
     ),
     Profile(Degree.PHD, YearMonth(2027, 8), "Example University", 6, Months(6, 16), False),
     Profile(Degree.MASTER, YearMonth(2027, 4), "", 4, Months(1, 3), False, YearMonth(2026, 11), False, False),
@@ -76,6 +102,8 @@ EXTRA_TEXTS = (
     "This is a talent pool for future openings",
     "This position is funded by the Student Work Placement Program",
     "Duration: 12 months\nStarting in May 2027\nMust return to school after the internship",
+    "Typically between 1-2 years of relevant experience",
+    "We work with Verilog, FPGA boards, Python and PyTorch",
     "",
 )
 
@@ -101,7 +129,7 @@ def postings() -> list[Posting]:
 
 def jobs() -> str:
     now = datetime.combine(TODAY, time(14), UTC)
-    return export([Tracked(posting, now) for posting in postings()], VISITOR, now, sample=True)
+    return export(read_all(Tracked(posting, now) for posting in postings()), VISITOR, now, sample=True)
 
 
 def cases() -> str:
@@ -110,18 +138,30 @@ def cases() -> str:
         for n, text in enumerate(EXTRA_TEXTS)
     ]
     checked = []
-    for facts in (extract(posting) for posting in [*postings(), *extra]):
-        answers = [
-            [
-                {"level": flag.level, "message": flag.message, "quotes": flag.quotes}
-                for flag in flags(facts, profile, TODAY)
-            ]
-            for profile in PROFILES
-        ]
-        checked.append({"facts": facts_as_json(facts), "flags": answers})
+    now = datetime.combine(TODAY, time(14), UTC)
+    for posting in [*postings(), *extra]:
+        reading = Reading(posting, extract(posting), find_skills(posting), now)
+        answers = [match_all([reading], profile, TODAY)[0] for profile in PROFILES]
+        checked.append(
+            {
+                "facts": facts_as_json(reading.facts),
+                "skills": skills_as_json(reading.skills),
+                "flags": [
+                    [
+                        {"level": flag.level, "message": flag.message, "quotes": flag.quotes}
+                        for flag in match.flags
+                    ]
+                    for match in answers
+                ],
+                "fits": [asdict(match.fit) if match.fit else None for match in answers],
+                "resumes": [match.resume for match in answers],
+            }
+        )
+    demo = read_all(Tracked(posting, now) for posting in postings())
     content = {
         "today": TODAY.isoformat(),
         "profiles": [profile_as_json(profile) for profile in PROFILES],
+        "orders": [[match.posting.key for match in match_all(demo, profile, TODAY)] for profile in PROFILES],
         "postings": checked,
     }
     return json.dumps(content, ensure_ascii=False, indent=1) + "\n"

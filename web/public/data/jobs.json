@@ -19,7 +19,38 @@
    "month": 5
   },
   "speaks_french": false,
-  "in_coop_program": true
+  "in_coop_program": true,
+  "skills": [
+   "Python",
+   "Git",
+   "Linux",
+   "Algorithms",
+   "Software development",
+   "Front end",
+   "Back end",
+   "TypeScript",
+   "JavaScript",
+   "React",
+   "HTML and CSS",
+   "REST APIs",
+   "Docker",
+   "CI/CD",
+   "Software testing",
+   "SQL",
+   "PostgreSQL",
+   "Databases",
+   "Data analysis",
+   "pandas",
+   "Statistics",
+   "Machine learning",
+   "PyTorch",
+   "LLMs"
+  ],
+  "resumes": {
+   "software": "Software",
+   "data": "Data",
+   "ai": "AI"
+  }
  },
  "jobs": [
   {
@@ -32,7 +63,7 @@
    "url": "https://example.com/analyst",
    "published": "2026-12-16",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "We count fish, ferries and visitors, and tell the province what changed.\nYou will\nClean the numbers that arrive on paper, and build the SQL and Python that make the paper unnecessary.\nDraw one chart a week that a minister can read in ten seconds.\nYou have\nCurrently pursuing a Bachelor's or Master's degree in Statistics, Computer Science or a related field.\nLength: 4 months\nStart date: May 2027\nGood to know\nThis position is funded by the Student Work Placement Program, so you must be eligible for it.",
    "facts": {
     "term_length": {
@@ -135,8 +166,39 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Data analysis",
+     "kind": "data",
+     "in_title": true,
+     "words": "Data Analyst"
+    },
+    {
+     "name": "SQL",
+     "kind": "data",
+     "in_title": false,
+     "words": "SQL"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    },
+    {
+     "name": "Statistics",
+     "kind": "data",
+     "in_title": false,
+     "words": "Statistics"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#cloud",
@@ -149,7 +211,7 @@
    "url": "https://example.com/cloud",
    "published": "2026-12-19",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "Beaver Creek builds the boring parts of the cloud, so that other teams do not have to.\nYou will\nAdd features to our deployment tool in TypeScript and Python.\nDelete more code than you add, at least once.\nYou bring\nA Bachelor's degree completed or in progress in Computer Science or similar.\nCuriosity about what a cloud bill is made of.\nThe internship lasts 4 months, with the option to extend to 8 months.\nYou must be authorized to work in Canada.",
    "facts": {
     "term_length": {
@@ -242,8 +304,33 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Cloud",
+     "kind": "software",
+     "in_title": true,
+     "words": "Cloud"
+    },
+    {
+     "name": "TypeScript",
+     "kind": "software",
+     "in_title": false,
+     "words": "TypeScript"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#platform",
@@ -255,7 +342,7 @@
    "url": "https://example.com/platform",
    "published": "2026-12-22",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "Caribou rents out computers that would otherwise sit idle at night.\nAbout the job\nYou will help the team that keeps 4,000 machines patched, watched and paid for.\nExpect Linux, Go, Terraform and a pager that you only carry in the daytime.\nQualifications\nYou are pursuing a degree in Computer Science or Engineering, have no more than 2 years of full-time work experience, and are graduating between December 2027 and August 2028.\nYou can explain what happens when a process runs out of memory.\nCompensation\n$38 to $46 per hour, plus $1,500 for moving.\nLength: 4 months",
    "facts": {
     "term_length": {
@@ -371,8 +458,33 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Linux",
+     "kind": "any",
+     "in_title": false,
+     "words": "Linux"
+    },
+    {
+     "name": "Go",
+     "kind": "software",
+     "in_title": false,
+     "words": "Go"
+    },
+    {
+     "name": "Terraform",
+     "kind": "software",
+     "in_title": false,
+     "words": "Terraform"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#data",
@@ -384,8 +496,8 @@
    "url": "https://example.com/data",
    "published": "2026-12-15",
    "first_seen": "2026-12-29",
-   "software": true,
-   "text": "Chinook Grid predicts how much power the wind will make tomorrow.\nYou will\nMove weather data from nine sources into one place, on time, every hour.\nWrite checks that notice a broken sensor before a customer does.\nYou have\nStrong SQL and Python.\nAt least 1 year of experience with data pipelines, from work or a previous co-op.\nCurrent enrolment in a post-secondary program in Canada.\nDuration\n8 or 12 months, starting in May 2027",
+   "also": [],
+   "text": "Chinook Grid predicts how much power the wind will make tomorrow.\nYou will\nMove weather data from nine sources into one place, on time, every hour.\nWrite checks that notice a broken sensor before a customer does.\nYou have\nStrong SQL and Python.\nIt helps if you know Spark, Airflow, Docker or Power BI.\nAt least 1 year of experience with data pipelines, from work or a previous co-op.\nCurrent enrolment in a post-secondary program in Canada.\nDuration\n8 or 12 months, starting in May 2027",
    "facts": {
     "term_length": {
      "status": "found",
@@ -489,8 +601,57 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Data engineering",
+     "kind": "data",
+     "in_title": true,
+     "words": "Data Engineering"
+    },
+    {
+     "name": "SQL",
+     "kind": "data",
+     "in_title": false,
+     "words": "SQL"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    },
+    {
+     "name": "Spark",
+     "kind": "data",
+     "in_title": false,
+     "words": "Spark"
+    },
+    {
+     "name": "ETL",
+     "kind": "data",
+     "in_title": false,
+     "words": "Airflow"
+    },
+    {
+     "name": "Docker",
+     "kind": "software",
+     "in_title": false,
+     "words": "Docker"
+    },
+    {
+     "name": "Power BI",
+     "kind": "data",
+     "in_title": false,
+     "words": "Power BI"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#bank",
@@ -502,7 +663,7 @@
    "url": "https://example.com/bank",
    "published": "2026-12-04",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "Every summer, 60 students join our technology teams for one project each.\nThe program\nYou will work on a real system, in Java or C#, with a mentor and a manager.\nAt the end you present your work to the people who will keep running it.\nWho can apply\nYou must be currently enrolled in a Bachelor's degree and returning to school in the fall of 2027.\nCandidates must be Canadian citizens or permanent residents.\nDuration\n16 weeks",
    "facts": {
     "term_length": {
@@ -606,8 +767,33 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Software development",
+     "kind": "software",
+     "in_title": true,
+     "words": "Software Developer"
+    },
+    {
+     "name": "Java",
+     "kind": "software",
+     "in_title": false,
+     "words": "Java"
+    },
+    {
+     "name": "C#",
+     "kind": "software",
+     "in_title": false,
+     "words": "C#"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#frontend",
@@ -619,7 +805,7 @@
    "url": "https://example.com/frontend",
    "published": "2026-12-21",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "Gravy Boat brings food from small kitchens to big offices.\nWhat you will do\nBuild the page where 300 people order lunch at the same minute.\nTest it with a keyboard, a screen reader and a slow phone.\nWhat we look for\nSolid HTML, CSS and TypeScript. React helps.\nCurrently enrolled in a university or college program.\nAn eye for the detail that is one pixel off.\nThe internship lasts 4 to 8 months and can start in May 2027.\nApplicants must have a valid work permit for the full length of the internship.\nApplications close on January 5, 2027.",
    "facts": {
     "term_length": {
@@ -723,8 +909,39 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Front end",
+     "kind": "software",
+     "in_title": true,
+     "words": "Frontend"
+    },
+    {
+     "name": "HTML and CSS",
+     "kind": "software",
+     "in_title": false,
+     "words": "HTML"
+    },
+    {
+     "name": "TypeScript",
+     "kind": "software",
+     "in_title": false,
+     "words": "TypeScript"
+    },
+    {
+     "name": "React",
+     "kind": "software",
+     "in_title": false,
+     "words": "React"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#qa",
@@ -736,7 +953,7 @@
    "url": "https://example.com/qa",
    "published": "2026-12-14",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "Our software tells 900 truck drivers which roads are open.\nYou will\nTurn manual tests into tests that run by themselves with Playwright.\nBreak the app before a driver does.\nMust have\nMaximum 3 years of experience in software development or testing.\nCurrently pursuing a diploma or a degree in a technical field.\nDuration: 8 months\nStart: May 2027",
    "facts": {
     "term_length": {
@@ -841,8 +1058,27 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Software testing",
+     "kind": "software",
+     "in_title": true,
+     "words": "QA"
+    },
+    {
+     "name": "Software development",
+     "kind": "software",
+     "in_title": false,
+     "words": "software development"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#sre",
@@ -854,7 +1090,7 @@
    "url": "https://example.com/sre",
    "published": "2026-12-17",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "Lighthouse hosts websites for 2,000 towns, libraries and schools.\nWhat you will do\nHelp us find slow pages before the town clerk calls.\nWrite the runbook you wish you had on your first day.\nWhat you need\nAt least 5 years of experience with Linux, at home or at work. We are flexible about what counts.\nCurrently pursuing a Bachelor's or Master's degree.\nWorking hours\nFull-time from anywhere in Canada, between Pacific and Atlantic time.",
    "facts": {
     "term_length": {
@@ -949,8 +1185,27 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "DevOps",
+     "kind": "software",
+     "in_title": true,
+     "words": "Site Reliability"
+    },
+    {
+     "name": "Linux",
+     "kind": "any",
+     "in_title": false,
+     "words": "Linux"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#security",
@@ -963,7 +1218,7 @@
    "url": "https://example.com/security",
    "published": "2026-11-27",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "Lockwood makes radios that still work when somebody does not want them to.\nThe work\nWrite tools that look for mistakes in our own firmware.\nRead other people's code slowly and carefully.\nRequirements\nA Bachelor's or Master's student in Computer Science, Computer Engineering or Mathematics.\nYou must be a Canadian citizen or permanent resident, because the work needs a security clearance.\nPlacement length\n8 or 12 months, starting September 2027",
    "facts": {
     "term_length": {
@@ -1068,8 +1323,21 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Embedded systems",
+     "kind": "other",
+     "in_title": false,
+     "words": "firmware"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#games",
@@ -1081,7 +1349,7 @@
    "url": "https://example.com/games",
    "published": "2026-12-08",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "We are 14 people making a game about running a ferry in bad weather.\nYou will\nWrite the C# that makes waves, wind and passengers behave.\nPlay the build every Friday and say what is not fun.\nYou are\nA student or a recent graduate who has finished at least one small game.\nFriendly in French or English, and willing to try the other.\nWhen\nWe take interns in summer 2027 or fall 2027. Tell us which one suits you.",
    "facts": {
     "term_length": {
@@ -1165,8 +1433,27 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Game development",
+     "kind": "other",
+     "in_title": true,
+     "words": "Gameplay"
+    },
+    {
+     "name": "C#",
+     "kind": "software",
+     "in_title": false,
+     "words": "C#"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#search",
@@ -1178,7 +1465,7 @@
    "url": "https://example.com/search",
    "published": "2026-12-22",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "Maison Tuque sells winter clothes in 40 shops and one very busy website.\nThe internship\nFind out why people search for mittens in July, and make the search better at it.\nTest every idea on a small group before everybody gets it.\nRequirements\nCurrently enrolled in a Master's degree in Data Science, Computer Science or a similar field.\nFluent in French and English, because our shops work in both.\nDuration\n4 to 8 months, starting in May 2027",
    "facts": {
     "term_length": {
@@ -1280,8 +1567,21 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Data science",
+     "kind": "data",
+     "in_title": true,
+     "words": "Data Science"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#program",
@@ -1293,7 +1593,7 @@
    "url": "https://example.com/program",
    "published": "2026-12-09",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "Our program places 12 students in teams that keep trains on time.\nTeams\nSoftware, networks, data and signalling. Tell us your first and second choice.\nWho should apply\nStudents in any year of a technical degree.\nPeople who ask why until they get an answer.\nWhat to know\nThe program runs for 4 months. Dates are agreed with each team.\nWe do not offer immigration sponsorship.",
    "facts": {
     "term_length": {
@@ -1382,8 +1682,14 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": []
   },
   {
    "id": "JOB#lever#sample#research",
@@ -1395,7 +1701,7 @@
    "url": "https://example.com/research",
    "published": "2026-12-01",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "Polar Vector teaches trucks to see through snow.\nThe role\nRead a paper on Monday, have it running by Thursday, and know by Friday whether it helps.\nYour work can become a publication if the results deserve it.\nRequirements\nCurrently pursuing a PhD in Computer Science, Robotics or a related field.\nAt least one paper at a machine learning or robotics conference.\nLength\n6 months, starting in May 2027\nVisa sponsorship is available for this position.",
    "facts": {
     "term_length": {
@@ -1499,8 +1805,33 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Computer vision",
+     "kind": "ai",
+     "in_title": true,
+     "words": "Computer Vision"
+    },
+    {
+     "name": "Robotics",
+     "kind": "other",
+     "in_title": false,
+     "words": "Robotics"
+    },
+    {
+     "name": "Machine learning",
+     "kind": "ai",
+     "in_title": false,
+     "words": "machine learning"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#fullstack",
@@ -1512,8 +1843,8 @@
    "url": "https://example.com/fullstack",
    "published": "2026-12-20",
    "first_seen": "2026-12-29",
-   "software": true,
-   "text": "Portage draws maps for people who walk, paddle and ski. Our maps work without a signal.\nIn this role you will\nAdd features to our web map in TypeScript and React.\nMake map tiles load faster on old phones.\nAnswer one support email a week, so you know who uses it.\nWhat you bring\nEnrolled in a Master's or Bachelor's program in Computer Science.\nOne finished project that you can show us.\nDetails\nThis is an 8 month position from May 2027 to December 2027.\nWe are in the ByWard Market in Ottawa, and work from home on Fridays.",
+   "also": [],
+   "text": "Portage draws maps for people who walk, paddle and ski. Our maps work without a signal.\nIn this role you will\nAdd features to our web map in TypeScript and React.\nMake map tiles load faster on old phones.\nAnswer one support email a week, so you know who uses it.\nOur tools: Git, JavaScript tests, REST APIs, PostgreSQL and Docker.\nWhat you bring\nEnrolled in a Master's or Bachelor's program in Computer Science.\nOne finished project that you can show us.\nDetails\nThis is an 8 month position from May 2027 to December 2027.\nWe are in the ByWard Market in Ottawa, and work from home on Fridays.",
    "facts": {
     "term_length": {
      "status": "found",
@@ -1613,8 +1944,63 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Full stack",
+     "kind": "software",
+     "in_title": true,
+     "words": "Full Stack"
+    },
+    {
+     "name": "TypeScript",
+     "kind": "software",
+     "in_title": false,
+     "words": "TypeScript"
+    },
+    {
+     "name": "React",
+     "kind": "software",
+     "in_title": false,
+     "words": "React"
+    },
+    {
+     "name": "Git",
+     "kind": "any",
+     "in_title": false,
+     "words": "Git"
+    },
+    {
+     "name": "JavaScript",
+     "kind": "software",
+     "in_title": false,
+     "words": "JavaScript"
+    },
+    {
+     "name": "REST APIs",
+     "kind": "software",
+     "in_title": false,
+     "words": "REST APIs"
+    },
+    {
+     "name": "PostgreSQL",
+     "kind": "data",
+     "in_title": false,
+     "words": "PostgreSQL"
+    },
+    {
+     "name": "Docker",
+     "kind": "software",
+     "in_title": false,
+     "words": "Docker"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#campus",
@@ -1626,7 +2012,7 @@
    "url": "https://example.com/campus",
    "published": "2026-12-10",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "A small lab next to the campus that builds arms for people who cannot use their own.\nThe work\nWrite motion planning code in C++ and Python, and test it on a real arm.\nSafety comes first, second and third.\nWho can apply\nThis position is only open to students of Lakeshore University who are in the co-op program.\nYou are pursuing a degree in Engineering or Computer Science.\nLength: 4 months\nStart date: May 2027\nApplication deadline: January 15, 2026",
    "facts": {
     "term_length": {
@@ -1730,8 +2116,33 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Robotics",
+     "kind": "other",
+     "in_title": true,
+     "words": "Robotics"
+    },
+    {
+     "name": "C++",
+     "kind": "software",
+     "in_title": false,
+     "words": "C++"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#backend",
@@ -1743,8 +2154,8 @@
    "url": "https://example.com/backend",
    "published": "2026-12-18",
    "first_seen": "2026-12-29",
-   "software": true,
-   "text": "Snowbank moves money between small shops and their suppliers. Eleven thousand shops use us every week.\nWhat you will do\nBuild and test services in Python and PostgreSQL that settle payments every night.\nFind out why a payment is late, fix it, and write down what you learned.\nPair with a senior developer for the first month, then own a small service yourself.\nWhat we ask for\nCurrently pursuing a Bachelor's or Master's degree in Computer Science or a related field.\nYou have written Python that other people had to read.\nReturning to school for at least one term after the co-op.\nDuration\n4 months, starting in May 2027\nWorking here\nThree days a week in our Toronto office, near Union Station.\nYou must be legally authorized to work in Canada. A study permit is fine.",
+   "also": [],
+   "text": "Snowbank moves money between small shops and their suppliers. Eleven thousand shops use us every week.\nWhat you will do\nBuild and test services in Python and PostgreSQL that settle payments every night.\nFind out why a payment is late, fix it, and write down what you learned.\nPair with a senior developer for the first month, then own a small service yourself.\nOur tools: Git, Docker, REST APIs, automated tests and GitHub Actions.\nWhat we ask for\nCurrently pursuing a Bachelor's or Master's degree in Computer Science or a related field.\nYou have written Python that other people had to read.\nReturning to school for at least one term after the co-op.\nDuration\n4 months, starting in May 2027\nWorking here\nThree days a week in our Toronto office, near Union Station.\nYou must be legally authorized to work in Canada. A study permit is fine.",
    "facts": {
     "term_length": {
      "status": "found",
@@ -1848,8 +2259,63 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Back end",
+     "kind": "software",
+     "in_title": true,
+     "words": "Backend"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    },
+    {
+     "name": "PostgreSQL",
+     "kind": "data",
+     "in_title": false,
+     "words": "PostgreSQL"
+    },
+    {
+     "name": "Git",
+     "kind": "any",
+     "in_title": false,
+     "words": "Git"
+    },
+    {
+     "name": "Docker",
+     "kind": "software",
+     "in_title": false,
+     "words": "Docker"
+    },
+    {
+     "name": "REST APIs",
+     "kind": "software",
+     "in_title": false,
+     "words": "REST APIs"
+    },
+    {
+     "name": "Software testing",
+     "kind": "software",
+     "in_title": false,
+     "words": "automated tests"
+    },
+    {
+     "name": "CI/CD",
+     "kind": "software",
+     "in_title": false,
+     "words": "GitHub Actions"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#mobile",
@@ -1861,7 +2327,7 @@
    "url": "https://example.com/mobile",
    "published": "2026-11-19",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "We make apps for museums, so that visitors look at the wall and not at the phone.\nYou will\nBuild screens in Swift or Kotlin with one other developer.\nVisit the museum, watch people use the app, and fix what confuses them.\nYou have\nYou are registered in a co-op program at a Canadian university or college.\nSomething you made that runs on a phone.\nDates\nJanuary 2027 to April 2027\nPlease apply by December 20.",
    "facts": {
     "term_length": {
@@ -1958,8 +2424,27 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Swift",
+     "kind": "software",
+     "in_title": false,
+     "words": "Swift"
+    },
+    {
+     "name": "Kotlin",
+     "kind": "software",
+     "in_title": false,
+     "words": "Kotlin"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#embedded",
@@ -1971,7 +2456,7 @@
    "url": "https://example.com/embedded",
    "published": "2026-12-02",
    "first_seen": "2026-12-29",
-   "software": true,
+   "also": [],
    "text": "We build small boats without crews that measure the ocean floor.\nYour work\nWrite C++ for the board that keeps the boat level when the sea does not.\nTest on the bench in the morning and in the harbour in the afternoon.\nRequirements\nWorking toward a Bachelor's degree in Computer, Electrical or Software Engineering.\nYou are comfortable with a soldering iron, or willing to become so.\nBecause this work falls under the Controlled Goods Program, applicants are assessed by citizenship and nationality.\nTerm\nSummer 2027, 16 weeks",
    "facts": {
     "term_length": {
@@ -2066,8 +2551,33 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Embedded systems",
+     "kind": "other",
+     "in_title": true,
+     "words": "Embedded Software"
+    },
+    {
+     "name": "C++",
+     "kind": "software",
+     "in_title": false,
+     "words": "C++"
+    },
+    {
+     "name": "Software development",
+     "kind": "software",
+     "in_title": false,
+     "words": "Software Engineering"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#ml",
@@ -2080,8 +2590,8 @@
    "url": "https://example.com/ml",
    "published": "2026-12-11",
    "first_seen": "2026-12-29",
-   "software": true,
-   "text": "Toque Health helps clinics spot patients who wait too long for a specialist.\nThe internship\nYou will train and test models that sort referral letters, and measure where they go wrong.\nYou will work with two scientists and a nurse, who will tell you when a good score is still a bad idea.\nRequirements\nCurrently pursuing a Master's degree or PhD in Computer Science, Statistics or a similar field.\nHands-on work with PyTorch and scikit-learn.\nGraduating in December 2027 or later.\nNice to have\nTwo or more years of experience with health data.\nFrench.\nLength\n8 months, May 2027 to December 2027\nWe are unable to provide visa sponsorship for this position.\nApplication deadline: January 31, 2027",
+   "also": [],
+   "text": "Toque Health helps clinics spot patients who wait too long for a specialist.\nThe internship\nYou will train and test models that sort referral letters, and measure where they go wrong.\nYou will work with two scientists and a nurse, who will tell you when a good score is still a bad idea.\nRequirements\nCurrently pursuing a Master's degree or PhD in Computer Science, Statistics or a similar field.\nHands-on work with PyTorch and scikit-learn.\nGood Python, some SQL, and care for data quality.\nGraduating in December 2027 or later.\nNice to have\nTwo or more years of experience with health data.\nFrench.\nLength\n8 months, May 2027 to December 2027\nWe are unable to provide visa sponsorship for this position.\nApplication deadline: January 31, 2027",
    "facts": {
     "term_length": {
      "status": "found",
@@ -2193,8 +2703,57 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "Machine learning",
+     "kind": "ai",
+     "in_title": true,
+     "words": "Machine Learning"
+    },
+    {
+     "name": "Statistics",
+     "kind": "data",
+     "in_title": false,
+     "words": "Statistics"
+    },
+    {
+     "name": "PyTorch",
+     "kind": "ai",
+     "in_title": false,
+     "words": "PyTorch"
+    },
+    {
+     "name": "scikit-learn",
+     "kind": "ai",
+     "in_title": false,
+     "words": "scikit-learn"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    },
+    {
+     "name": "SQL",
+     "kind": "data",
+     "in_title": false,
+     "words": "SQL"
+    },
+    {
+     "name": "Data quality",
+     "kind": "data",
+     "in_title": false,
+     "words": "data quality"
+    }
+   ]
   },
   {
    "id": "JOB#lever#sample#ai",
@@ -2207,8 +2766,8 @@
    "url": "https://example.com/ai",
    "published": "2026-12-23",
    "first_seen": "2026-12-29",
-   "software": true,
-   "text": "Two Rivers reads contracts for people who do not enjoy reading contracts.\nThe job\nBuild and measure systems that find a clause and show where it is written.\nYou will spend as much time on the evaluation set as on the model. That is the job.\nYou are a good fit if\nYou are pursuing a Master's degree or higher in Computer Science or a related field.\nYou have shipped something with a language model and can say when it fails.\nYou will graduate between April 2028 and December 2028.\nTerm\nMay 2027 to August 2027",
+   "also": [],
+   "text": "Two Rivers reads contracts for people who do not enjoy reading contracts.\nThe job\nBuild and measure systems that find a clause and show where it is written.\nMachine learning is a part of it, and so are SQL, Docker and a small React app.\nYou will spend as much time on the evaluation set as on the model. That is the job.\nYou are a good fit if\nYou are pursuing a Master's degree or higher in Computer Science or a related field.\nYou have shipped something with a language model and can say when it fails.\nYou write Python that others can read, and know LangChain or another way to build agents.\nYou will graduate between April 2028 and December 2028.\nTerm\nMay 2027 to August 2027",
    "facts": {
     "term_length": {
      "status": "found",
@@ -2319,8 +2878,57 @@
      "status": "unknown",
      "value": null,
      "quotes": []
+    },
+    "unread": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
     }
-   }
+   },
+   "skills": [
+    {
+     "name": "AI",
+     "kind": "ai",
+     "in_title": true,
+     "words": "Applied AI"
+    },
+    {
+     "name": "Machine learning",
+     "kind": "ai",
+     "in_title": false,
+     "words": "Machine learning"
+    },
+    {
+     "name": "SQL",
+     "kind": "data",
+     "in_title": false,
+     "words": "SQL"
+    },
+    {
+     "name": "Docker",
+     "kind": "software",
+     "in_title": false,
+     "words": "Docker"
+    },
+    {
+     "name": "React",
+     "kind": "software",
+     "in_title": false,
+     "words": "React"
+    },
+    {
+     "name": "Python",
+     "kind": "any",
+     "in_title": false,
+     "words": "Python"
+    },
+    {
+     "name": "LangChain",
+     "kind": "ai",
+     "in_title": false,
+     "words": "LangChain"
+    }
+   ]
   }
  ]
 }

@@ -3,6 +3,7 @@ import { userEvent } from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import file from "../public/data/jobs.json";
 import { App } from "./App.tsx";
+import type { Application } from "./tracker/tracker.ts";
 
 let isWide = true;
 
@@ -36,6 +37,10 @@ async function open() {
   return userEvent.setup();
 }
 
+const sent = (company: string) =>
+  (JSON.parse(localStorage.getItem("demo:applications") ?? "[]") as Application[]).find(
+    (one) => one.company === company,
+  )?.resume;
 const possible = () => screen.getByText(/jobs do not rule you out/).textContent;
 const reader = () => screen.getByRole("article");
 const row = (name: RegExp) => screen.getByRole("link", { name });
@@ -207,6 +212,91 @@ describe("the reader", () => {
     expect(document.querySelector("img")).toBeNull();
     expect(within(reader()).queryByRole("link")).toBeNull();
     expect(within(reader()).getAllByText(text).length).toBe(2);
+  });
+});
+
+describe("the fit", () => {
+  const list = () => screen.getByRole("list", { name: "Skills it names" });
+  const skills = () => screen.getByRole("button", { name: /^\d+ skills?$/ });
+
+  it("shows the skills of a posting and the resume to send, and a skill can be switched on", async () => {
+    const user = await open();
+    await user.click(row(/Accordion Analytics/));
+    expect(within(reader()).getByRole("heading", { name: "Your skills" })).toBeTruthy();
+    expect(reader().textContent).not.toContain("Send your");
+    await user.click(row(/Chinook Grid/));
+    expect(reader().textContent).toContain("Send your Data resume");
+    await user.click(row(/Granite & Pine Bank/));
+    expect(reader().textContent).toContain("You have 1 of the 3 skills it names");
+    expect(skills().textContent).toBe("24 skills");
+    await user.click(within(list()).getByRole("button", { name: "Java" }));
+    expect(reader().textContent).toContain("You have 2 of the 3 skills it names");
+    expect(row(/Granite & Pine Bank/).textContent).toContain("2 of 3 skills");
+    expect(skills().textContent).toBe("25 skills");
+    expect(localStorage.getItem("demo:profile")).toContain('"Java"');
+  });
+
+  it("asks for your skills and resumes in one place", async () => {
+    const user = await open();
+    await user.click(skills());
+    const dialog = screen.getByRole("dialog", { name: "What you can do" });
+    const wanted = within(dialog)
+      .getByRole("heading", { name: "Asked for most, and not on your list" })
+      .closest("section") as HTMLElement;
+    const [most] = within(wanted).getAllByRole("button") as [HTMLElement];
+    await user.click(most);
+    expect(most.getAttribute("aria-pressed")).toBe("true");
+    expect(skills().textContent).toBe("25 skills");
+
+    const resume = within(dialog).getByLabelText("Data jobs");
+    await user.clear(resume);
+    await user.type(resume, "Numbers");
+    await user.click(within(dialog).getByRole("button", { name: "Done" }));
+    await user.click(row(/Chinook Grid/));
+    expect(reader().textContent).toContain("Send your Numbers resume");
+  });
+
+  it("writes down which resume you sent", async () => {
+    const user = await open();
+    await user.click(row(/Chinook Grid/));
+    await user.click(within(reader()).getByRole("button", { name: "I applied" }));
+    expect(sent("Chinook Grid")).toBe("Data");
+  });
+
+  it("asks you to open the posting when only its title is known", async () => {
+    const [first] = file.jobs as [(typeof file.jobs)[0]];
+    const unread = { status: "explicit", value: true, quotes: [] };
+    answer({ ...file, jobs: [{ ...first, text: "", facts: { ...first.facts, unread } }] });
+    await open();
+    expect(row(/Accordion Analytics/).textContent).toContain("Only the title was read");
+    expect(reader().textContent).toContain("Only the title is known, so this is a guess");
+  });
+
+  it("still reads a file from before skills were read", async () => {
+    const old = file.jobs.map(({ skills: _, also: __, ...job }) => job);
+    const { skills: _, resumes: __, ...profile } = file.profile;
+    answer({ ...file, profile, jobs: old });
+    await open();
+    expect(screen.getByRole("heading", { name: "Nothing against you" })).toBeTruthy();
+    expect(screen.queryByRole("list", { name: "Skills it names" })).toBeNull();
+  });
+
+  it("shows the first jobs of a long list, and more when you ask", async () => {
+    const [first] = file.jobs as [(typeof file.jobs)[0]];
+    const many = Array.from({ length: 70 }, (_, n) => ({
+      ...first,
+      id: `job-${n}`,
+      title: `Analyst ${n}`,
+    }));
+    answer({ ...file, jobs: many });
+    const user = await open();
+    const rows = () => screen.getAllByRole("link", { name: /Analyst \d/ });
+    expect(rows()).toHaveLength(20);
+    await user.click(screen.getByRole("button", { name: /^Show 40 more/ }));
+    expect(rows()).toHaveLength(60);
+    await user.click(screen.getByRole("button", { name: /^Show 10 more/ }));
+    expect(rows()).toHaveLength(70);
+    expect(screen.queryByRole("button", { name: /^Show \d+ more/ })).toBeNull();
   });
 });
 

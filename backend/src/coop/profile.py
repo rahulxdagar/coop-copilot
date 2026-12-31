@@ -56,6 +56,14 @@ class Profile:
     speaks_french: bool = False
     """Well enough to work in it. A beginner answers no."""
     in_coop_program: bool = True
+    skills: tuple[str, ...] = ()
+    """Names from skills.py. Without them, jobs are not ranked by how well they fit."""
+    resumes: tuple[tuple[str, str], ...] = ()
+    """Which resume to send for each kind of job, such as ("data", "AI")."""
+
+
+MOST_SKILLS = 300
+LONGEST_NAME = 60
 
 
 def load_profile(text: str) -> Profile:
@@ -76,6 +84,8 @@ def load_profile(text: str) -> Profile:
         available_from=month(data["available_from"]) if data.get("available_from") else None,
         speaks_french=data.get("speaks_french", False),
         in_coop_program=data.get("in_coop_program", True),
+        skills=tuple(data.get("skills", ())),
+        resumes=tuple(data.get("resumes", {}).items()),
     )
 
 
@@ -103,6 +113,11 @@ def profile_from_json(data: Any) -> Profile:
             number(date.get("year"), 2000, 2100, "the year"), number(date.get("month"), 1, 12, "the month")
         )
 
+    def name(value: object) -> str:
+        if not isinstance(value, str) or not 0 < len(value) <= LONGEST_NAME:
+            raise ValueError("a skill or resume is not a short text")
+        return value
+
     data = part(data, "it")
     if data.get("degree") not in ("bachelor", "master", "phd"):
         raise ValueError("degree is unknown")
@@ -111,6 +126,12 @@ def profile_from_json(data: Any) -> Profile:
     months = part(data.get("wanted_months"), "months")
     resident = data.get("citizen_or_permanent_resident")
     ready = data.get("available_from")
+    skills = data.get("skills", [])
+    if not isinstance(skills, list) or len(skills) > MOST_SKILLS:
+        raise ValueError("skills is not a short list")
+    resumes = part(data.get("resumes", {}), "resumes")
+    if not resumes.keys() <= {"software", "data", "ai"}:
+        raise ValueError("resumes has an unknown kind of job")
     shortest = number(months.get("minimum"), 1, 60, "the shortest term")
     return Profile(
         degree=Degree(data["degree"]),
@@ -122,6 +143,8 @@ def profile_from_json(data: Any) -> Profile:
         available_from=None if ready is None else month(ready, "available_from"),
         speaks_french=answer(data.get("speaks_french", False), "speaks_french"),
         in_coop_program=answer(data.get("in_coop_program", True), "in_coop_program"),
+        skills=tuple(name(skill) for skill in skills),
+        resumes=tuple((kind, name(resume)) for kind, resume in resumes.items()),
     )
 
 
@@ -130,6 +153,9 @@ def flags(facts: Facts, me: Profile, today: date) -> tuple[Flag, ...]:
 
 
 def _flags(facts: Facts, me: Profile, today: date) -> Iterator[Flag]:
+    if facts.unread.value:
+        yield _check("Only the title was read, so open the posting", facts.unread)
+
     if (deadline := facts.deadline).value and deadline.value < today:
         yield _conflict(f"The deadline was {describe_day(deadline.value)}", deadline)
     elif deadline.status is Status.UNCLEAR:
@@ -145,6 +171,12 @@ def _flags(facts: Facts, me: Profile, today: date) -> Iterator[Flag]:
 
     if (experience := facts.experience).value and (problem := _experience_problem(experience.value, me)):
         yield _conflict(problem, experience)
+    elif (
+        experience.value and (most := experience.value.maximum) is not None and most < me.years_of_experience
+    ):
+        # "1 to 2 years" says what is enough, and seldom shuts the door for more.
+        wanted = f"{experience.value.minimum} to {_years(most)}"
+        yield _check(f"Asks for {wanted} of experience, you have {me.years_of_experience}", experience)
     elif experience.status is Status.UNCLEAR:
         yield _check("Asks for experience that this app cannot compare with yours", experience)
 
@@ -186,9 +218,23 @@ def _flags(facts: Facts, me: Profile, today: date) -> Iterator[Flag]:
         yield from _permit_flags(facts)
 
 
+def probably_too_early(facts: Facts, me: Profile, today: date) -> bool:
+    """They want somebody soon, and do not say when."""
+    return (
+        facts.start.status is Status.UNKNOWN
+        and facts.starts_now.status is Status.UNCLEAR
+        and _ready(me, YearMonth(today.year, today.month)) is not None
+    )
+
+
+def _ready(me: Profile, this_month: YearMonth) -> YearMonth | None:
+    """From when you can start, if that is not now."""
+    return me.available_from if me.available_from and me.available_from > this_month else None
+
+
 def _start_flags(facts: Facts, me: Profile, this_month: YearMonth) -> Iterator[Flag]:
     start = facts.start
-    ready = me.available_from if me.available_from and me.available_from > this_month else None
+    ready = _ready(me, this_month)
     if start.value:
         first, last = _start_range(start.value)
         if last < this_month:
@@ -254,7 +300,7 @@ def _education_problem(asked: Education, me: Profile) -> str | None:
 
 
 def _experience_problem(asked: Experience, me: Profile) -> str | None:
-    if asked.maximum is not None and me.years_of_experience > asked.maximum:
+    if asked.minimum is None and asked.maximum is not None and me.years_of_experience > asked.maximum:
         return f"Asks for at most {_years(asked.maximum)} of experience, you have {me.years_of_experience}"
     if asked.minimum is not None and me.years_of_experience < asked.minimum:
         return f"Asks for at least {_years(asked.minimum)} of experience, you have {me.years_of_experience}"

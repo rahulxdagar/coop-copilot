@@ -10,7 +10,7 @@ from coop.companies import load_boards
 from coop.digest import FileSentLog, FolderMailer, describe, send_new
 from coop.export import export
 from coop.http import FetchError
-from coop.matches import is_software, match_all
+from coop.matches import match_all, read_all
 from coop.models import Posting
 from coop.polling import poll_politely
 from coop.profile import Profile, load_profile
@@ -21,8 +21,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="coop", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("poll", help="check every board")
-    jobs = commands.add_parser("jobs", help="list the open jobs")
-    jobs.add_argument("--all", action="store_true", help="also list jobs that are not in software")
+    commands.add_parser("jobs", help="list the open jobs, the best fit first")
     commands.add_parser("digest", help="write an email with the software jobs that were not in one before")
     commands.add_parser("export", help="write the open jobs to one file for the web app")
     parser.add_argument("--data", type=Path, default=Path(".local"), help="folder for profile and jobs")
@@ -32,7 +31,7 @@ def main() -> None:
     if args.command == "poll":
         poll(args.data / "boards")
     elif args.command == "jobs":
-        show_jobs(args.data, today, everything=args.all)
+        show_jobs(args.data, today)
     elif args.command == "export":
         write_export(args.data, datetime.now(UTC))
     else:
@@ -54,12 +53,11 @@ def poll(folder: Path) -> None:
             print(f"  failed: {board.company}: {answer}")
 
 
-def show_jobs(data: Path, today: date, *, everything: bool = False) -> None:
-    postings = _open_postings(data)
-    shown = [posting for posting in postings if everything or is_software(posting)]
-    matches = match_all(shown, _profile(data), today)
+def show_jobs(data: Path, today: date) -> None:
+    jobs = _open_jobs(data)
+    matches = match_all(read_all(jobs), _profile(data), today)
     fits = [match for match in matches if not match.has_conflict]
-    print(f"{len(postings)} open, {len(postings) - len(shown)} hidden because they are not in software")
+    print(f"{len(jobs)} open, {len(matches)} of them different jobs in software, data or AI")
     print('"Unknown" means that the posting does not say, or that the rules missed it.')
     print(f"\n=== {len(fits)} with no conflict found ===\n")
     print("\n".join(map(describe, fits)))
@@ -69,21 +67,17 @@ def show_jobs(data: Path, today: date, *, everything: bool = False) -> None:
 
 
 def write_digest(data: Path, today: date, now: datetime) -> None:
-    postings = [posting for posting in _open_postings(data) if is_software(posting)]
+    readings = read_all(_open_jobs(data))
     mailer = FolderMailer(data / "outbox", now)
-    count = send_new(match_all(postings, _profile(data), today), FileSentLog(data / "sent.json"), mailer, now)
+    count = send_new(match_all(readings, _profile(data), today), FileSentLog(data / "sent.json"), mailer, now)
     print(f"{count} new, email written to {mailer.page}" if count else "Nothing new, so no email")
 
 
 def write_export(data: Path, now: datetime) -> None:
-    jobs = _open_jobs(data)
+    jobs = read_all(_open_jobs(data))
     file = data / "web.json"
     file.write_text(export(jobs, _profile(data), now), encoding="utf-8")
     print(f"{len(jobs)} jobs written to {file}")
-
-
-def _open_postings(data: Path) -> list[Posting]:
-    return [job.posting for job in _open_jobs(data)]
 
 
 def _open_jobs(data: Path) -> list[Tracked]:
