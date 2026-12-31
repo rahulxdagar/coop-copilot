@@ -81,7 +81,7 @@ def test_every_board_gets_one_message_and_each_service_is_a_group() -> None:
             assert message["Attributes"]["MessageGroupId"] == body["source"]
             seen.append((body["source"], body["token"]))
             client.delete_message(QueueUrl=url, ReceiptHandle=message["ReceiptHandle"])
-    assert len(seen) == len(set(seen)) == 40
+    assert len(seen) == len(set(seen)) == 90
 
 
 @pytest.mark.usefixtures("board")
@@ -175,8 +175,10 @@ def test_the_email_uses_the_profile_and_the_web_app_gets_every_job(monkeypatch: 
     aws.dispatch(RUN, None)
     aws.work(receive(), None)
     aws.digest({}, None)
-    (email,) = sent()
-    assert "1 with a conflict" in email.subject
+    assert sent() == []
+    People(aws.table()).save_profile(OWNER, profile | {"citizen_or_permanent_resident": True})
+    aws.digest({}, None)
+    assert len(sent()) == 1
 
     file = json.loads(gzip.decompress(bucket_file(aws.JOBS_KEY)))
     (job,) = file["jobs"]

@@ -1,21 +1,21 @@
 # What it costs
 
-**Expected: about $0.25 a month, paid from the Free plan's credits.** The budget warns at $1, $3 and $5. The email
+**Expected: about $0.45 a month, paid from the Free plan's credits.** The budget warns at $1, $3 and $5. The email
 part runs since 2026-12-30 and the web app since 2026-12-31, but there is no bill yet, so this is still a calculation.
 
 Prices are for Canada (Central), from the [public AWS price files](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api.html),
-read on 2026-12-29 and 2026-12-30. A month here has 31 days: 744 checks of 40 boards are 29,760 board checks. For the
+read on 2026-12-29 and 2026-12-30. A month here has 31 days: 744 checks of 90 boards are 66,960 board checks. For the
 web app it assumes one person who opens it 20 times a day and saves 100 changes a day.
 
 | What | How much we use in a month | Always free | Price after that | Cost |
 | --- | --- | --- | --- | --- |
-| S3, writing | up to 30,504, if every board changed every hour | | $0.0055 per 1,000 | up to $0.17 |
-| S3, reading | about 65,000 | | $0.0044 per 10,000 | $0.03 |
+| S3, writing | up to 67,704, if every board changed every hour | | $0.0055 per 1,000 | up to $0.37 |
+| S3, reading | about 140,000 | | $0.0044 per 10,000 | $0.06 |
 | S3, storage | under 0.1 GB | | $0.025 per GB | $0.00 |
 | SES | about 100 emails | | $0.10 per 1,000 | $0.01 |
-| SQS | about 740,000 requests, mostly Lambda asking for messages | 1,000,000 | $0.50 per million | $0 |
+| SQS | about 850,000 requests, mostly Lambda asking for messages | 1,000,000 | $0.50 per million | $0 |
 | Lambda, time | under 25,000 GB-seconds (the first check of all boards took 31, the email 2.5) | 400,000 | $0.0000133 each | $0 |
-| Lambda, calls | about 36,000 | 1,000,000 | $0.20 per million | $0 |
+| Lambda, calls | about 73,000 | 1,000,000 | $0.20 per million | $0 |
 | DynamoDB | 15 reads and 10 writes a second, under 1 GB | 25 and 25, 25 GB | | $0 |
 | Scheduler | 1,488 | 14,000,000 | $1.10 per million | $0 |
 | CloudWatch alarms | 6 metrics | 10 | $0.10 each | $0 |
@@ -28,6 +28,7 @@ web app it assumes one person who opens it 20 times a day and saves 100 changes 
 
 ## What could make it expensive
 
+- **Many more boards.** Each one adds about 2,200 queue requests a month, so the free million is full at about 155.
 - **A second queue that a function listens to.** Lambda asks a queue for messages all day, about 650,000 times a month,
   even when it is empty. Two of them are over the free million. A test allows only one.
 - **More than 25 reads or writes a second in all tables together.** A test adds them up.

@@ -120,7 +120,7 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
 | Risk | Plan |
 | --- | --- |
 | New accounts are sometimes refused Bedrock access (forum reports, not AWS docs) | Rules work without AI. Test Nova on day one, then open a free account support case |
-| Few Canadian internships on these boards. A 5-board probe found 2,119 postings, 60 intern/co-op by title, 4 in Canada | Choose the 40 boards by measured Canadian intern postings. Many large employers use other systems, so this adds to other searches and does not replace them |
+| Few Canadian internships on these boards. A 5-board probe found 2,119 postings, 60 intern/co-op by title, 4 in Canada | Choose the boards by measured Canadian intern postings, 90 so far. Many large employers use other systems, so this adds to other searches and does not replace them |
 | Free plan service list: AWS publishes one for the "new" sign-up only. It does not name S3 Vectors separately | Confirm each service on the first small deployment |
 | Account closes after six months | Local demo mode, data export and teardown are built in Phase 1 |
 | SES sandbox: verified addresses only, 200 emails a day. Mail may land in spam | One digest per run, and a mail filter |
@@ -130,7 +130,8 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
 ## Phase 1 order of work
 
 1. ~~Repo setup, tests, lint, secret scanning~~ Done
-2. ~~Find and verify about 40 boards by calling them, save trimmed sample responses~~ Done, see [boards.md](boards.md)
+2. ~~Find and verify about 40 boards by calling them, save trimmed sample responses~~ Done, and 50 more on 31 December, see
+   [boards.md](boards.md)
 3. ~~Three fetchers, normalizing, new/changed/closed detection~~ Done
 4. ~~Rule-based extraction with quotes and conflict flags~~ Done, see [reading-postings.md](reading-postings.md)
 5. Nova step: **on hold since 2026-12-29.** In the 44 open software jobs the rules left only 10 facts unclear, and only

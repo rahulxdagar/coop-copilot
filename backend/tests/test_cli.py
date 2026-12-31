@@ -19,8 +19,8 @@ BROKEN = Board(Source.LEVER, "broken", "Broken Inc")
 
 def test_every_company_is_listed_once() -> None:
     boards = load_boards()
-    assert len(boards) == 40
-    assert len({(board.source, board.token) for board in boards}) == 40
+    assert len(boards) == 90
+    assert len({(board.source, board.token) for board in boards}) == 90
 
 
 def test_poll_reports_a_job_once_and_names_the_failed_board(
@@ -86,7 +86,7 @@ def test_jobs_with_a_conflict_are_listed_last_with_the_words(
     assert '"Maximum 3 years of experience"' in out
 
     cli.write_digest(tmp_path, now.date(), now)
-    assert "2 new, email written to" in capsys.readouterr().out
+    assert "1 new, email written to" in capsys.readouterr().out
     cli.write_digest(tmp_path, now.date(), now)
     assert "Nothing new, so no email" in capsys.readouterr().out
     assert len(list((tmp_path / "outbox").glob("*.html"))) == 1

@@ -14,9 +14,9 @@ experience". Co-op Copilot checks the pages every hour and points at that line.
 
 ## What works today
 
-**It finds jobs.** On 29 December 2026 it checked [40 company boards](docs/boards.md) in 39 seconds, read about 3,000
-postings, and found 70 open student jobs in Canada. When it ran again, all 40 boards answered "nothing changed", so
-nothing was downloaded or reported twice.
+**It finds software, data and AI jobs.** On 31 December 2026 it checked [90 company boards](docs/boards.md) in 30 seconds
+and read about 6,900 postings. 146 were open student jobs in Canada, and 105 of those were about software, data or AI.
+Only these are shown.
 
 **It reads the requirements and shows what speaks against you**, with the words from the posting:
 
@@ -28,12 +28,13 @@ DoorDash: Software Engineer, Intern (Summer 2027) - TOR
      work experience, and are graduating between Fall 2027 to Summer 2028."
 ```
 
-On postings it had never seen, 87% of its answers were right.
-[How it works, how that was measured, and what it misses](docs/reading-postings.md).
+It knows the traps for international students, such as jobs that are paid by a program for citizens and permanent
+residents. What it cannot read plainly is marked "check", never "fine".
+[How it works, how it was measured, and what it misses](docs/reading-postings.md).
 
-**It writes one email with the new jobs, and never repeats a job.** Each job is claimed in a log before the email goes
-out. If something breaks in between, a job can be missed, and the log shows which one, but it is never sent twice. A
-job that is posted under two ids counts as one.
+**It emails the new jobs that do not rule you out, and never repeats a job.** Each job is claimed in a log before the
+email goes out. If something breaks in between, a job can be missed, and the log shows which one, but it is never sent
+twice. A job that is posted under two ids counts as one.
 
 **It shows the jobs in a web app.** Your profile is one sentence with blanks. Change an answer, and every job is
 checked again on the spot: tiles on the wall flip, and jobs move between "nothing against you" and "the wording rules
@@ -52,7 +53,7 @@ then to the server, so a note that you write without a connection arrives later.
 ![The tracker: two things to do today, a calendar of four weeks, and a board with five stages](docs/images/tracker.png)
 
 The check is written twice, in Python for the email and in TypeScript for the browser. Both must give the same answers
-to [one shared set of cases](web/src/profile/cases.json). In a one-time comparison on 8,059 real postings with 5
+to [one shared set of cases](web/src/profile/cases.json). In a one-time comparison on 18,664 real postings with 5
 profiles, they never differed.
 
 ## Run the demo yourself
@@ -97,8 +98,8 @@ made-up jobs.
 
 - **Unknown is an answer.** Every extracted requirement carries the exact words it came from. If those words are not
   in the posting, the app shows "unknown", not a guess.
-- **Public job board APIs only.** Greenhouse, Lever and Ashby publish APIs for this. No scraping of LinkedIn or
-  Indeed, and no pages behind a login.
+- **Public job board APIs only.** Greenhouse, Lever, Ashby, Recruitee and Workable publish APIs for this. No scraping of
+  LinkedIn or Indeed, and no pages behind a login.
 - **Polite polling.** One request at a time per service, and unchanged boards are not downloaded again.
 - **An outage is not a closed job.** A job counts as closed only after it is missing twice in a row.
 - **No auto-apply.**
@@ -113,7 +114,7 @@ The private web app comes from a bucket that only CloudFront can read. You log i
 that login before a fourth function answers. Your profile and your tracker are in DynamoDB, where the emails use the same
 profile.
 
-It is written in AWS CDK, in one Canadian region, for [about $0.25 a month](docs/costs.md) (calculated, not measured yet).
+It is written in AWS CDK, in one Canadian region, for [about $0.45 a month](docs/costs.md) (calculated, not measured yet).
 The first check on AWS read all 40 boards in about 25 seconds and sent one email with 44 jobs. The functions used at most
 153 of their 512 MB.
 
