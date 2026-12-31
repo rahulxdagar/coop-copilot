@@ -1,7 +1,7 @@
 # Putting it on AWS
 
-> Followed with a new account on 2026-12-30, up to and including step 5. Steps 6 and 7 and the removal are tested only
-> against imitated services so far.
+> Followed with a new account on 2026-12-30, up to and including step 6. Step 7 and the removal are tested only against
+> imitated services so far.
 
 You need [Node 24](https://nodejs.org) and [uv](https://docs.astral.sh/uv/). The Free plan lasts six months from the day
 you sign up and cannot be extended, so sign up when you want to start. What it costs: [costs.md](costs.md).

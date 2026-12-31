@@ -1,7 +1,7 @@
 # What it costs
 
 **Expected: about $0.25 a month, paid from the Free plan's credits.** The budget warns at $1, $3 and $5. The email
-part runs since 2026-12-30, but there is no bill yet, so this is still a calculation.
+part runs since 2026-12-30 and the web app since 2026-12-31, but there is no bill yet, so this is still a calculation.
 
 Prices are for Canada (Central), from the [public AWS price files](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api.html),
 read on 2026-12-29 and 2026-12-30. A month here has 31 days: 744 checks of 40 boards are 29,760 board checks. For the

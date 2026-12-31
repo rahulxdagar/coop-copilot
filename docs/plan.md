@@ -33,7 +33,7 @@ EventBridge Scheduler (every hour at :27)
 CloudWatch alarms -> SNS email. The budget is a stack of its own, deployed first.
 ```
 
-The private web app, built and tested on 2026-12-30, not deployed yet:
+The private web app, running since 2026-12-31:
 
 ```
 Browser -> CloudFront -> private S3 bucket (React app)
@@ -125,7 +125,6 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
 | Account closes after six months | Local demo mode, data export and teardown are built in Phase 1 |
 | SES sandbox: verified addresses only, 200 emails a day. Mail may land in spam | One digest per run, and a mail filter |
 | Tested only against imitated AWS services, which are more forgiving than the real ones | Deploy the budget first, then watch the first two hourly runs |
-| New accounts sometimes have to be verified by AWS before they can use CloudFront | If the first deployment says so, open a free account support case and wait. Nothing else depends on it |
 | Nova Lite is an older model (December 2024), currently Active | Model id is a config value. AWS gives at least 6 months of legacy notice |
 
 ## Phase 1 order of work

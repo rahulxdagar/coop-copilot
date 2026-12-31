@@ -8,9 +8,9 @@ experience". Co-op Copilot checks the pages every hour and points at that line.
 
 ![The job feed: a profile sentence, a wall of job tiles, and a posting with the words that rule you out](docs/images/feed.png)
 
-> **Status: early.** The hourly check and the email run on AWS since 30 December 2026. The private web app, with real
-> jobs and a login, is built and tested on a laptop, but not on AWS yet. The companies in the pictures and in the demo
-> are made up.
+> **Status: early.** The hourly check, the email and the private web app run on AWS since the end of December 2026. The
+> private web app shows real jobs behind a login for one person. The companies in the pictures and in the demo are made
+> up.
 
 ## What works today
 
@@ -89,7 +89,7 @@ made-up jobs.
 | Phase | Feature | Status |
 | --- | --- | --- |
 | 1 | Collect postings hourly, pull out the requirements, email new matches | In progress |
-| 2 | Web app: job feed, application tracker, login | Built, not on AWS yet |
+| 2 | Web app: job feed, application tracker, login | Running, for one person |
 | 3 | Match a resume to a posting, with evidence for every point | Planned |
 | 4 | Answer newcomer questions from official pages only, with sources | Planned |
 
