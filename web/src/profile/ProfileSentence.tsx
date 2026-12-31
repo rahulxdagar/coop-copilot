@@ -131,15 +131,15 @@ export function ProfileSentence({ profile, onChange, today }: Props) {
       />{" "}
       in a co-op program and{" "}
       <Choose
-        label="French"
+        label="Working in French"
         value={profile.speaks_french ? "yes" : "no"}
         options={[
-          ["no", "don’t speak"],
-          ["yes", "speak"],
+          ["no", "can’t"],
+          ["yes", "can"],
         ]}
         onChange={(answer) => set({ speaks_french: answer === "yes" })}
       />{" "}
-      French. I{" "}
+      work in French. I{" "}
       <Choose
         label="Canadian citizen or permanent resident"
         value={profile.citizen_or_permanent_resident ? "yes" : "no"}

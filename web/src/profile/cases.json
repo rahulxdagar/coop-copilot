@@ -6639,6 +6639,131 @@
      "status": "unclear",
      "value": null,
      "quotes": [
+      "Basic French is required"
+     ]
+    },
+    "other_language": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "coop_program": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "clearance": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "publications": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "waiting_list": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    }
+   },
+   "flags": [
+    [
+     {
+      "level": "check",
+      "message": "You may need French",
+      "quotes": [
+       "Basic French is required"
+      ]
+     }
+    ],
+    [],
+    [
+     {
+      "level": "check",
+      "message": "You may need French",
+      "quotes": [
+       "Basic French is required"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "You may need French",
+      "quotes": [
+       "Basic French is required"
+      ]
+     }
+    ],
+    [
+     {
+      "level": "check",
+      "message": "You may need French",
+      "quotes": [
+       "Basic French is required"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "facts": {
+    "term_length": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "start": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "experience": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "education": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "graduation": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "returns_to_school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "school": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "work_authorization": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "deadline": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "starts_now": {
+     "status": "unknown",
+     "value": null,
+     "quotes": []
+    },
+    "french": {
+     "status": "unclear",
+     "value": null,
+     "quotes": [
       "Vous allez écrire des programmes avec nous."
      ]
     },

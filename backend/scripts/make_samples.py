@@ -66,6 +66,7 @@ EXTRA_TEXTS = (
     "At least 1 previous internship",
     "PhD degree preferred",
     "Fluent in French and English",
+    "Basic French is required",
     "Nous cherchons une personne pour notre équipe à Montréal. Vous allez écrire des programmes avec nous.",
     "Fluent in Mandarin",
     "You must be enrolled in a co-op program",

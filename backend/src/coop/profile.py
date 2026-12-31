@@ -54,6 +54,7 @@ class Profile:
     available_from: YearMonth | None = None
     """None means right away."""
     speaks_french: bool = False
+    """Well enough to work in it. A beginner answers no."""
     in_coop_program: bool = True
 
 

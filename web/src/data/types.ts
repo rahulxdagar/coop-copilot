@@ -31,6 +31,7 @@ export interface Profile {
   // Profiles that were saved before these three existed do not have them.
   /** null means right away. */
   available_from?: YearMonth | null;
+  /** Well enough to work in it. */
   speaks_french?: boolean;
   in_coop_program?: boolean;
 }

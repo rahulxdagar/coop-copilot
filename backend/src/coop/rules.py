@@ -563,13 +563,19 @@ def starts_now(parts: Sequence[Sentence]) -> Fact[bool]:
 _FRENCH_NAME = r"\b(french|français)\b"
 _USES_LANGUAGE = (
     r"\b(fluen\w+|proficien\w+|bilingu\w+|command|mastery|communicat\w+|skills?|speak\w*|spoken|written|comfortable"
-    r"|maîtrise\w*|compétences?|connaissance|communiqu\w+|parl\w+|aisance|aise|fonctionnels?"
+    r"|knowledge|conversational|maîtrise\w*|compétences?|connaissance|communiqu\w+|parl\w+|aisance|aise|fonctionnels?"
     r"|required|mandatory|needed|obligatoire|requis\w*|exig\w+)\b"
 )
 _ASKS_FRENCH = re.compile(
     rf"{_USES_LANGUAGE}.{{0,90}}{_FRENCH_NAME}|{_FRENCH_NAME}.{{0,60}}{_USES_LANGUAGE}"
     r"|\bbilingu\w+.{0,20}\b(required|mandatory|role|position)\b"
     rf"|^\W*({_FRENCH_NAME}\W+(english|anglais)|(english|anglais)\W+{_FRENCH_NAME})\W*$",
+    re.IGNORECASE,
+)
+_BASIC_FRENCH = re.compile(
+    r"\b(basic|beginner|elementary|some)(-level)? ([\w-]+ ){0,3}french\b"
+    r"|\bfrench \W?(basic|beginner|elementary)\b"
+    r"|\bnotions? (de |en )?français\b|\bfrançais (de base|débutant)\b",
     re.IGNORECASE,
 )
 _LANGUAGE_OPTIONAL = re.compile(
@@ -596,16 +602,20 @@ _ENGLISH_WORDS = re.compile(r"\b(the|of|and|to|a|you|we|for|with|in|our|your)\b"
 
 
 def french(parts: Sequence[Sentence]) -> Fact[bool]:
-    workplace: list[str] = []
+    """Unclear means that a little French can be enough."""
+    maybe: list[str] = []
     for part in parts:
         if _FRENCH_WORKPLACE.search(part.text):
-            workplace.append(part.quote)
+            maybe.append(part.quote)
+        elif basic := _BASIC_FRENCH.search(part.text):
+            if not (part.is_optional(basic) or _LANGUAGE_OPTIONAL.search(part.text)):
+                maybe.append(part.quote)
         elif (match := _ASKS_FRENCH.search(part.text)) and not (
             part.is_optional(match) or _LANGUAGE_OPTIONAL.search(part.text)
         ):
             return found(True, part.quote)
-    if workplace:
-        return unclear(workplace[0])
+    if maybe:
+        return unclear(maybe[0])
     # A posting with no English version is for somebody who reads French.
     text = " ".join(part.text for part in parts)
     if len(_FRENCH_WORDS.findall(text)) > len(_ENGLISH_WORDS.findall(text)):

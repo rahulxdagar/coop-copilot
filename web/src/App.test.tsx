@@ -88,7 +88,7 @@ describe("the job feed", () => {
     await user.selectOptions(screen.getByLabelText("When you can start"), "right away");
     expect(row(/Snowbank Payments/).textContent).not.toContain("you can start in");
     expect(row(/Maison Tuque/).textContent).toContain("Asks for French");
-    await user.selectOptions(screen.getByLabelText("French"), "speak");
+    await user.selectOptions(screen.getByLabelText("Working in French"), "can");
     expect(row(/Maison Tuque/).textContent).not.toContain("Asks for French");
   });
 

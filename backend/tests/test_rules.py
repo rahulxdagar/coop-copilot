@@ -424,6 +424,8 @@ def test_starts_now(text: str, status: Status) -> None:
         "Professional proficiency in French and English, written and spoken (required)",
         "Strong communication and collaboration skills in both French and English",
         "- You need to be comfortable working in French.",
+        "Working knowledge of French",  # made up
+        "Basic English, fluent French",  # made up
         "Solides compétences en communication orale et écrite en français et en anglais.",
         "Maîtrise professionnelle du français et de l'anglais, à l'écrit comme à l'oral (obligatoire)",
         "Bilingual French/English written and spoken is mandatory for this role",
@@ -455,6 +457,9 @@ def test_french_is_not_asked(text: str) -> None:
     [
         "Huawei aims to support a French-speaking work environment for its employees in Quebec.",
         "We have taken steps to avoid requiring a language other than French for this position.",
+        "Basic French is required",  # made up
+        "Fluent English and beginner-level French",  # made up
+        "Notions de français",  # made up
         "Ce stage vous permettra de mettre en pratique vos connaissances et de créer du contenu.",
     ],
 )
