@@ -8,8 +8,9 @@ experience". Co-op Copilot checks the pages every hour and points at that line.
 
 ![The job feed: a profile sentence, a wall of job tiles, and a posting with the words that rule you out](docs/images/feed.png)
 
-> **Status: early.** The hourly check and the email run on AWS since 30 December 2026. The web app with real jobs still
-> runs on a laptop. The companies in the pictures and in the demo are made up.
+> **Status: early.** The hourly check and the email run on AWS since 30 December 2026. The private web app, with real
+> jobs and a login, is built and tested on a laptop, but not on AWS yet. The companies in the pictures and in the demo
+> are made up.
 
 ## What works today
 
@@ -42,8 +43,11 @@ phone screen, and works with only a keyboard.
 **It keeps track of your applications.** Star a job and it goes to a board with five stages: saved, applied, interview,
 offer and closed. The page starts with what to do today: a deadline, a follow-up, an interview. Drag a job to its next
 stage, or onto a day to plan it. Each job keeps your notes, the resume version you sent, and a copy of the posting,
-because companies often take a posting down before the interview. Everything stays in your browser, and you can download
-a copy.
+because companies often take a posting down before the interview. In the demo everything stays in your browser, and you
+can download a copy.
+
+**The private version is the same on every device.** It has one login. Each change goes to a list in the browser first and
+then to the server, so a note that you write without a connection arrives later.
 
 ![The tracker: two things to do today, a calendar of four weeks, and a board with five stages](docs/images/tracker.png)
 
@@ -85,7 +89,7 @@ made-up jobs.
 | Phase | Feature | Status |
 | --- | --- | --- |
 | 1 | Collect postings hourly, pull out the requirements, email new matches | In progress |
-| 2 | Web app: job feed, application tracker, login | Feed and tracker work on a laptop |
+| 2 | Web app: job feed, application tracker, login | Built, not on AWS yet |
 | 3 | Match a resume to a posting, with evidence for every point | Planned |
 | 4 | Answer newcomer questions from official pages only, with sources | Planned |
 
@@ -105,12 +109,24 @@ Every hour, a schedule starts a Lambda function that puts one message per compan
 takes them, one at a time for each job service, asks the company's board, and saves what changed to S3. Twenty minutes
 later a third function reads everything and emails the new jobs. DynamoDB makes sure that no job is sent twice.
 
+The private web app comes from a bucket that only CloudFront can read. You log in with Cognito, and API Gateway checks
+that login before a fourth function answers. Your profile and your tracker are in DynamoDB, where the emails use the same
+profile.
+
 It is written in AWS CDK, in one Canadian region, for [about $0.25 a month](docs/costs.md) (calculated, not measured yet).
 The first check on AWS read all 40 boards in about 25 seconds and sent one email with 44 jobs. The functions used at most
 153 of their 512 MB.
 
 - [How to deploy it, and how to take it down again](docs/deploy.md)
 - [The full design, data model and risks](docs/plan.md)
+
+To try the private version without AWS, with an imitated login and storage that forgets everything:
+
+```sh
+(cd infra && npm ci && npm run synth)          # for the security headers
+(cd web && npm ci && npm run build:private)
+cd backend && uv run python scripts/local_site.py
+```
 
 ## Run the checks
 

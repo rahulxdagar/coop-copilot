@@ -27,18 +27,22 @@ EventBridge Scheduler (every hour at :07)
                                  3. compare, and write back only if something changed
                             -> after 3 failures: dead-letter queue -> alarm
 EventBridge Scheduler (every hour at :27)
-  -> Digest function -> reads all companies and the profile from S3, applies the rules
+  -> Digest function -> reads all companies from S3, writes one file with all jobs for the web app
+                     -> reads the profile from DynamoDB, applies the rules
                      -> claims each new job in DynamoDB -> SES email
 CloudWatch alarms -> SNS email. The budget is a stack of its own, deployed first.
 ```
 
-Later phases:
+The private web app, built and tested on 2026-12-30, not deployed yet:
 
 ```
-Browser -> CloudFront -> private S3 (React app)
-        -> API Gateway HTTP API (Cognito token check, throttled) -> API function -> DynamoDB / S3
-Phases 3 and 4: Titan embeddings -> S3 Vectors; Nova Lite writes answers from retrieved text only
+Browser -> CloudFront -> private S3 bucket (React app)
+                      -> /api/* -> API Gateway HTTP API (checks the Cognito token, throttled)
+                                     -> Answer function -> DynamoDB (profile, tracker), S3 (the file with all jobs)
+        -> Cognito login page (authorization code with PKCE)
 ```
+
+Phases 3 and 4: Titan embeddings -> S3 Vectors; Nova Lite writes answers from retrieved text only.
 
 ### Main decisions
 
@@ -55,23 +59,41 @@ Phases 3 and 4: Titan embeddings -> S3 Vectors; Nova Lite writes answers from re
 - **Claim, then send.** A conditional write records the job as claimed before the email goes out. If a crash
   happens in between, an email may be missed and logged, but never sent twice.
 
+### The private web app
+
+- **Two versions of one app.** The public demo keeps everything in the browser. The private one has the same pages, but
+  keeps your data in your account. The demo's build has none of the login code, and CI checks that.
+- **One login, and nobody can sign up.** `cloud.py login` makes the user `owner`. The profile and the tracker of `owner`
+  are the ones that the emails use. A second person would get an empty partition of their own.
+- **The app never sees the password.** You type it on Cognito's page. The app keeps a token for 30 days in the browser's
+  storage, and gets hourly tokens with it, which stay in memory. Code in the page could read that storage, so the page may
+  only run its own code: the Content-Security-Policy allows no inline scripts and no other addresses.
+- **A change goes to an outbox in the browser, then to the server**, one entry per job, 0.8 seconds after the last key.
+  Without a connection it waits there, and the page says so. Every change can be sent twice without harm. If two devices
+  change the same job, the last one wins.
+- **Everything has one address**, so there are no rules about other origins, and the API's answers are never cached.
+- **Still to do when there is a second person:** a button that deletes the account and all its data. For now
+  `cloud.py remove` does that for everything.
+
 ## Data model
 
 | Where | Key | Holds |
 | --- | --- | --- |
 | S3 | `boards/<service>-<company>.json` | ETag, and each open job with its text, first day seen, and how often it was missing |
-| S3 | `profile.json` | Your answers, until there is a login |
-| DynamoDB `Users` | `USER#id` + `SENT#job` | Which jobs were emailed. Later also `PROFILE`, `JOB#..`, `RESUME#..`, `MATCH#..` |
+| S3 | `jobs.json.gz` | Every open job with what it asks, written every hour for the web app |
+| DynamoDB `Users` | `USER#name` + `SENT#job` | Which jobs were emailed |
+| DynamoDB `Users` | `USER#name` + `PROFILE` | Your answers |
+| DynamoDB `Users` | `USER#name` + `APP#job` | One job you follow, with your notes and a copy of the posting, compressed |
 
-- One person's data is one partition. Capacity is 5 reads and 5 writes a second, of the 25 and 25 that are always free.
+- Later also `RESUME#..` and `MATCH#..`. One person's data is one partition. Capacity is 15 reads and 10 writes a second,
+  of the 25 and 25 that are always free.
 - The user id always comes from the verified login token, never from the request. Deleting an account removes one
   partition, one S3 prefix and the Cognito user.
 
-## Estimated monthly cost: about $0.20 of credits
+## Estimated monthly cost: about $0.25 of credits
 
 The calculation is in [costs.md](costs.md). It was about $1 in the first plan, most of it for Nova, which is on hold. The
-later phases add about $0.30: embeddings and S3 Vectors $0.15, resume matching and answers with Nova Lite $0.10, API
-Gateway $0.03.
+later phases add about $0.25: embeddings and S3 Vectors $0.15, resume matching and answers with Nova Lite $0.10.
 
 CloudFront must use pay-as-you-go. Its flat-rate plans are
 [not open to Free Tier accounts](https://docs.aws.amazon.com/PricingPlanManager/latest/UserGuide/plans.html).
@@ -103,6 +125,7 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
 | Account closes after six months | Local demo mode, data export and teardown are built in Phase 1 |
 | SES sandbox: verified addresses only, 200 emails a day. Mail may land in spam | One digest per run, and a mail filter |
 | Tested only against imitated AWS services, which are more forgiving than the real ones | Deploy the budget first, then watch the first two hourly runs |
+| New accounts sometimes have to be verified by AWS before they can use CloudFront | If the first deployment says so, open a free account support case and wait. Nothing else depends on it |
 | Nova Lite is an older model (December 2024), currently Active | Model id is a config value. AWS gives at least 6 months of legacy notice |
 
 ## Phase 1 order of work
@@ -115,17 +138,16 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
    1 of those could be answered from its text. A model would add cost and risk for almost no gain. To be checked again
    when there are more jobs
 6. ~~Email digest (one entry when a job is posted twice)~~ Done. ~~Local demo mode~~ Done, it is the web app with
-   made-up jobs. ~~Export~~ Done for local data. The same file will be filled from AWS once that exists
+   made-up jobs. ~~Export~~ Done, AWS writes the same file every hour
 7. ~~CDK stacks and tests, CI, copy and teardown command~~ Done, see [deploy.md](deploy.md)
 8. ~~Account setup, budget alerts, then the first deployment after approval~~ Done on 2026-12-30
 
-The job feed and the application tracker of Phase 2 were built early, on 2026-12-29. They double as the demo mode, and
-they need no AWS account, so the six months of the Free plan have not started yet.
+The job feed and the application tracker of Phase 2 were built early, on 2026-12-29. They double as the demo mode.
 
 ## Application tracker
 
-- **Stored in the browser for now**, one list of applications. With the login it moves to DynamoDB, one item per user and
-  job. The downloaded copy has the same shape, so it can be the way to move over.
+- **Stored in the browser in the demo, and in DynamoDB in the private version**, one item per person and job. The
+  downloaded copy has the same shape in both, so it is the way to move over.
 - **Each application holds a copy of its posting.** Companies take postings down, often before the interview.
 - **One date per job, and its meaning follows the stage**: apply by, follow up on, interview on, answer by. Moving to
   "applied" plans a follow-up in a week. A new stage starts with a new date.

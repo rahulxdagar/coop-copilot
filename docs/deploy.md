@@ -1,7 +1,7 @@
 # Putting it on AWS
 
-> Followed with a new account on 2026-12-30, up to and including step 5. Step 6 and the removal are tested only against
-> imitated services so far.
+> Followed with a new account on 2026-12-30, up to and including step 5. Steps 6 and 7 and the removal are tested only
+> against imitated services so far.
 
 You need [Node 24](https://nodejs.org) and [uv](https://docs.astral.sh/uv/). The Free plan lasts six months from the day
 you sign up and cannot be extended, so sign up when you want to start. What it costs: [costs.md](costs.md).
@@ -79,7 +79,30 @@ are new jobs.
 **Look in the spam folder.** The email says it is from you, but Amazon sent it, and mail services distrust that. In Gmail,
 make a filter for the subject `co-op` from your own address, with "Never send it to Spam".
 
-## 6. Deploy from GitHub (optional)
+## 6. The private web app (optional)
+
+The same pages as the demo, with the real jobs, behind a login that only you have.
+
+```sh
+cd infra
+npx cdk deploy CoopAlerts CoopSite    # CloudFront takes some minutes
+cd ../backend
+uv run python scripts/cloud.py profile
+uv run python scripts/cloud.py site                       # builds the web app and puts it online
+uv run python scripts/cloud.py login you@example.com      # emails you a first password
+```
+
+`site` prints the address. The email comes from `no-reply@verificationemail.com`, so look in the spam folder too. Log in
+with the user name `owner` or your email address, and choose your own password. The jobs are there after the next email
+run, at 27 minutes past the hour.
+
+If it says that your account must be verified before you can use CloudFront, open a support case under **Account and
+billing**, which is free, and try again after the answer.
+
+After a change to the web app, only `cloud.py site` is needed. To bring a tracker from another browser, use **Download a
+copy** there and **Load a copy** here.
+
+## 7. Deploy from GitHub (optional)
 
 GitHub gets no key. It proves which repository is asking, and AWS gives it access for an hour.
 
@@ -98,6 +121,7 @@ An email says which of these it was:
 | --- | --- | --- |
 | BoardFailed | One board did not answer three times | Usually nothing. If it comes back every hour, the company moved: see the log of the Work function |
 | FunctionFailed | A function crashed | Its log has the error |
+| WebAppFailed | The function behind the web app crashed | The log of the Answer function has the error |
 | NothingRuns | No check for three hours | Look at the schedules and the Dispatch function |
 
 Logs: CloudWatch, Log groups. They are kept for 7 days and never hold your profile or email address.
@@ -110,8 +134,8 @@ uv run python scripts/cloud.py copy      # only saves a copy
 uv run python scripts/cloud.py remove    # saves a copy, asks, and removes everything
 ```
 
-The copy goes to `backend/.local/aws-<date>`, and `uv run coop --data <that folder> jobs` can read it. `remove` leaves
-other apps in the account alone.
+The copy goes to `backend/.local/aws-<date>`, and `uv run coop --data <that folder> jobs` can read it. The web app can
+load `tracker.json` from it. `remove` also deletes your login, and leaves other apps in the account alone.
 
 Do this before the six months end. The account then closes, and
 [AWS deletes everything 90 days later](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html).
