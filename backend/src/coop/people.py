@@ -31,6 +31,8 @@ class People:
         question: dict[str, Any] = {
             "KeyConditionExpression": "pk = :pk AND begins_with(sk, :sk)",
             "ExpressionAttributeValues": {":pk": key(user), ":sk": APPLICATION},
+            # Otherwise a change from a moment ago could be missing, and the web app would show the old notes.
+            "ConsistentRead": True,
         }
         while True:
             page = self._table.query(**question)
@@ -54,7 +56,7 @@ class People:
             self._table.put_item(Item={**where, "data": pack(application)})
 
     def _profile(self, user: str) -> dict[str, Any] | None:
-        row = self._table.get_item(Key={"pk": key(user), "sk": PROFILE}).get("Item")
+        row = self._table.get_item(Key={"pk": key(user), "sk": PROFILE}, ConsistentRead=True).get("Item")
         return unpack(row["data"]) if row else None
 
 
