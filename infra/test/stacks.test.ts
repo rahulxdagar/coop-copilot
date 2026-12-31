@@ -1,11 +1,12 @@
 import { App } from "aws-cdk-lib";
-import { Match, Template } from "aws-cdk-lib/assertions";
+import { Template } from "aws-cdk-lib/assertions";
 import { describe, expect, it } from "vitest";
 import { build } from "../src/app.ts";
 
 const stacks = build(new App());
 const alerts = Template.fromStack(stacks.alerts);
-const all = [Template.fromStack(stacks.budget), alerts, Template.fromStack(stacks.github)];
+const site = Template.fromStack(stacks.site);
+const all = [Template.fromStack(stacks.budget), alerts, site, Template.fromStack(stacks.github)];
 
 type Resource = { Type: string; Properties?: Record<string, unknown> };
 const resources = all.flatMap(
@@ -18,14 +19,27 @@ describe("the $0 budget", () => {
   it("only uses kinds of resources whose price was looked up", () => {
     // A new kind has to be added here by hand, after a look at its price in docs/costs.md.
     const known = new Set([
+      "AWS::ApiGatewayV2::Api",
+      "AWS::ApiGatewayV2::Authorizer",
+      "AWS::ApiGatewayV2::Integration",
+      "AWS::ApiGatewayV2::Route",
+      "AWS::ApiGatewayV2::Stage",
       "AWS::Budgets::Budget",
+      "AWS::CloudFront::Distribution",
+      "AWS::CloudFront::OriginAccessControl",
+      "AWS::CloudFront::ResponseHeadersPolicy",
       "AWS::CloudWatch::Alarm",
+      "AWS::Cognito::ManagedLoginBranding",
+      "AWS::Cognito::UserPool",
+      "AWS::Cognito::UserPoolClient",
+      "AWS::Cognito::UserPoolDomain",
       "AWS::DynamoDB::Table",
       "AWS::IAM::OIDCProvider",
       "AWS::IAM::Policy",
       "AWS::IAM::Role",
       "AWS::Lambda::EventSourceMapping",
       "AWS::Lambda::Function",
+      "AWS::Lambda::Permission",
       "AWS::Logs::LogGroup",
       "AWS::S3::Bucket",
       "AWS::S3::BucketPolicy",
@@ -65,10 +79,17 @@ describe("the $0 budget", () => {
 
   it("keeps logs for a week, for every function", () => {
     const logs = ofType("AWS::Logs::LogGroup");
-    expect(logs.map((log) => log.RetentionInDays)).toEqual([7, 7, 7]);
+    expect(logs.map((log) => log.RetentionInDays)).toEqual([7, 7, 7, 7]);
     for (const lambda of ofType("AWS::Lambda::Function")) {
       expect(lambda.LoggingConfig).toMatchObject({ LogGroup: { Ref: expect.any(String) } });
     }
+  });
+
+  it("uses the plan for logins that is free, and slows down anybody who asks too much", () => {
+    site.hasResourceProperties("AWS::Cognito::UserPool", { UserPoolTier: "ESSENTIALS" });
+    site.hasResourceProperties("AWS::ApiGatewayV2::Stage", {
+      DefaultRouteSettings: { ThrottlingRateLimit: 10, ThrottlingBurstLimit: 20 },
+    });
   });
 
   it("warns about costs as if there were no credits", () => {
@@ -82,15 +103,17 @@ describe("the $0 budget", () => {
 });
 
 describe("privacy", () => {
-  it("has a bucket that nobody else can read", () => {
-    alerts.hasResourceProperties("AWS::S3::Bucket", {
-      PublicAccessBlockConfiguration: {
+  it("has no bucket that anybody else can read", () => {
+    const buckets = ofType("AWS::S3::Bucket");
+    expect(buckets).toHaveLength(2);
+    for (const bucket of buckets) {
+      expect(bucket.PublicAccessBlockConfiguration).toEqual({
         BlockPublicAcls: true,
         BlockPublicPolicy: true,
         IgnorePublicAcls: true,
         RestrictPublicBuckets: true,
-      },
-    });
+      });
+    }
   });
 
   it("gives no function more than it needs", () => {
@@ -105,18 +128,27 @@ describe("privacy", () => {
       expect([Action].flat().filter((action) => /^\w+:\*$/.test(action))).toEqual([]);
       expect(Resource).not.toBe("*");
     }
-    // Only the function that sends email can change the table, and not even that one can read it.
-    alerts.resourcePropertiesCountIs(
-      "AWS::IAM::Policy",
-      {
-        PolicyDocument: {
-          Statement: Match.arrayWith([
-            Match.objectLike({ Action: Match.arrayWith(["dynamodb:PutItem"]) }),
-          ]),
-        },
-      },
-      1,
-    );
+  });
+
+  it("lets only two functions into the table, and neither can read or empty all of it at once", () => {
+    const actions = (template: Template) =>
+      Object.values(template.findResources("AWS::IAM::Policy")).flatMap(({ Properties }) =>
+        Properties.PolicyDocument.Statement.flatMap(({ Action }: { Action: string | string[] }) =>
+          [Action].flat().filter((action) => action.startsWith("dynamodb:")),
+        ),
+      );
+    expect(actions(alerts).sort()).toEqual([
+      "dynamodb:DeleteItem",
+      "dynamodb:GetItem",
+      "dynamodb:PutItem",
+      "dynamodb:UpdateItem",
+    ]);
+    expect(actions(site).sort()).toEqual([
+      "dynamodb:DeleteItem",
+      "dynamodb:GetItem",
+      "dynamodb:PutItem",
+      "dynamodb:Query",
+    ]);
   });
 
   it("has no email address in the code", () => {
@@ -140,6 +172,59 @@ describe("privacy", () => {
           },
         },
       ],
+    });
+  });
+});
+
+describe("the private web app", () => {
+  it("answers nobody without a login", () => {
+    const routes = ofType("AWS::ApiGatewayV2::Route");
+    expect(routes.map((route) => route.RouteKey).sort()).toEqual([
+      "GET /api/jobs",
+      "GET /api/mine",
+      "POST /api/changes",
+    ]);
+    for (const route of routes) {
+      expect(route).toMatchObject({
+        AuthorizationType: "JWT",
+        AuthorizerId: { Ref: expect.any(String) },
+        AuthorizationScopes: ["openid"],
+      });
+    }
+  });
+
+  it("lets nobody make an account", () => {
+    site.hasResourceProperties("AWS::Cognito::UserPool", {
+      AdminCreateUserConfig: { AllowAdminCreateUserOnly: true },
+    });
+  });
+
+  it("logs in with a code that is of no use to anybody else, and keeps no secret in the page", () => {
+    site.hasResourceProperties("AWS::Cognito::UserPoolClient", {
+      AllowedOAuthFlows: ["code"],
+      GenerateSecret: false,
+      PreventUserExistenceErrors: "ENABLED",
+    });
+  });
+
+  it("runs only its own code, and nobody can put it into another page", () => {
+    const [policy] = ofType("AWS::CloudFront::ResponseHeadersPolicy");
+    const text = JSON.stringify(policy);
+    expect(text).toContain("default-src 'none'; script-src 'self'; style-src 'self'");
+    expect(text).toContain("frame-ancestors 'none'");
+    expect(text).not.toContain("unsafe");
+  });
+
+  it("keeps no copy of personal answers in the network, and only talks over https", () => {
+    const [{ DistributionConfig: config } = {}] = ofType("AWS::CloudFront::Distribution") as {
+      DistributionConfig: Record<string, never>;
+    }[];
+    const disabled = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad"; // The id of AWS's CachingDisabled.
+    expect(config?.CacheBehaviors).toMatchObject([
+      { PathPattern: "/api/*", CachePolicyId: disabled, ViewerProtocolPolicy: "redirect-to-https" },
+    ]);
+    expect(config?.DefaultCacheBehavior).toMatchObject({
+      ViewerProtocolPolicy: "redirect-to-https",
     });
   });
 });

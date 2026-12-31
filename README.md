@@ -105,7 +105,7 @@ Every hour, a schedule starts a Lambda function that puts one message per compan
 takes them, one at a time for each job service, asks the company's board, and saves what changed to S3. Twenty minutes
 later a third function reads everything and emails the new jobs. DynamoDB makes sure that no job is sent twice.
 
-It is written in AWS CDK, in one Canadian region, for [about $0.20 a month](docs/costs.md) (calculated, not measured yet).
+It is written in AWS CDK, in one Canadian region, for [about $0.25 a month](docs/costs.md) (calculated, not measured yet).
 The first check on AWS read all 40 boards in about 25 seconds and sent one email with 44 jobs. The functions used at most
 153 of their 512 MB.
 

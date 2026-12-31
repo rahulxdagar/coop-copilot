@@ -8,7 +8,13 @@ import {
 } from "aws-cdk-lib/aws-cloudwatch";
 import { SnsAction } from "aws-cdk-lib/aws-cloudwatch-actions";
 import { AttributeType, BillingMode, Table } from "aws-cdk-lib/aws-dynamodb";
-import { Architecture, Code, Function as Lambda, Runtime } from "aws-cdk-lib/aws-lambda";
+import {
+  Architecture,
+  Code,
+  type FunctionProps,
+  Function as Lambda,
+  Runtime,
+} from "aws-cdk-lib/aws-lambda";
 import { SqsEventSource } from "aws-cdk-lib/aws-lambda-event-sources";
 import { LogGroup, RetentionDays } from "aws-cdk-lib/aws-logs";
 import { BlockPublicAccess, Bucket, BucketEncryption } from "aws-cdk-lib/aws-s3";
@@ -33,8 +39,34 @@ const CODE = new URL("../../backend/src", import.meta.url).pathname;
 const CHECK_AT_MINUTE = "7";
 const EMAIL_AT_MINUTE = "27";
 
+/** Every open job, for the web app. The name is in `backend/src/coop/aws.py` too. */
+export const JOBS_FILE = "jobs.json.gz";
+
+/** A small function with the code of the backend, whose log is gone after a week. */
+export function pythonFunction(
+  scope: Construct,
+  name: string,
+  props: Pick<FunctionProps, "description" | "handler" | "timeout" | "environment">,
+) {
+  return new Lambda(scope, name, {
+    ...props,
+    code: Code.fromAsset(CODE, { exclude: ["**/__pycache__"] }),
+    runtime: Runtime.PYTHON_3_14,
+    architecture: Architecture.ARM_64,
+    memorySize: 512,
+    logGroup: new LogGroup(scope, `${name}Log`, {
+      retention: RetentionDays.ONE_WEEK,
+      removalPolicy: RemovalPolicy.DESTROY,
+    }),
+  });
+}
+
 /** Checks the job boards every hour and emails the new jobs. */
 export class AlertsStack extends Stack {
+  readonly bucket: Bucket;
+  readonly table: Table;
+  readonly problems: Topic;
+
   constructor(scope: Construct, id: string, props: StackProps) {
     super(scope, id, {
       ...props,
@@ -42,7 +74,7 @@ export class AlertsStack extends Stack {
     });
     const email = emailParameter(this);
 
-    // What we know about each board, and your profile. The teardown script empties it, so that deleting the
+    // What we know about each board, and all jobs in one file. The teardown script empties it, so that deleting the
     // stack by accident fails instead of losing the data.
     const bucket = new Bucket(this, "Bucket", {
       blockPublicAccess: BlockPublicAccess.BLOCK_ALL,
@@ -51,13 +83,13 @@ export class AlertsStack extends Stack {
       removalPolicy: RemovalPolicy.DESTROY,
     });
 
-    // Which jobs were emailed. 25 reads and 25 writes a second are free for the whole account.
+    // Your profile, your tracker, and which jobs were emailed. 25 reads and 25 writes a second are free for the whole account.
     const table = new Table(this, "Users", {
       partitionKey: { name: "pk", type: AttributeType.STRING },
       sortKey: { name: "sk", type: AttributeType.STRING },
       billingMode: BillingMode.PROVISIONED,
-      readCapacity: 5,
-      writeCapacity: 5,
+      readCapacity: 15,
+      writeCapacity: 10,
       removalPolicy: RemovalPolicy.DESTROY,
     });
 
@@ -79,26 +111,17 @@ export class AlertsStack extends Stack {
       deadLetterQueue: { queue: failed, maxReceiveCount: 3 },
     });
 
-    const code = Code.fromAsset(CODE, { exclude: ["**/__pycache__"] });
     const lambda = (
       name: string,
-      about: string,
+      description: string,
       timeout: Duration,
       environment: Record<string, string>,
     ) =>
-      new Lambda(this, name, {
-        description: about,
-        code,
+      pythonFunction(this, name, {
+        description,
         handler: `coop.aws.${name.toLowerCase()}`,
-        runtime: Runtime.PYTHON_3_14,
-        architecture: Architecture.ARM_64,
-        memorySize: 512,
         timeout,
         environment,
-        logGroup: new LogGroup(this, `${name}Log`, {
-          retention: RetentionDays.ONE_WEEK,
-          removalPolicy: RemovalPolicy.DESTROY,
-        }),
       });
 
     const dispatch = lambda("Dispatch", "Puts every board on the queue", Duration.seconds(30), {
@@ -123,7 +146,14 @@ export class AlertsStack extends Stack {
     bucket.grantRead(work, "boards/*");
     bucket.grantPut(work, "boards/*");
     bucket.grantRead(digest);
-    table.grant(digest, "dynamodb:PutItem", "dynamodb:UpdateItem", "dynamodb:DeleteItem");
+    bucket.grantPut(digest, JOBS_FILE);
+    table.grant(
+      digest,
+      "dynamodb:GetItem",
+      "dynamodb:PutItem",
+      "dynamodb:UpdateItem",
+      "dynamodb:DeleteItem",
+    );
     new EmailIdentity(this, "Address", { identity: Identity.email(email) }).grantSendEmail(digest);
 
     this.every(CHECK_AT_MINUTE, "CheckBoards", dispatch, { run: ContextAttribute.scheduledTime });
@@ -174,6 +204,9 @@ export class AlertsStack extends Stack {
       true,
     );
 
+    this.bucket = bucket;
+    this.table = table;
+    this.problems = topic;
     new CfnOutput(this, "BucketName", { value: bucket.bucketName });
     new CfnOutput(this, "TableName", { value: table.tableName });
     new CfnOutput(this, "DispatchName", { value: dispatch.functionName });
