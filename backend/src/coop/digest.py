@@ -1,5 +1,8 @@
 """The email with new jobs. Each job is sent at most once.
 
+Jobs that rule the person out are counted, but not sent. They are not claimed either, so if an answer in the
+profile changes and such a job fits after all, it is in the next email.
+
 Before the email goes out, its jobs are claimed in the sent log. If the program stops between claiming and
 sending, those jobs are never sent. They stay "claimed" in the log, so the gap can be seen. The other order,
 sending first, could send the same email every hour.
@@ -49,7 +52,11 @@ def send_new(matches: Iterable[Match], log: SentLog, mailer: Mailer, now: dateti
     """Sends the jobs that were never sent before, and returns how many there were."""
     claimed: list[Match] = []
     claims: list[str] = []
+    ruled_out = 0
     for match in matches:
+        if match.has_conflict:
+            ruled_out += 1
+            continue
         # A company can post one job under several ids. Both names must be new.
         names = (match.posting.key, f"SAME#{match.posting.fingerprint}")
         fresh = [log.claim(name, now) for name in names]
@@ -58,7 +65,7 @@ def send_new(matches: Iterable[Match], log: SentLog, mailer: Mailer, now: dateti
             claimed.append(match)
     if claimed:
         try:
-            mailer.send(write_email(claimed))
+            mailer.send(write_email(claimed, ruled_out))
         except NotSent:
             log.release(claims)
             raise
@@ -66,13 +73,23 @@ def send_new(matches: Iterable[Match], log: SentLog, mailer: Mailer, now: dateti
     return len(claimed)
 
 
-def write_email(matches: Sequence[Match]) -> Email:
-    good = [match for match in matches if not match.has_conflict]
-    rest = [match for match in matches if match.has_conflict]
+def write_email(matches: Sequence[Match], ruled_out: int) -> Email:
+    clear = [match for match in matches if not match.flags]
+    check = [match for match in matches if match.flags]
     jobs = "1 new co-op job" if len(matches) == 1 else f"{len(matches)} new co-op jobs"
-    subject = f"{jobs}, {len(rest)} with a conflict" if rest else jobs
-    sections = [(title, group) for title, group in (("New", good), ("New, with a conflict", rest)) if group]
-    return Email(subject, _text(sections), _html(subject, sections))
+    subject = f"{jobs}, {len(check)} to check first" if check else jobs
+    sections = [
+        (title, group) for title, group in (("New", clear), ("New, but check this first", check)) if group
+    ]
+    notes = [_FOOTER]
+    if ruled_out:
+        are = (
+            "1 open job rules you out and is"
+            if ruled_out == 1
+            else f"{ruled_out} open jobs rule you out and are"
+        )
+        notes.insert(0, f"{are} not in this email. The web app shows which, and the words that do it.")
+    return Email(subject, _text(sections, notes), _html(subject, sections, notes))
 
 
 type _Sections = list[tuple[str, list[Match]]]
@@ -83,13 +100,13 @@ _FOOTER = (
 )
 
 
-def _text(sections: _Sections) -> str:
+def _text(sections: _Sections, notes: list[str]) -> str:
     lines: list[str] = []
     for title, matches in sections:
         lines += [f"{title.upper()} ({len(matches)})", ""]
         for match in matches:
             lines += [describe(match), ""]
-    return "\n".join([*lines, _FOOTER, ""])
+    return "\n".join([*lines, *notes, ""])
 
 
 def describe(match: Match) -> str:
@@ -98,8 +115,6 @@ def describe(match: Match) -> str:
     for flag in match.flags:
         lines.append(f"  {flag.level.upper()}: {flag.message}")
         lines += [f'    "{short(quote)}"' for quote in flag.quotes]
-    for name, quotes in match.unclear:
-        lines.append(f"  UNCLEAR {name}: " + " / ".join(f'"{short(quote)}"' for quote in quotes))
     return "\n".join([*lines, f"  {posting.url}"])
 
 
@@ -107,7 +122,7 @@ def describe(match: Match) -> str:
 _GREY = "color:#5b6470"
 
 
-def _html(subject: str, sections: _Sections) -> str:
+def _html(subject: str, sections: _Sections, notes: list[str]) -> str:
     body = []
     for title, matches in sections:
         body.append(f'<h2 style="font-size:18px;margin:28px 0 4px">{escape(title)} ({len(matches)})</h2>')
@@ -116,13 +131,15 @@ def _html(subject: str, sections: _Sections) -> str:
                 f'<p style="margin:20px 0 0;font-size:13px;font-weight:bold;{_GREY}">{escape(company)}</p>'
             )
             body += [_html_job(match) for match in group]
+    small = f"margin:16px 0 0;font-size:13px;{_GREY}"
+    body += [f'<p style="{small}">{escape(note)}</p>' for note in notes]
     return (
         f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{escape(subject)}</title></head>'
         '<body style="margin:0;background:#ffffff">'
         '<div style="max-width:640px;margin:0 auto;padding:16px;'
         'font:16px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;color:#1c2128">'
         + "\n".join(body)
-        + f'<p style="margin-top:32px;font-size:13px;{_GREY}">{escape(_FOOTER)}</p></div></body></html>'
+        + "</div></body></html>"
     )
 
 
@@ -142,9 +159,6 @@ def _html_job(match: Match) -> str:
             f"{flag.level.capitalize()}: {escape(flag.message)}</p>"
         )
         parts += [_html_quote(quote) for quote in flag.quotes]
-    for name, quotes in match.unclear:
-        parts.append(f'<p style="margin:4px 0 0;font-size:14px">The {name} is unclear:</p>')
-        parts += [_html_quote(quote) for quote in quotes]
     return f'<div style="margin:0 0 16px">{"".join(parts)}</div>'
 
 

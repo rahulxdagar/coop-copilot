@@ -87,18 +87,34 @@ def test_no_new_jobs_means_no_email(tmp_path: Path) -> None:
 
 
 def test_email_says_until_when_you_can_apply() -> None:
-    email = write_email(matches(replace(JOB, text="Applications close on January 8, 2027.")))
+    email = write_email(matches(replace(JOB, text="Applications close on January 8, 2027.")), 0)
     assert "apply by January 8, 2027" in email.text
     assert "apply by January 8, 2027" in email.html
 
 
-def test_conflicts_come_last_with_the_words() -> None:
-    strict = replace(JOB, id="3", company="A first company", text="Maximum 3 years of experience")
-    email = write_email(matches(strict, JOB))
-    assert email.subject == "2 new co-op jobs, 1 with a conflict"
+def test_jobs_to_check_come_last_with_the_words() -> None:
+    needs = replace(JOB, id="3", company="A first company", text="Fluent in Mandarin")
+    email = write_email(matches(needs, JOB), 0)
+    assert email.subject == "2 new co-op jobs, 1 to check first"
     for body in (email.text, email.html):
         assert body.index("https://example.com/1") < body.index("A first company")
-        assert "Maximum 3 years of experience" in body
+        assert body.index("Asks for Mandarin") < body.index("Fluent in Mandarin")
+        assert "rule you out" not in body
+
+
+def test_a_job_that_rules_you_out_is_only_counted_until_it_fits(tmp_path: Path) -> None:
+    outbox = Outbox()
+    log = FileSentLog(tmp_path / "sent.json")
+    strict = replace(JOB, id="3", title="Backend Intern", text="Maximum 3 years of experience")
+    assert send_new(matches(strict), log, outbox, NOW) == 0
+    assert outbox.sent == []
+    assert send_new(matches(strict, JOB), log, outbox, NOW) == 1
+    for body in (outbox.sent[0].text, outbox.sent[0].html):
+        assert "Backend Intern" not in body
+        assert "1 open job rules you out and is not in this email." in body
+    changed = match_all([strict, JOB], replace(ME, years_of_experience=3), NOW.date())
+    assert send_new(changed, log, outbox, NOW) == 1
+    assert "Backend Intern" in outbox.sent[1].text
 
 
 def test_posting_cannot_put_its_own_html_or_script_link_in_the_email() -> None:
@@ -110,7 +126,7 @@ def test_posting_cannot_put_its_own_html_or_script_link_in_the_email() -> None:
         url="javascript:alert(1)",
         text="Maximum 3 years of experience <a href='https://evil.example'>click</a>",
     )
-    html = write_email(matches(evil)).html
+    html = write_email(matches(evil), 0).html
     assert "<img" not in html
     assert "<script" not in html
     assert "<b>" not in html
@@ -119,5 +135,5 @@ def test_posting_cannot_put_its_own_html_or_script_link_in_the_email() -> None:
 
 
 def test_quote_in_a_link_cannot_end_the_attribute() -> None:
-    html = write_email(matches(replace(JOB, url='https://example.com/"onmouseover="x'))).html
+    html = write_email(matches(replace(JOB, url='https://example.com/"onmouseover="x')), 0).html
     assert 'onmouseover="x' not in html

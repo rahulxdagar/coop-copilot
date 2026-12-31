@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import date
 from textwrap import shorten
 
-from coop.facts import Facts, Status
+from coop.facts import Facts
 from coop.models import Posting
 from coop.profile import Flag, Level, Profile, describe_day, describe_months, describe_start, flags
 from coop.rules import extract
@@ -37,15 +37,6 @@ class Match:
                 *([f"apply by {describe_day(deadline)}"] if deadline else []),
             ]
         )
-
-    @property
-    def unclear(self) -> tuple[tuple[str, tuple[str, ...]], ...]:
-        facts = (
-            ("start", self.facts.start),
-            ("length", self.facts.term_length),
-            ("deadline", self.facts.deadline),
-        )
-        return tuple((name, fact.quotes) for name, fact in facts if fact.status is Status.UNCLEAR)
 
 
 def match_all(postings: Iterable[Posting], profile: Profile | None, today: date) -> list[Match]:
