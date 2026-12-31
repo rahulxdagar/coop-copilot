@@ -5,6 +5,7 @@ import {
   daysBetween,
   describeDay,
   describeDue,
+  describeMoment,
   howFar,
   howLongAgo,
   isDay,
@@ -23,6 +24,14 @@ describe("days", () => {
 
   it("are the day where you are, also late in the evening", () => {
     expect(dayOf(new Date(2026, 11, 29, 23, 59))).toBe(TODAY);
+  });
+
+  it("say when something happened, on the clock where you are", () => {
+    const late = new Date(2026, 11, 29, 23, 27);
+    expect(describeMoment(late, TODAY)).toMatch(/^today at 11:27/);
+    expect(describeMoment(late, inDays(1))).toMatch(
+      /^December 29, 2026 at 11:27|^December 29 at 11:27/,
+    );
   });
 
   it("refuse text that is not a day", () => {

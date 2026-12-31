@@ -11,6 +11,7 @@
     "dev": "vite",
     "demo": "vite --mode demo",
     "build": "vite build",
+    "build:private": "vite build --mode private --outDir dist-private && rm -r dist-private/data",
     "preview": "vite preview",
     "check": "biome check . && tsc --noEmit",
     "fix": "biome check --write .",

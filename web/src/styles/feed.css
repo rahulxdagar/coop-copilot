@@ -340,6 +340,12 @@
   margin-top: 12px;
 }
 
+.foot .link-button {
+  display: block;
+  min-height: 44px;
+  margin-top: 8px;
+}
+
 .foot a {
   color: inherit;
   font-weight: 700;
@@ -390,6 +396,65 @@
   max-width: 34rem;
   margin: 20px 0 24px;
   font-size: 1.1875rem;
+}
+
+.front-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px clamp(32px, 5vw, 80px);
+  align-items: center;
+  padding-block: 32px;
+}
+
+.front .brand {
+  font-size: 1.625rem;
+}
+
+.front-wall {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+}
+
+@media (max-width: 999px) {
+  .front-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .front-wall {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 5px;
+  }
+}
+
+.front h1 {
+  margin-top: clamp(40px, 9vh, 104px);
+}
+
+.front .front-note {
+  width: fit-content;
+  padding: 10px 14px;
+  border: var(--line);
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.front-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.front-ways > * {
+  min-height: 52px;
+  padding-inline: 24px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.front-ways .button {
+  color: var(--ink);
 }
 
 .waiting {

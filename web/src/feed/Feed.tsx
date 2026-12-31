@@ -27,6 +27,8 @@ interface Props {
   onSave: (job: Job) => void;
   onApplied: (job: Job) => void;
   top: (actions: Partial<Record<Key, () => void>>) => React.ReactNode;
+  /** False when your answers are only in this browser. */
+  isInAccount: boolean;
   children: React.ReactNode;
 }
 
@@ -145,8 +147,10 @@ export function Feed(props: Props) {
             </h1>
             <ProfileSentence profile={profile} onChange={onProfile} today={monthOf(today)} />
             <p className="sentence-note">
-              Your answers stay in this browser.{" "}
-              {isChanged && (
+              {props.isInAccount
+                ? "Your answers are saved in your account, and the emails use them too."
+                : "Your answers stay in this browser."}{" "}
+              {isChanged && !props.isInAccount && (
                 <button
                   type="button"
                   className="link-button"

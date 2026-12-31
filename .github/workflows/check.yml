@@ -47,6 +47,9 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+      - run: npm run build:private
+      # The public demo must not have any of the login in it.
+      - run: "! grep -rl oauth2 dist"
 
   infra:
     name: Infrastructure

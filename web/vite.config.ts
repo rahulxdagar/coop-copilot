@@ -21,9 +21,20 @@ const realJobs: Plugin = {
   },
 };
 
+/** Search engines have no use for a login page. */
+const notInSearch: Plugin = {
+  name: "not-in-search",
+  apply: (_, { mode }) => mode === "private",
+  transformIndexHtml: () => [
+    { tag: "meta", attrs: { name: "robots", content: "noindex" }, injectTo: "head" },
+  ],
+};
+
 export default defineConfig({
   // Relative links, so the built site works in any folder.
   base: "./",
-  plugins: [react(), realJobs],
+  plugins: [react(), realJobs, notInSearch],
+  // The private version only accepts files from its own address, and an inlined file has none.
+  build: { assetsInlineLimit: 0 },
   test: { environment: "jsdom", setupFiles: ["src/test-setup.ts"], restoreMocks: true },
 });

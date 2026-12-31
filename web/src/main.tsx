@@ -8,12 +8,13 @@ import "./styles/feed.css";
 import "./styles/reader.css";
 import "./styles/tracker.css";
 import { App } from "./App.tsx";
+import { enter, Private } from "./Private.tsx";
 
 const root = document.getElementById("root");
 if (root) {
   createRoot(root).render(
     <StrictMode>
-      <App />
+      {import.meta.env.MODE === "private" ? <Private entry={enter()} /> : <App />}
     </StrictMode>,
   );
 }

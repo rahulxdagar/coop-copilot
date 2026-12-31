@@ -1,5 +1,6 @@
 .top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px 20px;
   padding-block: 18px;
@@ -23,6 +24,15 @@
 
 .top .label {
   color: inherit;
+}
+
+/* In the way on purpose: something you wrote is not safe yet. */
+.top .not-saved {
+  order: 1;
+  flex-basis: 100%;
+  padding: 10px 14px;
+  background: var(--yellow);
+  color: var(--ink);
 }
 
 .top-button {
@@ -336,10 +346,6 @@
   }
 
   /* On its own line, because a demo has to say that it is one. */
-  .top {
-    flex-wrap: wrap;
-  }
-
   .source {
     order: 1;
     flex-basis: 100%;

@@ -156,7 +156,7 @@ export function isTracker(value: unknown): value is Application[] {
   return Array.isArray(value) && value.every(isApplication);
 }
 
-function isApplication(value: unknown): value is Application {
+export function isApplication(value: unknown): value is Application {
   const one = value as Application | null;
   return (
     typeof one === "object" &&

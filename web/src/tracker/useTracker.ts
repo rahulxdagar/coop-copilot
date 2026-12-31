@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
-import type { Day } from "../data/days.ts";
-import { read, useRemembered } from "../data/remember.ts";
-import type { JobFile } from "../data/types.ts";
-import { demoTracker } from "./demo.ts";
-import { type Application, isTracker, put, track, without } from "./tracker.ts";
+import { type Keeper, useRemembered } from "../data/remember.ts";
+import { type Application, put, without } from "./tracker.ts";
 
 export interface Message {
   text: string;
@@ -21,24 +18,10 @@ export interface Tracker {
   replaceAll: (applications: Application[], text: string) => void;
 }
 
-const isIdList = (value: unknown): value is string[] =>
-  Array.isArray(value) && value.every((id) => typeof id === "string");
-
-/** The demo starts with examples. Otherwise it starts with the jobs you saved before there was a tracker. */
-function first(space: string, file: JobFile, today: Day): Application[] {
-  if (file.sample) return demoTracker(file.jobs, today);
-  const saved = read(`${space}:saved`, isIdList) ?? [];
-  return file.jobs.filter((job) => saved.includes(job.id)).map((job) => track(job, today));
-}
-
 const MESSAGE_TIME = 6000;
 
-export function useTracker(space: string, file: JobFile, today: Day): Tracker {
-  const [applications, save, isKept] = useRemembered(
-    `${space}:applications`,
-    () => first(space, file, today),
-    isTracker,
-  );
+export function useTracker(keeper: Keeper<Application[]>, first: () => Application[]): Tracker {
+  const [applications, save, isKept] = useRemembered(keeper, first);
   const [message, setMessage] = useState<Message | null>(null);
 
   useEffect(() => {

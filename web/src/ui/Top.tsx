@@ -7,6 +7,8 @@ interface Props {
   page: Page;
   /** Where the jobs come from. */
   source: string;
+  /** Why your last changes are not saved, if so. */
+  problem: string | null;
   /** How many jobs you follow. */
   count: number;
   onGo: (page: Page) => void;
@@ -14,7 +16,7 @@ interface Props {
   actions: Partial<Record<Key, () => void>>;
 }
 
-export function Top({ page, source, count, onGo, actions }: Props) {
+export function Top({ page, source, problem, count, onGo, actions }: Props) {
   const link = (to: Page, href: string) => ({
     href,
     className: "top-button",
@@ -27,6 +29,11 @@ export function Top({ page, source, count, onGo, actions }: Props) {
         <Logo /> Co-op Copilot
       </a>
       <span className="label source">{source}</span>
+      {problem && (
+        <p className="label not-saved" role="alert">
+          {problem}
+        </p>
+      )}
       <Shortcuts actions={{ ...actions, t: () => onGo(page === "tracker" ? "jobs" : "tracker") }} />
       <nav className="pages" aria-label="Pages">
         <a {...link("jobs", "./")}>Jobs</a>

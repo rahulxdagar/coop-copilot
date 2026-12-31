@@ -19,6 +19,7 @@ __pycache__/
 node_modules/
 cdk.out/
 dist/
+dist-private/
 
 # Local app data
 .local/

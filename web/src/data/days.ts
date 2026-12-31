@@ -33,6 +33,13 @@ export function describeDay(day: Day, today?: Day): string {
   });
 }
 
+/** "today at 11:27 p.m.", or "December 29 at 11:27 p.m.", on the clock where you are. */
+export function describeMoment(moment: Date, today: Day): string {
+  const day = dayOf(moment);
+  const time = moment.toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit" });
+  return `${day === today ? "today" : describeDay(day, today)} at ${time}`;
+}
+
 const RELATIVE = new Intl.RelativeTimeFormat("en-CA", { numeric: "auto" });
 
 /** "today", "tomorrow", "in 5 days", "3 days ago". */

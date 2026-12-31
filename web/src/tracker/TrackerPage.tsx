@@ -49,6 +49,8 @@ interface Props {
   setView: SetView;
   top: (actions: Partial<Record<Key, () => void>>) => ReactNode;
   onFindJobs: () => void;
+  /** False when the tracker is only in this browser. */
+  isInAccount: boolean;
   children: ReactNode;
 }
 
@@ -130,7 +132,7 @@ export function TrackerPage(props: Props) {
           does={does}
           onAdd={(one) => tracker.put(one, `Added ${one.company}`)}
         />
-        <Copies tracker={tracker} />
+        <Copies tracker={tracker} isInAccount={props.isInAccount} />
       </main>
       {props.children}
       {opened ? (

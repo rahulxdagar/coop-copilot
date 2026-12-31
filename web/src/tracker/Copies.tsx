@@ -2,8 +2,14 @@ import { type ChangeEvent, useState } from "react";
 import { restore, toBackup } from "./tracker.ts";
 import type { Tracker } from "./useTracker.ts";
 
-/** The tracker exists only in this browser, so you can take a copy with you. */
-export function Copies({ tracker }: { tracker: Tracker }) {
+interface Props {
+  tracker: Tracker;
+  /** False when the tracker is only in this browser. */
+  isInAccount: boolean;
+}
+
+/** Your tracker as a file, because it is yours. */
+export function Copies({ tracker, isInAccount }: Props) {
   const [problem, setProblem] = useState<string | null>(null);
   const { applications, isKept } = tracker;
 
@@ -36,8 +42,9 @@ export function Copies({ tracker }: { tracker: Tracker }) {
       <div>
         <h2 id="copies-title">Keep a copy</h2>
         <p>
-          Your tracker is only in this browser, and some browsers clear it when you stay away for a
-          week. A copy also moves it to another computer.
+          {isInAccount
+            ? "Your tracker is saved in your account, the same on every device. A copy is for your own files, or to bring a tracker from another browser."
+            : "Your tracker is only in this browser, and some browsers clear it when you stay away for a week. A copy also moves it to another computer."}
         </p>
         {!isKept && (
           <p className="problem" role="alert">

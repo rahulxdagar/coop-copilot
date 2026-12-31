@@ -1,12 +1,21 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { jobAddress, type Page, useView } from "./data/address.ts";
-import { describeDay, describeDue } from "./data/days.ts";
+import { describeDue, describeMoment } from "./data/days.ts";
 import { loadJobs } from "./data/load.ts";
+import { browserMemory, firstTracker, type Memory } from "./data/memory.ts";
 import { useRemembered } from "./data/remember.ts";
 import { useToday } from "./data/today.ts";
 import type { Job, JobFile } from "./data/types.ts";
 import { Feed } from "./feed/Feed.tsx";
-import { DEFAULT_PROFILE, isProfile } from "./profile/profile.ts";
+import { DEFAULT_PROFILE } from "./profile/profile.ts";
 import { TrackerPage } from "./tracker/TrackerPage.tsx";
 import { isUntouched, move, track } from "./tracker/tracker.ts";
 import { useTracker } from "./tracker/useTracker.ts";
@@ -14,7 +23,7 @@ import type { Key } from "./ui/Shortcuts.tsx";
 import { Toast } from "./ui/Toast.tsx";
 import { Top } from "./ui/Top.tsx";
 
-type State = { file: JobFile } | { error: string } | "loading";
+type State = { file: JobFile; memory: Memory } | { error: string } | "loading";
 
 export function App() {
   const [state, setState] = useState<State>("loading");
@@ -25,7 +34,7 @@ export function App() {
     const abort = new AbortController();
     setState("loading");
     loadJobs(abort.signal).then(
-      (file) => setState({ file }),
+      (file) => setState({ file, memory: browserMemory(file) }),
       (error: Error) => abort.signal.aborted || setState({ error: error.message }),
     );
     return () => abort.abort();
@@ -33,9 +42,13 @@ export function App() {
 
   if (state === "loading") return <Waiting />;
   if ("error" in state) {
-    return <Failed reason={state.error} onRetry={() => setAttempt(attempt + 1)} />;
+    return (
+      <Failed reason={state.error} onRetry={() => setAttempt(attempt + 1)}>
+        Your tracker is still in this browser.
+      </Failed>
+    );
   }
-  return <Ready file={state.file} />;
+  return <Ready {...state} />;
 }
 
 const TITLES: Record<Page, string> = {
@@ -43,13 +56,17 @@ const TITLES: Record<Page, string> = {
   tracker: "Your applications | Co-op Copilot",
 };
 
-function Ready({ file }: { file: JobFile }) {
+const noProblem = { onProblem: () => () => {}, problem: () => null };
+
+/** Everything after the jobs are there. The demo and the private version both use it. */
+export function Ready({ file, memory }: { file: JobFile; memory: Memory }) {
+  const { account } = memory;
   const initialProfile = file.profile ?? DEFAULT_PROFILE;
-  // Made-up jobs and real jobs each have their own memory in this browser.
-  const space = file.sample ? "demo" : "jobs";
   const today = useToday(file);
-  const [profile, setProfile] = useRemembered(`${space}:profile`, () => initialProfile, isProfile);
-  const tracker = useTracker(space, file, today);
+  const [profile, setProfile] = useRemembered(memory.profile, () => initialProfile);
+  const tracker = useTracker(memory.applications, () => firstTracker(file, today));
+  const { onProblem, problem } = account ?? noProblem;
+  const notSaved = useSyncExternalStore(onProblem, problem);
   const [view, setView] = useView();
   const { page } = view;
 
@@ -92,14 +109,16 @@ function Ready({ file }: { file: JobFile }) {
       source={
         file.sample
           ? "Demo with made-up companies"
-          : `Checked ${describeDay(file.made_at.slice(0, 10), today)}`
+          : `Checked ${describeMoment(new Date(file.made_at), today)}`
       }
+      problem={notSaved}
       count={applications.filter((one) => one.stage !== "closed").length}
       onGo={goTo}
       actions={actions}
     />
   );
 
+  const foot = <Foot sample={file.sample} onLogOut={account?.logOut} />;
   if (page === "tracker") {
     return (
       <TrackerPage
@@ -111,8 +130,9 @@ function Ready({ file }: { file: JobFile }) {
         setView={setView}
         top={top}
         onFindJobs={() => goTo("jobs")}
+        isInAccount={account !== null}
       >
-        <Foot sample={file.sample} />
+        {foot}
       </TrackerPage>
     );
   }
@@ -130,15 +150,16 @@ function Ready({ file }: { file: JobFile }) {
         onSave={save}
         onApplied={applied}
         top={top}
+        isInAccount={account !== null}
       >
-        <Foot sample={file.sample} />
+        {foot}
       </Feed>
       <Toast message={tracker.message} />
     </>
   );
 }
 
-function Waiting() {
+export function Waiting() {
   return (
     <div className="hero on-blue plain-page">
       <div className="inside">
@@ -156,13 +177,20 @@ function Waiting() {
   );
 }
 
-function Failed({ reason, onRetry }: { reason: string; onRetry: () => void }) {
+interface FailedProps {
+  reason: string;
+  onRetry: () => void;
+  /** Where your notes are now. */
+  children: ReactNode;
+}
+
+export function Failed({ reason, onRetry, children }: FailedProps) {
   return (
     <div className="hero on-blue plain-page">
       <div className="inside" role="alert">
         <h1 className="poster">The jobs didn’t load</h1>
         <p>
-          {reason}. Check your connection, then try again. Your tracker is still in this browser.
+          {reason}. Check your connection, then try again. {children}
         </p>
         <button type="button" className="button" onClick={onRetry}>
           Try again
@@ -172,7 +200,7 @@ function Failed({ reason, onRetry }: { reason: string; onRetry: () => void }) {
   );
 }
 
-function Foot({ sample }: { sample: boolean }) {
+function Foot({ sample, onLogOut }: { sample: boolean; onLogOut?: (() => void) | undefined }) {
   return (
     <footer className="foot on-ink">
       <div className="inside foot-columns">
@@ -190,6 +218,11 @@ function Foot({ sample }: { sample: boolean }) {
         </div>
         <p>
           <a href="https://github.com/rahulxdagar/coop-copilot">Code on GitHub</a>
+          {onLogOut && (
+            <button type="button" className="link-button" onClick={onLogOut}>
+              Log out
+            </button>
+          )}
         </p>
       </div>
     </footer>
