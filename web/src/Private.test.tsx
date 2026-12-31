@@ -131,6 +131,8 @@ async function open(...applications: Application[]) {
   for (const one of applications) server.applications.set(one.id, one);
   const page = render(<Private entry={enter()} />);
   await screen.findByRole("navigation", { name: "Pages" });
+  // The page can be on the screen a moment before it listens for changes of the tab.
+  await act(async () => {});
   return { user: userEvent.setup(), ...page };
 }
 
