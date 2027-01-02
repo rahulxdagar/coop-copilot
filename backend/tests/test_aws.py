@@ -71,12 +71,12 @@ def saved(name: str) -> str:
 
 def test_every_board_gets_one_message_and_each_service_is_a_group() -> None:
     seen = queued(RUN)
-    assert len(seen) == len(set(seen)) == 94
+    assert len(seen) == len(set(seen)) == 103
 
 
 def test_freehire_is_only_asked_every_third_hour() -> None:
     sources = [source for source, _ in queued({"run": "2026-12-29T16:00:00Z"})]
-    assert len(sources) == 92
+    assert len(sources) == 99
     assert Source.FREEHIRE not in sources
 
 

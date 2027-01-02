@@ -5,7 +5,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from coop.merge import company_key, unique
+from coop.merge import company_key, find_again, unique
 from coop.models import Posting, Source
 from coop.tracking import Tracked
 
@@ -46,6 +46,23 @@ def test_the_copy_with_a_text_wins_and_gets_what_the_list_knows() -> None:
     assert job.also == (LISTED.key,)
     assert (job.posting.terms, job.posting.degrees) == (LISTED.terms, LISTED.degrees)
     assert job.first_seen == NOW - timedelta(days=1)
+
+
+def test_one_job_from_two_searches_is_no_copy_of_itself() -> None:
+    [job] = merge(SOTI, SOTI, LISTED, LISTED)
+    assert job.also == (LISTED.key,)
+
+
+def test_a_job_is_found_again_under_another_id() -> None:
+    def again(posting: Posting) -> bool:
+        return find_again(SOTI, [Tracked(replace(posting, id="new"), NOW)]) is not None
+
+    without_number = replace(SOTI, origin=None, url="")
+    assert again(replace(SOTI, title="Another title"))  # It has the same number.
+    assert again(without_number)
+    assert not again(replace(without_number, locations=("Calgary, Canada",)))
+    assert not again(replace(without_number, title="Data Analyst Intern"))
+    assert find_again(SOTI, []) is None
 
 
 def test_the_board_of_the_company_wins_over_every_list() -> None:

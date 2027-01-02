@@ -54,6 +54,23 @@ def unique(jobs: Iterable[Tracked]) -> list[Tracked]:
     return [group.merged() for group in groups]
 
 
+def find_again(posting: Posting, jobs: Iterable[Tracked]) -> Tracked | None:
+    """Looks for a job whose id is gone. Lists give one job a new id now and then.
+
+    The same company, title, length and city is enough here, also on one board. Calling an open job closed is
+    worse than missing that one of two similar jobs closed.
+    """
+    numbers, name, cities = set(_numbers(posting)), _name(posting), _cities(posting)
+    for job in jobs:
+        if numbers & set(_numbers(job.posting)):
+            return job
+        if _name(job.posting) == name:
+            others = _cities(job.posting)
+            if not cities or not others or cities & others:
+                return job
+    return None
+
+
 def _rank(posting: Posting) -> tuple[int, bool]:
     """A copy that says "soti" comes after one that says "SOTI"."""
     return _RANK.get(posting.source, 0), posting.company.islower()
@@ -77,7 +94,12 @@ class _Group:
                 degrees=next((copy.degrees for copy in copies if copy.degrees), ()),
             ),
             first_seen=min(self.best.first_seen, *(job.first_seen for job in self.others)),
-            also=tuple(job.posting.key for job in self.others),
+            # Two searches on Freehire can find one job, and it has the same key in both.
+            also=tuple(
+                dict.fromkeys(
+                    job.posting.key for job in self.others if job.posting.key != self.best.posting.key
+                )
+            ),
         )
 
 

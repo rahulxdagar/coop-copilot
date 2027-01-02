@@ -59,13 +59,16 @@ _TOOLS = re.compile(
 )
 _TOOLS_NEEDED = 3
 _ANY_TEAM = re.compile(
-    r"\W*((20\d\d|summer|winter|fall|spring|internships?|interns?|co-?ops?|students?|programs?|tech(nology)?)\W*)+",
+    r"\W*((20\d\d|summer|winter|fall|spring|january|may|september|internships?|interns?|co-?ops?|students?|programs?"
+    r"|programmes?|tech(nology)?|opportunit(y|ies)|experience|general|various|positions?|assessed)\W*)+",
     re.IGNORECASE,
 )
+# Some employers call every student job one: "Civil Maintenance Development Student" is not about software.
+_DEVELOPMENT_STUDENT = re.compile(r"\bdevelopment (?=students?\b)", re.IGNORECASE)
 
 
 def topic(posting: Posting) -> Topic:
-    title = _LOOKS_LIKE_SOFTWARE.sub("business", posting.title)
+    title = _LOOKS_LIKE_SOFTWARE.sub("business", _DEVELOPMENT_STUDENT.sub("", posting.title))
     if _SOFTWARE.search(title):
         return Topic.SOFTWARE
     if _OTHER.search(title):

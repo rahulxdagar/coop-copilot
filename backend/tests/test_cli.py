@@ -19,8 +19,8 @@ BROKEN = Board(Source.LEVER, "broken", "Broken Inc")
 
 def test_every_company_is_listed_once() -> None:
     boards = load_boards()
-    assert len(boards) == 94
-    assert len({(board.source, board.token) for board in boards}) == 94
+    assert len(boards) == 103
+    assert len({(board.source, board.token) for board in boards}) == 103
 
 
 def test_poll_reports_a_job_once_and_names_the_failed_board(

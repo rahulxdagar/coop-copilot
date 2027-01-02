@@ -1,6 +1,6 @@
 # Where the jobs come from
 
-90 company boards, and three lists that also know companies without such a board. No board name is a guess. Every one
+97 company boards, and three lists that also know companies without such a board. No board name is a guess. Every one
 comes from a link that somebody posted, and was then called to see if it works.
 
 ## The first 40, on 29 December 2026
@@ -38,17 +38,33 @@ in any season, so older lists, and a list from an earlier project, were read as 
 Not possible: **SmartRecruiters** tells programs to stay away in its `robots.txt`. **Workday** and **BambooHR** have no
 public address that they document. That leaves out most banks and telecom companies, so the lists below fill that gap.
 
+## 7 more in Ottawa, on 1 January 2027
+
+Fullscript, Lightspeed, Noibu, Spiria, SurveyMonkey, Syntronic and Versaterm hire in Ottawa and have a public board. None
+of them had a student job on that day, so they are here for the next season.
+
 ## Three lists, on 31 December 2026
 
 | List | What it has | How it is read |
 | --- | --- | --- |
-| [Freehire](https://freehire.me) | Student jobs from many career sites, with the full text | Its public API, every three hours, about 35 pages. Jobs that it has from LinkedIn and Indeed are left out |
+| [Freehire](https://freehire.me) | Student jobs from many career sites, with the full text | Its public API, every three hours, about 59 pages. Jobs that it has from LinkedIn and Indeed are left out |
 | [SimplifyJobs](https://github.com/SimplifyJobs/Summer2027-Internships) | Title, company, city, season and degree | One file on GitHub, every hour |
 | [vanshb03](https://github.com/vanshb03/Summer2027-Internships) | Title, company, city and season | One file on GitHub, every hour |
 
 **Freehire is free only for your own job search**, or for a tool that you run for yourself. That is what this app is. Before
 anybody else gets a login, Freehire has to come out, or needs a paid plan. The public demo has only made-up jobs, and
 nothing from the lists.
+
+**Freehire is asked four questions.** Two are about its own labels, "internship" and "intern". They miss jobs that are called
+"Summer Student" and have no label, and jobs that Freehire calls not technical, such as a data student at a bank. Since 1
+January 2027 two more questions look for "student", "intern" and "co-op" in the title. On that day they brought 107 more
+software, data, AI or general student jobs in Canada, before doubles were merged. The app decides by itself what a job is
+about, so the other jobs that these questions find are not shown.
+
+**Energy companies come from Freehire**, because nearly all of them use Workday or something similar. It knows Shell,
+Chevron, Suncor, Enbridge, Cenovus, Canadian Natural, TC Energy, Hydro Ottawa, Ontario Power Generation and many more. On 1
+January 2027 they had 227 jobs in Canada with a student title, most of them in engineering, trades or business. The app
+shows those about software, data or AI, and general student programs. Chevron had no student job in Canada on that day.
 
 **Most jobs are in several places, and the app shows each one once.** The company's own board is the best copy, then
 Freehire, then the lists on GitHub. Two copies are the same job if they have the same number in their link, or the same
@@ -70,7 +86,7 @@ On that day the boards and lists had 2,930 open student jobs in Canada, and 839 
 304 of the 839 were found in more than one place. Some doubles remain, when the company or the title is written in two
 ways.
 
-## The company boards, measured on 31 December 2026
+## The first 90 company boards, measured on 31 December 2026
 
 "Student job" means an internship or co-op, by title or by the type the company gave it. Of the open ones, 105 are about
 software, data or AI, and the app shows only those.
