@@ -134,7 +134,7 @@ export class AlertsStack extends Stack {
       BUCKET: bucket.bucketName,
       QUEUE_URL: boards.queueUrl,
     });
-    // It reads about 3,000 postings. With more memory Lambda also gives more processor, so it takes less time.
+    // It reads about 5,000 postings. With more memory Lambda also gives more processor, so it takes less time.
     const digest = lambda(
       "Digest",
       "Emails the new jobs",

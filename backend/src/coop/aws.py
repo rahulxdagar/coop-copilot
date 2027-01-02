@@ -22,7 +22,8 @@ import boto3
 from botocore.config import Config
 from botocore.exceptions import ClientError
 
-from coop.collect import check_board, file_name, open_jobs
+from coop import follow
+from coop.collect import all_jobs, check_board, file_name, still_open
 from coop.companies import load_boards
 from coop.digest import Email, NotSent, send_new
 from coop.export import export
@@ -88,7 +89,7 @@ def work(event: Event, _context: object) -> Event:
     message = json.loads(record["body"])
     board = Board(Source(message["source"]), message["token"], message["company"])
     try:
-        changes, is_same = check_board(board, BucketStore(client("s3")), datetime.now(UTC))
+        changes, is_same = check_board(board, BucketStore(client("s3")), _now())
     except FetchError as error:
         log(board=board.company, error=str(error))
         wait = RETRY_SECONDS if error.retry_after is None else error.retry_after
@@ -109,24 +110,41 @@ def work(event: Event, _context: object) -> Event:
     return {"batchItemFailures": []}
 
 
+MORNING = 8
+"""The hour, in your time zone, from which the email with all open jobs is sent, once a day."""
+
+
 def digest(_event: Event, _context: object) -> None:
-    """Sends one email with the jobs that were in none before.
+    """Sends the email of the morning, or one with what is new. Most hours there is nothing to send.
+
+    If the email of the morning does not work, the next hour tries again.
 
     The file for the web app comes first, so that a problem with the email never makes the web app old.
     """
-    now = datetime.now(UTC)
+    now = _now()
     store = BucketStore(client("s3"))
-    jobs = open_jobs(load_boards(), store)
+    everything = all_jobs(load_boards(), store)
+    jobs = still_open(everything)
     readings = read_all(jobs)
     store.save_jobs(export(readings, None, now))
-    today = now.astimezone(ZoneInfo(os.environ["TIME_ZONE"])).date()
+    here = now.astimezone(ZoneInfo(os.environ["TIME_ZONE"]))
+    people = People(table())
+    applications = people.load(OWNER)["applications"]
     count = send_new(
-        match_all(readings, People(table()).profile(OWNER), today),
+        match_all(readings, people.profile(OWNER), here.date()),
         TableSentLog(table()),
         SesMailer(client("sesv2"), os.environ["EMAIL"]),
         now,
+        changes=follow.changes(applications, everything, readings),
+        applied=follow.applied_to(applications),
+        morning=here.date() if here.hour >= MORNING else None,
     )
     log(open=len(jobs), software=len(readings), sent=count)
+
+
+def _now() -> datetime:
+    """Tests replace it, because the time of day decides which email goes out."""
+    return datetime.now(UTC)
 
 
 class BucketStore:

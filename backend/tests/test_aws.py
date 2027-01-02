@@ -4,7 +4,7 @@ import gzip
 import json
 import os
 from dataclasses import asdict, replace
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, Final
 
@@ -25,7 +25,16 @@ EMAIL = "me@example.com"
 BOARD = Board(Source.GREENHOUSE, "example inc", "Example")
 RUN = {"run": "2026-12-29T15:00:00Z"}
 
-pytestmark = pytest.mark.usefixtures("services")
+NIGHT = datetime(2026, 12, 29, 8, tzinfo=UTC)  # 3:00 in Toronto
+MORNING = datetime(2026, 12, 29, 13, 27, tzinfo=UTC)  # 8:27 in Toronto
+
+pytestmark = pytest.mark.usefixtures("services", "night")
+
+
+@pytest.fixture
+def night(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Before the hour of the morning email, whatever the time is now."""
+    monkeypatch.setattr(aws, "_now", lambda: NIGHT)
 
 
 @pytest.fixture
@@ -116,6 +125,69 @@ def test_a_new_job_goes_from_the_board_to_one_email(capsys: pytest.CaptureFixtur
     log = capsys.readouterr().out
     assert [json.loads(line)["sent"] for line in log.splitlines()] == [1, 0]
     assert EMAIL not in log
+
+
+@pytest.mark.usefixtures("board")
+def test_the_morning_email_comes_once_a_day_even_with_nothing_new(monkeypatch: pytest.MonkeyPatch) -> None:
+    verify_address()
+    aws.dispatch(RUN, None)
+    aws.work(receive(), None)
+    aws.digest({}, None)
+    for now in (MORNING, MORNING + timedelta(hours=1), MORNING + timedelta(hours=10)):
+        monkeypatch.setattr(aws, "_now", lambda now=now: now)
+        aws.digest({}, None)
+    late = MORNING + timedelta(hours=14)  # 22:27 in Toronto, but already the next day in UTC.
+    monkeypatch.setattr(aws, "_now", lambda: late)
+    aws.digest({}, None)
+    monkeypatch.setattr(aws, "_now", lambda: MORNING + timedelta(days=1))
+    aws.digest({}, None)
+    assert [email.subject for email in sent()] == [
+        "1 new co-op job",
+        "1 open co-op job, 1 new (December 29)",
+        "1 open co-op job, 0 new (December 30)",
+    ]
+
+
+@pytest.mark.usefixtures("board")
+def test_a_morning_email_that_was_refused_is_tried_again_in_the_next_hour(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(aws, "_now", lambda: MORNING)
+    with pytest.raises(NotSent):
+        aws.digest({}, None)  # The address is not verified yet.
+    verify_address()
+    monkeypatch.setattr(aws, "_now", lambda: MORNING + timedelta(hours=1))
+    aws.digest({}, None)
+    aws.digest({}, None)
+    assert len(sent()) == 1
+
+
+@pytest.mark.usefixtures("board")
+def test_the_tracker_leaves_out_applied_jobs_and_reports_closed_ones(monkeypatch: pytest.MonkeyPatch) -> None:
+    verify_address()
+    aws.dispatch(RUN, None)
+    aws.work(receive(), None)
+    aws.digest({}, None)
+    (job,) = json.loads(gzip.decompress(bucket_file(aws.JOBS_KEY)))["jobs"]
+    gone = job | {"id": "JOB#greenhouse#example inc#999", "title": "Robotics Intern", "url": ""}
+    for posting in (job, gone):
+        entry = {
+            "id": posting["id"],
+            "stage": "applied",
+            "company": posting["company"],
+            "title": posting["title"],
+            "url": posting["url"],
+            "posting": posting,
+        }
+        People(aws.table()).save_application(OWNER, posting["id"], entry)
+    aws.digest({}, None)
+    aws.digest({}, None)
+    monkeypatch.setattr(aws, "_now", lambda: MORNING)
+    aws.digest({}, None)
+    first, closed, morning = (email.subject for email in sent())
+    assert first == "1 new co-op job"
+    assert closed == "Something changed for a co-op job that you follow"
+    assert morning == "0 open co-op jobs, 0 new (December 29)"
 
 
 def test_the_sent_list_is_read_at_once_and_has_nothing_else() -> None:

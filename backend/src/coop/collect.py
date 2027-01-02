@@ -29,9 +29,18 @@ def check_board(board: Board, store: Store, now: datetime) -> tuple[Changes, boo
     return changes, result.postings is None
 
 
+def all_jobs(boards: Iterable[Board], store: Store) -> list[Tracked]:
+    """Also the jobs that were missing last time, but are not confirmed as closed yet."""
+    return [job for board in boards for job in store.load(board).jobs.values()]
+
+
+def still_open(jobs: Iterable[Tracked]) -> list[Tracked]:
+    """A job that was missing last time is probably closed."""
+    return [job for job in jobs if job.misses == 0]
+
+
 def open_jobs(boards: Iterable[Board], store: Store) -> list[Tracked]:
-    """A job that was missing last time is probably closed, even if it is not confirmed yet."""
-    return [job for board in boards for job in store.load(board).jobs.values() if job.misses == 0]
+    return still_open(all_jobs(boards, store))
 
 
 def file_name(board: Board) -> str:

@@ -1,10 +1,10 @@
 from dataclasses import replace
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
 
-from coop.digest import MOST_JOBS, Email, FileSentLog, NotSent, send_new, write_email
+from coop.digest import MOST_JOBS, Change, Email, FileSentLog, NotSent, send_new, write_email
 from coop.facts import Degree, Months, YearMonth
 from coop.matches import Match, match_all, read_all
 from coop.models import Posting, Source
@@ -182,3 +182,114 @@ def test_a_very_long_email_ends_with_the_number_of_the_other_jobs() -> None:
     assert email.subject.startswith("43 new co-op jobs, 43 strong fits")
     assert email.text.count("https://example.com/1") == MOST_JOBS
     assert "The web app has 3 more new jobs, which fit less well." in email.text
+
+
+TODAY = date(2026, 12, 29)
+GONE = Change("CLOSED#1", "Example: Robotics Intern", "https://example.com/9", "is no longer listed")
+
+
+def morning_email(found: list[Match], log: FileSentLog, applied: frozenset[str] = frozenset()) -> Email:
+    outbox = Outbox()
+    send_new(found, log, outbox, NOW, applied=applied, morning=TODAY)
+    (email,) = outbox.sent
+    return email
+
+
+def test_the_morning_email_is_sent_once_a_day_even_with_no_job(tmp_path: Path) -> None:
+    log, outbox = FileSentLog(tmp_path / "sent.json"), Outbox()
+    for day in (TODAY, TODAY, TODAY + timedelta(days=1)):
+        send_new([], log, outbox, NOW, morning=day)
+    assert [email.subject for email in outbox.sent] == [
+        "0 open co-op jobs, 0 new (December 29)",
+        "0 open co-op jobs, 0 new (December 30)",
+    ]
+
+
+def test_the_morning_email_has_every_open_job_once_in_its_first_group(tmp_path: Path) -> None:
+    log = FileSentLog(tmp_path / "sent.json")
+    far = ("Toronto, ON, CA, Canada",)
+    soon = replace(JOB, id="a", title="Soon Developer", text="Applications close on January 2, 2027.")
+    energy = replace(STRONG, id="c", company="Hydro Ottawa", title="Grid Developer", locations=far)
+    near = replace(STRONG, id="b", title="Near Developer", company="Shell")
+    strong = replace(STRONG, id="d", title="Strong Python Developer", locations=far)
+    weak = replace(JOB, id="e", title="Weak Developer", text="SAP and Kafka", locations=far)
+    old = [
+        replace(match, reading=replace(match.reading, first_seen=NOW - timedelta(days=3)))
+        for match in matches(weak, strong, energy, near, soon, me=SKILLED)
+    ]
+    send_new(old, log, Outbox(), NOW)
+    new = matches(replace(JOB, id="f", title="New Developer"), me=SKILLED)
+    email = morning_email([*old, *new], log)
+    assert email.subject == "6 open co-op jobs, 1 new (December 29)"
+    order = ["NEW SINCE YESTERDAY (1)", "New Developer", "APPLY WITHIN A WEEK (1)", "Soon Developer"]
+    order += ["IN AND AROUND OTTAWA (1)", "Near Developer", "ENERGY COMPANIES (1)", "Grid Developer"]
+    order += ["STRONG FIT (1)", "Strong Python Developer", "LONG SHOTS (1)", "Weak Developer"]
+    assert [email.text.count(words) for words in order] == [1] * len(order)
+    assert sorted(order, key=email.text.index) == order
+    assert "3 are in or around Ottawa, and 2 are at energy companies." in email.text
+    for body in (email.text, email.html):
+        assert "Toronto, ON" in body
+        assert "CA, Canada" not in body
+
+
+def test_the_morning_email_leaves_out_what_you_applied_to_also_under_another_name(tmp_path: Path) -> None:
+    listed = replace(OTHER, source=Source.GITHUB, text="", employment_type="internship")
+    found = matches(JOB, OTHER, listed)
+    email = morning_email(found, FileSentLog(tmp_path / "sent.json"), applied=frozenset({listed.key}))
+    assert email.subject == "1 open co-op job, 1 new (December 29)"
+    assert "Data Engineer Intern" not in email.text
+    assert "1 more are not here" not in email.text
+    assert "1 more is not here, because you applied or closed it in your tracker." in email.text
+
+
+def test_a_new_job_in_the_morning_email_is_not_sent_again(tmp_path: Path) -> None:
+    log, outbox = FileSentLog(tmp_path / "sent.json"), Outbox()
+    morning_email(matches(JOB), log)
+    assert send_new(matches(JOB), log, outbox, NOW, morning=TODAY) == 0
+    assert outbox.sent == []
+
+
+def test_a_refused_morning_email_is_tried_again_with_its_changes(tmp_path: Path) -> None:
+    log, outbox = FileSentLog(tmp_path / "sent.json"), Outbox()
+    with pytest.raises(NotSent):
+        send_new(matches(JOB), log, RefusingMailer(), NOW, changes=[GONE], morning=TODAY)
+    send_new(matches(JOB), log, outbox, NOW, changes=[GONE], morning=TODAY)
+    (email,) = outbox.sent
+    assert email.subject == "1 open co-op job, 1 new (December 29)"
+    assert email.text.index("JOBS THAT YOU FOLLOW (1)") < email.text.index("NEW SINCE YESTERDAY (1)")
+
+
+def test_a_change_alone_is_an_email_once(tmp_path: Path) -> None:
+    log, outbox = FileSentLog(tmp_path / "sent.json"), Outbox()
+    for _ in range(2):
+        assert send_new([], log, outbox, NOW, changes=[GONE]) == 0
+    (email,) = outbox.sent
+    assert email.subject == "Something changed for a co-op job that you follow"
+    for body in (email.text, email.html):
+        assert "Example: Robotics Intern" in body
+        assert "is no longer listed" in body
+        assert "https://example.com/9" in body
+
+
+def test_the_filter_against_the_spam_folder_finds_every_subject(tmp_path: Path) -> None:
+    """The filter that docs/deploy.md asks for looks for "co-op" in the subject."""
+    log, one, two = FileSentLog(tmp_path / "sent.json"), matches(JOB), matches(JOB, OTHER)
+    emails = [write_email(one, 0), write_email(two, 0), write_email([], 0, [GONE]), morning_email([], log)]
+    emails.append(write_email([], 0, [GONE, replace(GONE, name="CLOSED#2")]))
+    assert all("co-op job" in email.subject for email in emails)
+
+
+def test_a_posting_cannot_put_html_in_the_morning_email(tmp_path: Path) -> None:
+    evil = replace(
+        JOB,
+        title="<img src=x> Software Intern",
+        company="<b>Evil</b>",
+        locations=("<script>Ottawa, ON",),
+        url="javascript:alert(1)",
+    )
+    change = Change("CLOSED#2", "<i>Evil</i>", "javascript:alert(2)", "<u>gone</u>")
+    outbox = Outbox()
+    log = FileSentLog(tmp_path / "sent.json")
+    send_new(matches(evil), log, outbox, NOW, changes=[change], morning=TODAY)
+    for sign in ("<img", "<b>", "<script", "<i>", "<u>", "<a ", "javascript:"):
+        assert sign not in outbox.sent[0].html
