@@ -36,9 +36,10 @@ It knows the traps for international students, such as jobs that are paid by a p
 residents. What it cannot read plainly is marked "check", never "fine".
 [How it works, how it was measured, and what it misses](docs/reading-postings.md).
 
-**It emails the new jobs that do not rule you out, and never repeats a job.** Each job is claimed in a log before the
-email goes out. If something breaks in between, a job can be missed, and the log shows which one, but it is never sent
-twice. A job that is posted under two ids counts as one.
+**It emails every open job once a day, and new ones within the hour.** Both leave out the jobs that rule you out. You also
+hear when a job in your tracker closes or gets a new last day to apply. Nothing is called new twice: each job is claimed in
+a log before the email goes out. If something breaks in between, a new job can be missed until the next morning, and the
+log shows which one. A job that is posted under two ids counts as one.
 
 **It shows the jobs in a web app.** Your profile is one sentence with blanks. Change an answer, and every job is
 checked again on the spot: tiles on the wall flip, and jobs move between "strong fit" and "the wording rules you out".
@@ -119,7 +120,7 @@ The private web app comes from a bucket that only CloudFront can read. You log i
 that login before a fourth function answers. Your profile and your tracker are in DynamoDB, where the emails use the same
 profile.
 
-It is written in AWS CDK, in one Canadian region, for [about $0.45 a month](docs/costs.md) (calculated, not measured yet).
+It is written in AWS CDK, in one Canadian region, for [about $0.50 a month](docs/costs.md) (calculated, not measured yet).
 The first check of all boards and lists on AWS took 81 seconds, and reading the 2,900 jobs takes the email function 18
 seconds.
 

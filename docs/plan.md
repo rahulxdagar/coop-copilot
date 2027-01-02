@@ -29,7 +29,7 @@ EventBridge Scheduler (every hour at :07)
 EventBridge Scheduler (every hour at :27)
   -> Digest function -> reads all companies from S3, merges doubles, writes one file with all jobs for the web app
                      -> reads the profile from DynamoDB, applies the rules, puts the best fit first
-                     -> claims each new job in DynamoDB -> SES email
+                     -> claims each new job in DynamoDB -> SES email, and once a day one with all open jobs
 CloudWatch alarms -> SNS email. The budget is a stack of its own, deployed first.
 ```
 
@@ -91,7 +91,7 @@ Phases 3 and 4: Titan embeddings -> S3 Vectors; Nova Lite writes answers from re
 - The user id always comes from the verified login token, never from the request. Deleting an account removes one
   partition, one S3 prefix and the Cognito user.
 
-## Estimated monthly cost: about $0.25 of credits
+## Estimated monthly cost: about $0.50 of credits
 
 The calculation is in [costs.md](costs.md). It was about $1 in the first plan, most of it for Nova, which is on hold. The
 later phases add about $0.25: embeddings and S3 Vectors $0.15, resume matching and answers with Nova Lite $0.10.
@@ -121,11 +121,11 @@ CloudFront must use pay-as-you-go. Its flat-rate plans are
 | Risk | Plan |
 | --- | --- |
 | New accounts are sometimes refused Bedrock access (forum reports, not AWS docs) | Rules work without AI. Test Nova on day one, then open a free account support case |
-| Few Canadian internships on these boards. A 5-board probe found 2,119 postings, 60 intern/co-op by title, 4 in Canada | Choose the boards by measured Canadian intern postings, 90 so far, and add three lists that also know the large employers, see [boards.md](boards.md). It still adds to other searches and does not replace them |
+| Few Canadian internships on these boards. A 5-board probe found 2,119 postings, 60 intern/co-op by title, 4 in Canada | Choose the boards by measured Canadian intern postings, 97 so far, and add three lists that also know the large employers, see [boards.md](boards.md). It still adds to other searches and does not replace them |
 | Freehire has more than half of the jobs, and is free for one's own search only | The company boards work without it. Take it out, or pay for a plan, before a second person gets a login |
 | Free plan service list: AWS publishes one for the "new" sign-up only. It does not name S3 Vectors separately | Confirm each service on the first small deployment |
 | Account closes after six months | Local demo mode, data export and teardown are built in Phase 1 |
-| SES sandbox: verified addresses only, 200 emails a day. Mail may land in spam | One digest per run, and a mail filter |
+| SES sandbox: verified addresses only, 200 emails a day. Mail may land in spam | At most one email per run, and a mail filter. The first six really landed in spam |
 | Tested only against imitated AWS services, which are more forgiving than the real ones | Deploy the budget first, then watch the first two hourly runs |
 | Nova Lite is an older model (December 2024), currently Active | Model id is a config value. AWS gives at least 6 months of legacy notice |
 

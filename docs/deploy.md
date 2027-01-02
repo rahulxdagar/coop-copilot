@@ -73,8 +73,16 @@ uv run python scripts/cloud.py profile
 uv run python scripts/cloud.py start
 ```
 
-At 27 minutes past the hour, an email with the 40 open jobs that fit best should arrive, and the number of the others. After
-that there is one only when there are new jobs.
+At 27 minutes past the hour, the first email should arrive. There are two kinds:
+
+- **Every morning at 8:27, one with every open job** that does not rule you out, even if nothing is new. New ones come first,
+  then those that close within a week, then those in Ottawa and at energy companies, then the rest by fit. Jobs that you
+  applied to are left out. If it does not work, the next hour tries again. On the first day it comes at the first :27 after
+  8 in the morning, also in the evening.
+- **In any other hour, one only if something changed**: new jobs (the 40 that fit best, and the number of the others), a job
+  in your tracker that is no longer listed, or a new last day to apply for one that you saved.
+
+The hour is `MORNING` in `backend/src/coop/aws.py`. The city and the energy companies are in `backend/src/coop/interests.py`.
 
 **Look in the spam folder.** The email says it is from you, but Amazon sent it, and mail services distrust that. In Gmail,
 make a filter for the subject `co-op` from your own address, with "Never send it to Spam".
